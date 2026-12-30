@@ -92,6 +92,11 @@ class Carried:
 
 
 var level: Dictionary
+# Stops the clock: the engine steps no body of this level meanwhile.
+var paused := false:
+	set(on):
+		paused = on
+		PhysicsServer3D.space_set_active(space, not on)
 # The dials it is played with: the game's live ones, unless a check brings its own.
 var dials: Tuning
 var space: RID

@@ -15,7 +15,7 @@ static func _open() -> ConfigFile:
 
 
 static func read(section: String, key: String, fallback: Variant) -> Variant:
-	return _open().get_value(section, key, fallback)
+	return _open().get_value(section, key) if _open().has_section_key(section, key) else fallback
 
 
 # A null value forgets the key.

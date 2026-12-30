@@ -25,7 +25,7 @@ var environment: Environment
 func _init(fog := FOG_PLAY) -> void:
 	environment = Environment.new()
 	environment.background_mode = Environment.BG_SKY
-	environment.sky = _sky()
+	environment.sky = sky()
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	# Only the ball mirrors anything, and it has a probe of its own.
 	environment.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
@@ -73,9 +73,55 @@ static func _haze(e: Environment, fog: float) -> void:
 	e.fog_depth_curve = 1
 
 
-static func _sky() -> Sky:
+static var _shared: Sky
+static var _grain: Texture2D
+
+
+# Random numbers on a 256 x 256 grid, which the sky's and the sea's shaders blend between: red for a grid point, green
+# for the one a layer of the clouds' 3D noise above it (noise.gdshaderinc).
+static func grain() -> Texture2D:
+	if _grain == null:
+		var red := PackedFloat32Array()
+		red.resize(65536)
+		for i in 65536:
+			var v := sin((i & 255) * 127.1 + (i >> 8) * 311.7) * 43758.5453123
+			red[i] = v - floorf(v)
+		var both := PackedFloat32Array()
+		both.resize(131072)
+		for i in 65536:
+			both[2 * i] = red[i]
+			both[2 * i + 1] = red[((i & 255) + 37 & 255) | (((i >> 8) + 17 & 255) << 8)]
+		_grain = ImageTexture.create_from_image(Image.create_from_data(256, 256, false, Image.FORMAT_RGF, both.to_byte_array()))
+	return _grain
+
+
+static func sky() -> Sky:
+	if _shared == null:
+		_shared = _make_sky()
+	return _shared
+
+
+# The same light with nothing but a plain colour behind, for pictures of levels and pieces.
+static func studio(back: Color) -> Node3D:
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = back
+	e.sky = sky()
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	e.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	e.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	var holder := WorldEnvironment.new()
+	holder.environment = e
+	var out := Node3D.new()
+	out.add_child(holder)
+	out.add_child(make_sun())
+	return out
+
+
+static func _make_sky() -> Sky:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://shaders/sky.gdshader")
+	m.set_shader_parameter("grain", grain())
 	m.set_shader_parameter("top", SKY_TOP)
 	m.set_shader_parameter("horizon", HORIZON)
 	m.set_shader_parameter("above", Color.WHITE)
@@ -93,6 +139,7 @@ static func _sky() -> Sky:
 static func _make_sea(fog: float) -> MeshInstance3D:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://shaders/sea.gdshader")
+	m.set_shader_parameter("grain", grain())
 	m.set_shader_parameter("deep", Color("2a6cb0"))
 	m.set_shader_parameter("shallow", Color("3a80c4"))
 	m.set_shader_parameter("sky", Color("8fb8e0"))
