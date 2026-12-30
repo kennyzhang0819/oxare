@@ -122,7 +122,7 @@ func _lay(level: Dictionary, p: Dictionary) -> void:
 		return
 	var hx: float = p.w / 2
 	var hz: float = p.d / 2
-	var corners := Level.slab_outline(p) if Level.is_shaped(p) else Level._rect(p.w, p.d)
+	var corners := Level.slab_outline(p) if Level.is_shaped(p) else Level.rect(p.w, p.d)
 	var outline := PackedVector2Array()
 	for v in corners:
 		outline.push_back(flat.call(v.x, v.y))
@@ -155,8 +155,8 @@ func _lay(level: Dictionary, p: Dictionary) -> void:
 		var cuts := Level.holes_on(level, p)
 		if belt:
 			var rods := Level.belt_rods(p)
-			var hole := Level._rect(2 * rods.ox, 2 * rods.oz)
-			var brink := Level._rect(2 * (rods.ox + BELT_EASE), 2 * (rods.oz + BELT_EASE))
+			var hole := Level.rect(2 * rods.ox, 2 * rods.oz)
+			var brink := Level.rect(2 * (rods.ox + BELT_EASE), 2 * (rods.oz + BELT_EASE))
 			var cut := PackedVector2Array()
 			for i in 4:
 				var j := (i + 1) % 4
@@ -301,7 +301,8 @@ static func _vertex(mesh: Geo.Tris, keys: Dictionary, v: Vector3) -> int:
 	return i
 
 
-# How far the lip has dropped `s` in from its inner edge at depth `depth`: a quarter-round at an open edge, a cosine at a seam.
+# How far the lip has dropped `s` in from its inner edge at depth `depth`: a quarter-round at an open edge, a cosine
+# at a seam.
 static func _drop(s: float, depth: float, w: float) -> float:
 	if depth == BY:
 		var u := (w - s) / w

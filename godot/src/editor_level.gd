@@ -46,6 +46,14 @@ static func free_id(id: String) -> String:
 	return out
 
 
+# Sets a field, or drops it when `v` is what goes without saying, as the level files do.
+static func keep(rec: Dictionary, key: String, v: Variant, unsaid: Variant) -> void:
+	if v == unsaid:
+		rec.erase(key)
+	else:
+		rec[key] = v
+
+
 # --- Snapping ---
 
 static func r3(v: float) -> float:

@@ -296,14 +296,6 @@ func _field(rec: Dictionary, key: String, step: float, small := false) -> Contro
 	return Ui.row([Ui.label(LABELS.get(key, key), 13), f], 3) if small else _row(LABELS.get(key, key), f)
 
 
-# Drops `key` when `v` is what goes without saying.
-static func _keep(rec: Dictionary, key: String, v: Variant, unsaid: Variant) -> void:
-	if v == unsaid:
-		rec.erase(key)
-	else:
-		rec[key] = v
-
-
 static func _flow(children: Array) -> HFlowContainer:
 	var out := HFlowContainer.new()
 	out.add_theme_constant_override("h_separation", 6)
@@ -419,12 +411,12 @@ func _build_piece(index: int, p: Dictionary) -> void:
 		add.call(_fence_sides(p))
 	if type == "plank":
 		add.call(_check("side", "Hang it on the side wall of the nearest platform edge, so it falls out across the gap", side, func(on: bool) -> void: set_to.call(func() -> void:
-			_keep(p, "side", on, false)
+			EditorLevel.keep(p, "side", on, false)
 			if on:
 				EditorLevel.attach_to_edge(_ed.level, p))))
 	if type in Level.MIRRORED:
 		add.call(_check("mirror", "Flip it left for right (M)", p.get("mirror", false), func(on: bool) -> void: set_to.call(func() -> void:
-			_keep(p, "mirror", on, false)
+			EditorLevel.keep(p, "mirror", on, false)
 			EditorLevel.settle(_ed.level, p))))
 	if type == "kicker":
 		add.call(_check("slides sideways", "Let the ball push it left and right along an invisible track", Level.is_sliding(p), func(on: bool) -> void: set_to.call(func() -> void:
@@ -442,23 +434,23 @@ func _build_piece(index: int, p: Dictionary) -> void:
 			add.call(_field(p, "top", 0.1))
 	if type == "curve":
 		add.call(_row("turn", _pick([[90.0, "corner: 90°"], [180.0, "C: 180°"], [270.0, "3/4: 270°"]], Level.curve_sweep(p), "A corner turns 90 degrees; a C turns 180, two corners in one piece with no seam; a 3/4 turns 270, its far end heading back across the near end's line (inner at least 4)",
-			func(v: float) -> void: set_to.call(_keep.bind(p, "sweep", v, 90.0)))))
+			func(v: float) -> void: set_to.call(EditorLevel.keep.bind(p, "sweep", v, 90.0)))))
 		add.call(_row("roll about", _pick([["a", "end a"], ["b", "end b"]], p.get("rollAt", "a"), "The end a rolled curve turns about: that end stays put and banks; the other end swings round",
-			func(v: String) -> void: set_to.call(_keep.bind(p, "rollAt", v, "a")))))
+			func(v: String) -> void: set_to.call(EditorLevel.keep.bind(p, "rollAt", v, "a")))))
 	if type == "slab":
-		add.call(_check("treadmill", "Rods instead of a tiled top, carrying the ball toward the far end (local -z); turn it with rotate", Level.is_belt(p), func(on: bool) -> void: set_to.call(_keep.bind(p, "belt", on, false))))
+		add.call(_check("treadmill", "Rods instead of a tiled top, carrying the ball toward the far end (local -z); turn it with rotate", Level.is_belt(p), func(on: bool) -> void: set_to.call(EditorLevel.keep.bind(p, "belt", on, false))))
 		if not Level.is_belt(p):
-			add.call(_check("glass", "A see-through pane instead of the tiled top and underside; the rim, holes and physics stay a slab's", Level.is_glass(p), func(on: bool) -> void: set_to.call(_keep.bind(p, "glass", on, false))))
+			add.call(_check("glass", "A see-through pane instead of the tiled top and underside; the rim, holes and physics stay a slab's", Level.is_glass(p), func(on: bool) -> void: set_to.call(EditorLevel.keep.bind(p, "glass", on, false))))
 	if type == "stool":
 		var deep := Level.stool_along_z(p)
 		add.call(_row("slides", _quiet("front ↕ back" if deep else "left ↔ right", "Switch between sliding left and right (its width) and front and back (its depth)", func() -> void: set_to.call(func() -> void:
-			_keep(p, "slide", "x" if deep else "z", "x")
+			EditorLevel.keep(p, "slide", "x" if deep else "z", "x")
 			p.track = maxf(p.track, p.w if deep else p.d)))))
 	if type in ["plank", "seesaw", "board"]:
-		add.call(_check("freeze until touched", "Hold the start pose until something touches it; unticked, physics runs from the start", p.get("freeze", false), func(on: bool) -> void: set_to.call(_keep.bind(p, "freeze", on, false))))
+		add.call(_check("freeze until touched", "Hold the start pose until something touches it; unticked, physics runs from the start", p.get("freeze", false), func(on: bool) -> void: set_to.call(EditorLevel.keep.bind(p, "freeze", on, false))))
 	if type == "seesaw":
 		add.call(_row("dips", _pick([["", "either end"], ["+z", "+z end only"], ["-z", "-z end only"]], p.get("dips", ""), "Which end weight can push down. One end only: the board stops at level, so weight on the other end never tips it (the marker shows the end that dips)",
-			func(v: String) -> void: set_to.call(_keep.bind(p, "dips", v, "")))))
+			func(v: String) -> void: set_to.call(EditorLevel.keep.bind(p, "dips", v, "")))))
 	if type == "rails":
 		var ends := [["top", "top: stands over it, turns down into it"], ["side", "side: goes into its wall"], ["end", "end: stops in the air, closed round"]]
 		var settle := func(key: String, v: Variant) -> void: set_to.call(func() -> void:
@@ -471,7 +463,7 @@ func _build_piece(index: int, p: Dictionary) -> void:
 		add.call(_row("route", _pick([["pingpong", "ping-pong: out and back"], ["loop", "loop: last node back to start"]], p.loop, "Ping-pong rolls the path out and back, waiting at each end; loop closes it with a straight run back to the first node and goes round",
 			func(v: String) -> void: set_to.call(func() -> void: p.loop = v))))
 		add.call(_row("facing", _pick([["", "fixed: one way all run"], ["follow", "follow: tip leads the path"]], p.get("face", ""), "Fixed keeps the bean lying one way for the whole run; follow turns it to lie along its way, tip first, round every bend and back on the return",
-			func(v: String) -> void: set_to.call(_keep.bind(p, "face", v, "")))))
+			func(v: String) -> void: set_to.call(EditorLevel.keep.bind(p, "face", v, "")))))
 	if Level.is_path(p):
 		_build_path(p)
 	var plain := type == "slab" and not Level.is_belt(p) and not Level.is_curled(p)
@@ -514,9 +506,9 @@ func _build_shape(p: Dictionary) -> void:
 			var f := _num(side.get(key, 0.0), 0.5, func(v: float) -> void: _ed.change(func() -> void:
 				var shape: Dictionary = p.get("shape", {})
 				var s: Dictionary = shape.get(q[0], {})
-				_keep(s, key, EditorLevel.to(0.5, v), 0.0)
-				_keep(shape, q[0], s, {})
-				_keep(p, "shape", shape, {})), 48)
+				EditorLevel.keep(s, key, EditorLevel.to(0.5, v), 0.0)
+				EditorLevel.keep(shape, q[0], s, {})
+				EditorLevel.keep(p, "shape", shape, {})), 48)
 			f.tooltip_text = "How far the %s side's middle bows out" % q[0] if key == "bow" else "How far the %s side is pushed out at its %s end" % [q[0], key]
 			line.add_child(Ui.row([Ui.label(key, 11, &"mono"), f], 3))
 		_body.add_child(line)
@@ -567,7 +559,7 @@ func _build_path(p: Dictionary) -> void:
 	_body.add_child(_row("shape", _quiet("smooth curve" if smooth else "corners & arcs", "Smooth curve: one curve through every node, never a corner (drag the small dots to add nodes). Corners & arcs: straight runs, rounded or sharp corners and arc segments", func() -> void:
 		_ed.pick_node(-1, -1)
 		_ed.change(func() -> void:
-			_keep(p, "smooth", not smooth, false)
+			EditorLevel.keep(p, "smooth", not smooth, false)
 			if not smooth:
 				for n: Dictionary in p.path:
 					n.erase("mid")))))

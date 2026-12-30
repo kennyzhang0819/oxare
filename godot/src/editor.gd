@@ -60,7 +60,7 @@ func _init(on_level: Dictionary) -> void:
 	_camera = Orbit.new(at + Vector3(28, 36, 30), at + Vector3(10, 0, -20))
 	_ground.mesh = _ground_lines()
 	_ground.position.y = EditorLevel.grid_y
-	Pieces._wire_ball(_ghost, Vector3(0, Level.BALL_RADIUS, 0))
+	Pieces.wire_ball(_ghost, Vector3(0, Level.BALL_RADIUS, 0))
 	_ghost.visible = false
 	for m: MeshInstance3D in [_ground, _outline, _grid]:
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -87,7 +87,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var held := Vector2.ZERO
 	if not get_viewport().gui_get_focus_owner() is LineEdit and not Input.is_key_pressed(KEY_CTRL) and not Input.is_key_pressed(KEY_META):
-		held = Vector2(Controls._axis(KEY_D, KEY_D, KEY_A, KEY_A), Controls._axis(KEY_W, KEY_W, KEY_S, KEY_S))
+		held = Vector2(Controls.axis(KEY_D, KEY_D, KEY_A, KEY_A), Controls.axis(KEY_W, KEY_W, KEY_S, KEY_S))
 	if held != Vector2.ZERO:
 		_camera.walk(held, delta)
 	_scenery.follow(_camera.position)
@@ -311,8 +311,8 @@ func reverse_path() -> void:
 			for q: Array in [["a", "b"], ["aYaw", "bYaw"]]:
 				var a: Variant = p.get(q[0])
 				var b: Variant = p.get(q[1])
-				EditorPanel._keep(p, q[0], b, null)
-				EditorPanel._keep(p, q[1], a, null))
+				EditorLevel.keep(p, q[0], b, null)
+				EditorLevel.keep(p, q[1], a, null))
 
 
 # Moves the picked node, or the picked segment's curve point, curving it if it was straight.
@@ -373,7 +373,7 @@ func _draw_outline() -> void:
 
 
 static func _line_mat(col: Color, over := false) -> StandardMaterial3D:
-	var m := Mats._flat(col)
+	var m := Mats.flat(col)
 	if col.a < 1 or over:
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.no_depth_test = over
@@ -803,7 +803,7 @@ func _key(key: Key, ctrl: bool, shift: bool) -> bool:
 				elif key == KEY_Y:
 					EditorLevel.roll(p, dir)
 				elif p.type in Level.MIRRORED:
-					EditorPanel._keep(p, "mirror", not p.get("mirror", false), false)
+					EditorLevel.keep(p, "mirror", not p.get("mirror", false), false)
 					EditorLevel.settle(level, p))
 	else:
 		return false

@@ -16,6 +16,17 @@ In order of building:
 
 ## Run it yourself
 
+The game runs on Godot. Install [Godot 4.8](https://godotengine.org/download), open `godot/project.godot` and press Play, or:
+
+```
+godot --path godot --import   # once after cloning
+godot --path godot
+```
+
+[docs/godot.md](docs/godot.md) covers exporting builds, the checks and how it is put together.
+
+The original web version plays the same levels:
+
 ```
 npm install
 npm run dev      # http://localhost:5173

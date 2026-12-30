@@ -75,7 +75,7 @@ static func draw(node: PieceNode, p: Dictionary, level: Dictionary, editor: bool
 		"start":
 			Model.hang(node, _model("start", _start_pad))
 			if editor:
-				_wire_ball(node, Vector3(0, Level.START_PAD_REST, 0))
+				wire_ball(node, Vector3(0, Level.START_PAD_REST, 0))
 		"goal": Model.hang(node, _model(_look(p, ["r"]), _goal.bind(p.r)))
 		"column": Model.hang(node, _model(_look(p, ["h"]), _column.bind(p.h)))
 		"support": Model.hang(node, _model(_look(p, ["w", "h", "reach", "roll"]), _support.bind(p)))
@@ -155,7 +155,8 @@ static func _platform_part(node: PieceNode, mesh: ArrayMesh, solid: bool) -> voi
 
 
 # Treadmill: the opening's walls (a dark box seen from inside, so it looks the same from below) and its rods, all of it
-# in the opening's own shade. Each rod starts turned back by its own z over its radius, so the chevrons on the rods' tops line up into one pattern.
+# in the opening's own shade. Each rod starts turned back by its own z over its radius, so the chevrons on the rods'
+# tops line up into one pattern.
 static func _belt(node: PieceNode, p: Dictionary) -> void:
 	var b := Level.belt_rods(p)
 	var mid := Vector3(0, -Level.PLATFORM_THICKNESS / 2, 0)
@@ -964,7 +965,7 @@ static func _hole(node: Node3D, p: Dictionary) -> void:
 
 
 # Where the ball starts, as a wire ball.
-static func _wire_ball(node: Node3D, at: Vector3) -> void:
+static func wire_ball(node: Node3D, at: Vector3) -> void:
 	var s := Shapes.ball(Level.BALL_RADIUS, 12, 8)
 	var pts := PackedVector3Array()
 	for i in range(0, s.idx.size(), 3):

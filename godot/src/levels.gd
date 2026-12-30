@@ -37,9 +37,6 @@ static func refresh() -> void:
 		errors.append("No level files in %s" % dir())
 
 
-static func index_of(id: String) -> int:
-	return list.find_custom(func(l: Dictionary) -> bool: return l.id == id)
-
 
 # A number as the web version writes it: no trailing .0, and no more digits than it needs.
 static func num(v: float) -> String:

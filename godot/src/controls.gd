@@ -72,12 +72,12 @@ func release() -> void:
 
 
 func read() -> void:
-	steer = clampf(_axis(KEY_D, KEY_RIGHT, KEY_A, KEY_LEFT) + _stick.x, -1, 1)
-	throttle = clampf(_axis(KEY_W, KEY_UP, KEY_S, KEY_DOWN) + _stick.y + _bar.value, -1, 1)
+	steer = clampf(axis(KEY_D, KEY_RIGHT, KEY_A, KEY_LEFT) + _stick.x, -1, 1)
+	throttle = clampf(axis(KEY_W, KEY_UP, KEY_S, KEY_DOWN) + _stick.y + _bar.value, -1, 1)
 
 
 # Keys by where they sit, so WASD stays a cross on any keyboard layout.
-static func _axis(more: Key, more_too: Key, less: Key, less_too: Key) -> float:
+static func axis(more: Key, more_too: Key, less: Key, less_too: Key) -> float:
 	var up := Input.is_physical_key_pressed(more) or Input.is_physical_key_pressed(more_too)
 	var down := Input.is_physical_key_pressed(less) or Input.is_physical_key_pressed(less_too)
 	return float(up) - float(down)

@@ -225,9 +225,6 @@ static func is_sliding(p: Dictionary) -> bool:
 	return p.get("track", 0.0) != 0.0
 
 
-static func is_prop(p: Dictionary) -> bool:
-	return p.type == "crate" or p.type == "barrel" or p.type == "cube"
-
 
 static func is_shaped(p: Dictionary) -> bool:
 	if p.type != "slab" or not p.has("shape"):
@@ -1899,7 +1896,7 @@ static func piece_cylinders(p: Dictionary) -> Array[Dictionary]:
 	return out
 
 
-static func _rect(w: float, d: float) -> PackedVector2Array:
+static func rect(w: float, d: float) -> PackedVector2Array:
 	return PackedVector2Array([Vector2(-w / 2, -d / 2), Vector2(w / 2, -d / 2), Vector2(w / 2, d / 2), Vector2(-w / 2, d / 2)])
 
 
@@ -1913,7 +1910,7 @@ static func _place(p: Dictionary, rot: float, pts: PackedVector2Array) -> Packed
 
 # A hole's outline in world XZ.
 static func hole_footprint(h: Dictionary) -> PackedVector2Array:
-	return _place(h, h.get("rot", 0.0), _rect(h.w, h.d))
+	return _place(h, h.get("rot", 0.0), rect(h.w, h.d))
 
 
 static func hole_turned(h: Dictionary) -> bool:
@@ -1936,7 +1933,7 @@ static func hole_cuts(level: Dictionary, p: Dictionary) -> Array[PackedVector2Ar
 		var f := inv * frame_of(h)
 		var pts := PackedVector2Array()
 		var flat := true
-		for v in _rect(h.w, h.d):
+		for v in rect(h.w, h.d):
 			var l := f * Vector3(v.x, 0, v.y)
 			flat = flat and absf(l.y) < 1e-3
 			pts.push_back(Vector2(l.x, l.z))
@@ -1968,7 +1965,7 @@ static func platform_footprint(p: Dictionary) -> Array[PackedVector2Array]:
 		for k in range(0, t.size(), 3):
 			out.append(PackedVector2Array([o[t[k]], o[t[k + 1]], o[t[k + 2]]]))
 	elif p.type == "slab" or p.type == "ramp":
-		var q := _rect(p.w, p.d)
+		var q := rect(p.w, p.d)
 		if is_curled(p):
 			q[0].y = p.d / 2 - curl_reach(p)
 			q[1].y = q[0].y

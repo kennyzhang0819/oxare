@@ -81,26 +81,26 @@ static func _make(key: StringName) -> Material:
 			far.next_pass = near
 			return far
 		&"shade":
-			var shade := _flat(Color.BLACK)
+			var shade := flat(Color.BLACK)
 			shade.cull_mode = BaseMaterial3D.CULL_DISABLED
 			return shade
 		&"aura":
-			var aura := _flat(Color.WHITE)
+			var aura := flat(Color.WHITE)
 			aura.albedo_texture = Textures.of(&"aura")
 			aura.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			return aura
 		&"holo": return _shader("holo", {"tint": Color(Palette.JUMP_HOLO, over_pale(0.45))})
 		&"holo_fill": return _shader("holo", {"tint": Color(Palette.JUMP_HOLO, over_pale(0.05))})
 		&"beam": return _shader("beam", {"height": Level.GOAL_BEAM_H})
-		&"start_wire": return _flat(Color("ffd23f"))
+		&"start_wire": return flat(Color("ffd23f"))
 		&"hole":
-			var hole := _flat(Color(Palette.CYAN, 0.18))
+			var hole := flat(Color(Palette.CYAN, 0.18))
 			hole.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			hole.cull_mode = BaseMaterial3D.CULL_DISABLED
 			return hole
-		&"hole_line": return _flat(Palette.CYAN)
+		&"hole_line": return flat(Palette.CYAN)
 		&"route":
-			var route := _flat(Color(Color("5dffa8"), 0.9))
+			var route := flat(Color(Color("5dffa8"), 0.9))
 			route.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			route.no_depth_test = true
 			route.render_priority = 9
@@ -142,7 +142,7 @@ static func _lit(m: StandardMaterial3D, energy: float, glow: Texture2D = null) -
 	return m
 
 
-static func _flat(col: Color) -> StandardMaterial3D:
+static func flat(col: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.albedo_color = col

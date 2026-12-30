@@ -1,9 +1,11 @@
 extends SceneTree
-# The game's checks, headless: every level loads and starts, and each piece behaves. From the repo root:
+# The game's checks, headless: every level loads, draws and starts, each piece behaves, and the editor can edit it.
+# From the repo root:
 #   godot --headless --path godot --fixed-fps 120 --script res://check/check.gd
 # After `--`: `part=1/4` runs a quarter of the cases, `only=tube` those whose name contains it.
 
 const Cases := preload("res://check/cases.gd")
+const ScreenCases := preload("res://check/screen_cases.gd")
 # How many cases run at once, each in its own physics space.
 const WORKERS := 12
 
@@ -14,6 +16,7 @@ var _names: Array[String] = []
 var _busy := 0
 # Held here: a Callable doesn't keep its object alive.
 var _cases: Cases
+var _screens: ScreenCases
 
 
 func _initialize() -> void:
@@ -30,7 +33,8 @@ func _initialize() -> void:
 	for e in Levels.errors:
 		result("levels", false, e)
 	_cases = Cases.new(self)
-	var all := _cases.all()
+	_screens = ScreenCases.new(self)
+	var all := _cases.all() + _screens.all()
 	for i in all.size():
 		if i % parts == part - 1 and (only == "" or all[i][0].contains(only)):
 			_names.append(all[i][0])

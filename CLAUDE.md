@@ -1,6 +1,17 @@
 # Oxare
 
-Ball-rolling sky puzzle game. TypeScript + Vite + Three.js + Rapier. No engine, no editor files, no image assets: levels are JSON, art is procedural geometry.
+Ball-rolling sky puzzle game, in two versions that play the same levels (`src/levels/`): the Godot one in `godot/` (Godot 4.8, GDScript, Jolt), and the original web one in `src/` (TypeScript + Vite + Three.js + Rapier). No image assets: levels are JSON, art is procedural geometry.
+
+## Godot (`godot/`)
+
+- docs/godot.md says how to run, check and export it, which file does what, and how the physics is matched to the web version's.
+- On every change run the checks: `godot --headless --path godot --fixed-fps 120 --script res://check/check.gd` (`-- part=1/4` splits it; a fresh clone or a new `class_name` needs `godot --headless --path godot --import` first).
+- `src/level.gd` is the schema and the single source of each piece's shape; `sim.gd` (physics) and `pieces.gd` (drawing) both build from it. `sim.gd` uses no nodes, so the checks can run it headless.
+- Screens (`menu.gd`, `play.gd`, `editor.gd`) are nodes that own all they show; `main.gd` frees one before the next starts.
+- Packed arrays are shared by reference: `duplicate()` one before changing it if anything else may hold it.
+- The rules below on seams, units, feel, controls and comments hold for both versions.
+
+## Web (`src/`)
 
 - `npm run check` on every change: typecheck plus a headless Rapier run of every level in `src/levels/`.
 - `src/level.ts` is the level schema and the single source of each piece's local-space parts (`pieceBoxes`, `pieceSectors`). `sim.ts` (physics) and `scene.ts` (rendering) both consume it; add a piece type there first and both sides follow.

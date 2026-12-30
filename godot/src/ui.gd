@@ -45,6 +45,10 @@ static func set_up(window: Window) -> void:
 		glass().set_shader_parameter("px", scale)
 	fit.call()
 	window.dpi_changed.connect(fit)
+	# The project's window size is in the screen's own pixels, which are tiny on a dense display.
+	if window.content_scale_factor > 1 and window.mode == Window.MODE_WINDOWED and not window.is_embedded():
+		window.size = Vector2(window.size) * window.content_scale_factor
+		window.move_to_center()
 
 
 # A screen's own layer over the 3D view: a cover for the whole window that lets clicks through, in the game's look.
