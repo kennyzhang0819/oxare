@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://pieces/loose/seesaw.tscn" id="12_7d247"]
 [ext_resource type="PackedScene" path="res://pieces/obstacles/barrier.tscn" id="13_wwmjg"]
 [ext_resource type="PackedScene" path="res://pieces/loose/board.tscn" id="14_fdi6a"]
+[ext_resource type="Resource" path="res://styles/clay.tres" id="style"]
 
 [sub_resource type="Curve3D" id="Curve3D_oh1rw"]
 _data = {
@@ -52,6 +53,7 @@ point_count = 7
 
 [node name="Gated" type="Node3D" unique_id=2012724884]
 script = ExtResource("1_j32i6")
+style = ExtResource("style")
 
 [node name="Picture" type="Camera3D" parent="." unique_id=108205109]
 transform = Transform3D(0.9465885, -0.1770827, 0.26946586, 0, 0.8356981, 0.54918903, -0.322444, -0.51985604, 0.7910623, 12.244087, 10.649727, -22.04077)

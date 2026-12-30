@@ -1,7 +1,7 @@
 @tool
 class_name Goal
 extends AnimatableBody3D
-# The end of the level: a dark disc in a cyan ring, under a tall beam of light. Touching the beam anywhere along its
+# The end of the level: a dark disc in a ring of light, under a tall beam of light. Touching the beam anywhere along its
 # height wins, in the air or not.
 
 signal reached
@@ -11,6 +11,7 @@ const _DISC := 0.1
 const _BEAM := 20.0
 
 @onready var _beam: Area3D = $Beam
+@onready var _burst: GPUParticles3D = $Burst
 
 
 func _ready() -> void:
@@ -19,6 +20,7 @@ func _ready() -> void:
 	Made.shape(self, Made.surface(Geo.torus(RADIUS + 0.06, 0.07)), Transform3D(Basis.IDENTITY, Vector3(0, 0.08, 0)))
 	_beam.body_entered.connect(func(body: Node) -> void:
 		if body is Ball:
+			_burst.restart()
 			reached.emit())
 
 

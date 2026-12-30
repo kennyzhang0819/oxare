@@ -5,12 +5,23 @@ extends Resource
 
 @export var title := ""
 @export_file("*.tscn") var scene := ""
-## Its picture on the card. Project > Tools > Take Level Pictures makes these.
-@export var picture: Texture2D
 ## Left off the level select; still there to open and play from the editor.
 @export var hidden := false
 
 
-# What its best time is remembered by.
+# What its best time is remembered by: "classic/04_tubes".
 func id() -> String:
-	return ResourceUID.ensure_path(scene).get_file().get_basename()
+	return _path().trim_prefix("res://levels/").get_basename()
+
+
+# Its picture on the card, which tools/take_level_pictures.tscn makes, or null.
+func picture() -> Texture2D:
+	return load(picture_path()) if ResourceLoader.exists(picture_path()) else null
+
+
+func picture_path() -> String:
+	return _path().get_basename() + ".webp"
+
+
+func _path() -> String:
+	return ResourceUID.ensure_path(scene)

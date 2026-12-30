@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://pieces/rails/rails.tscn" id="11_vxv7d"]
 [ext_resource type="PackedScene" path="res://pieces/launchers/kicker.tscn" id="12_4kywx"]
 [ext_resource type="PackedScene" path="res://pieces/loose/crate.tscn" id="13_gjs3d"]
+[ext_resource type="Resource" path="res://styles/midnight.tres" id="style"]
 
 [sub_resource type="Curve3D" id="Curve3D_f06vd"]
 _data = {
@@ -37,6 +38,7 @@ point_count = 4
 
 [node name="WreckingCube" type="Node3D" unique_id=1523073979]
 script = ExtResource("1_cyrma")
+style = ExtResource("style")
 
 [node name="Picture" type="Camera3D" parent="." unique_id=678985864]
 transform = Transform3D(0.87621593, -0.2646645, 0.40273863, 0, 0.83569825, 0.54918903, -0.48191875, -0.48120818, 0.73225206, 8.187453, 13.23971, -5.113721)

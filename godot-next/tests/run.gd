@@ -5,7 +5,7 @@ extends SceneTree
 
 # How many cases run at once, each in a world of its own.
 const WORKERS := 12
-const SUITES := ["res://tests/physics_cases.gd", "res://tests/level_cases.gd"]
+const SUITES := ["res://tests/physics_cases.gd", "res://tests/level_cases.gd", "res://tests/style_cases.gd", "res://tests/screen_cases.gd"]
 
 var failed := 0
 var passed := 0
@@ -15,6 +15,8 @@ var _busy := 0
 # The dials the running cases turned, and what they were.
 var _dials := {}
 var _usual := {}
+# Whether a case that wants the game to itself is running.
+var _alone := false
 # Held here: a Callable doesn't keep its object alive.
 var _suites := []
 
@@ -38,7 +40,8 @@ func _initialize() -> void:
 		if i % parts == part - 1 and (only == "" or all[i][0].contains(only)):
 			_queue.append(all[i])
 	# The feel's dials are shared by every world, so cases that turn them run together, after the rest.
-	_queue.sort_custom(func(a: Array, b: Array) -> bool: return str(_dials_of(a)) < str(_dials_of(b)))
+	# Those that must run alone come last.
+	_queue.sort_custom(func(a: Array, b: Array) -> bool: return [int(_is_alone(a)), str(_dials_of(a))] < [int(_is_alone(b)), str(_dials_of(b))])
 	_go_on.call_deferred()
 
 
@@ -46,8 +49,15 @@ static func _dials_of(case: Array) -> Dictionary:
 	return case[2] if case.size() > 2 else {}
 
 
+static func _is_alone(case: Array) -> bool:
+	return case.size() > 3 and case[3]
+
+
 func _go_on() -> void:
-	while _busy < WORKERS and not _queue.is_empty():
+	while _busy < WORKERS and not _queue.is_empty() and not (_alone and _busy > 0):
+		_alone = _is_alone(_queue[0])
+		if _alone and _busy > 0:
+			return
 		var dials := _dials_of(_queue[0])
 		if dials != _dials:
 			if _busy > 0:

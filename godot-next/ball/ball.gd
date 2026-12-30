@@ -8,6 +8,8 @@ signal fell
 const RADIUS := 0.5
 const FEEL: Feel = preload("res://ball/feel.tres")
 const _LOOK_DOWN := RADIUS * 1.6 + 0.1
+# It throws up a puff where it comes down at least this fast, and the most of one at three times that.
+const _HARD := 2.2
 
 # From -1 to 1, along `heading`: radians about the upright, 0 toward -z.
 var throttle := 0.0
@@ -22,6 +24,9 @@ var _came := Vector3.ZERO
 var _carry := Vector3.ZERO
 var _press := 0.0
 var _tube: Tube
+var _grounded := false
+
+@onready var _landing: GPUParticles3D = $Landing
 
 
 func _ready() -> void:
@@ -76,12 +81,15 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		return
 	_carry = Vector3.ZERO
 	_press = 0
-	var grounded := false
+	var was_grounded := _grounded
+	_grounded = false
 	for i in state.get_contact_count():
 		var piece := _piece_of(state.get_contact_collider_object(i))
 		var normal := state.get_contact_local_normal(i)
 		if normal.y > 0.3:
-			grounded = true
+			if not was_grounded and not _grounded and _came.dot(-normal) > _HARD:
+				_land(state.get_contact_collider_position(i), _came.dot(-normal))
+			_grounded = true
 			_carry = piece.carry() if piece is Treadmill else state.get_contact_collider_velocity_at_position(i)
 		elif piece is Slab and absf(normal.y) < 0.3 and absf(normal.dot(piece.global_basis.y)) > 0.9:
 			_press += maxf(0, state.get_contact_impulse(i).dot(normal)) / state.step
@@ -89,8 +97,14 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 			_tube = piece
 		elif piece and piece.has_method(&"struck_by"):
 			piece.struck_by(self)
-	if grounded:
+	if _grounded:
 		_press = 0
+
+
+func _land(at: Vector3, speed: float) -> void:
+	_landing.global_position = at
+	_landing.amount_ratio = clampf(speed / (3 * _HARD), 0.3, 1)
+	_landing.restart()
 
 
 # The piece a body belongs to: itself, the scene it is part of, or what made it.

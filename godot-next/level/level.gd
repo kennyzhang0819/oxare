@@ -7,19 +7,30 @@ extends Node3D
 signal finished
 
 ## How it looks: one of styles/.
-@export var style: Style = preload("res://styles/rain.tres")
+@export var style: Style = preload("res://styles/rain.tres"):
+	set(v):
+		style = v
+		if _shown:
+			_shown.style = v
 
 # How far under the lowest thing in it a fallen ball turns up again.
 const _FALL := 7.0
+
+# What the editor shows it in.
+var _shown: Surroundings
 
 @onready var _start: Start = _find("Start")
 
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
+		_shown = load("res://world/world.tscn").instantiate()
+		_shown.style = style
+		add_child(_shown, false, INTERNAL_MODE_FRONT)
 		return
 	if get_tree().current_scene == self:
-		Game.play.call_deferred(scene_file_path)
+		# By its path, as command line tools compile this before there are autoloads to name.
+		get_node(^"/root/Game").play.call_deferred(scene_file_path)
 		return
 	_gravity()
 	Ball.FEEL.changed.connect(_gravity)

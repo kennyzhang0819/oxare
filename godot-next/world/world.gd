@@ -12,12 +12,12 @@ const _WEATHER_UP := 11.0
 
 @export var style: Style = _CLASSIC:
 	set(v):
-		if style and style.changed.is_connected(wear):
-			style.changed.disconnect(wear)
 		style = v if v else _CLASSIC
-		style.changed.connect(wear)
 		if is_node_ready():
 			wear()
+
+# The style as it was when last worn.
+var _worn := 0
 
 @onready var _environment: Environment = $Environment.environment
 @onready var _sun: DirectionalLight3D = $Sun
@@ -26,13 +26,38 @@ const _WEATHER_UP := 11.0
 
 
 func _ready() -> void:
+	if not Engine.is_editor_hint():
+		Settings.changed.connect(_set_quality)
+		_set_quality()
 	wear()
+
+
+# The editor takes a scene out of the tree while another one's tab is open, and that one may have worn something else.
+func _enter_tree() -> void:
+	if is_node_ready():
+		wear()
+
+
+func _set_quality() -> void:
+	Quality.apply(Settings.quality, get_viewport(), _environment, _sun, _environment.sky.sky_material)
+	_set_mirrors()
+	_set_weather()
+
+
+# Wet decks mirror what stands on them.
+func _set_mirrors() -> void:
+	_environment.ssr_enabled = style.wetness > 0 and (Engine.is_editor_hint() or Settings.quality > Quality.LOW)
 
 
 # The sea and the weather ride along with whatever camera is looking.
 func _process(_delta: float) -> void:
+	if Engine.is_editor_hint():
+		# Turned in the inspector, a style tells nobody.
+		if style.fingerprint() != _worn:
+			wear()
+		return
 	var camera := get_viewport().get_camera_3d()
-	if camera == null or Engine.is_editor_hint():
+	if camera == null:
 		return
 	var eye := camera.get_camera_transform()
 	_sea.global_position = Vector3(eye.origin.x, _sea.global_position.y, eye.origin.z)
@@ -43,6 +68,7 @@ func _process(_delta: float) -> void:
 
 
 func wear() -> void:
+	_worn = style.fingerprint()
 	style.paint()
 	var s := style
 	_sun.basis = Basis(Vector3.UP, deg_to_rad(180 - s.sun_side)) * Basis(Vector3.RIGHT, -deg_to_rad(s.sun_height))
@@ -51,7 +77,7 @@ func wear() -> void:
 	_sun.light_angular_distance = s.sun_softness
 	_sun.shadow_opacity = s.shadow_depth
 	# A sun spread behind cloud leaves no sharp glint.
-	_sun.light_specular = clampf(1 - s.sun_softness / 5, 0.15, 1)
+	_sun.light_specular = clampf(1 - s.sun_softness / 5, 0.25, 1)
 
 	var e := _environment
 	e.ambient_light_energy = s.ambient
@@ -62,8 +88,7 @@ func wear() -> void:
 	e.adjustment_enabled = s.saturation != 1 or s.contrast != 1
 	e.adjustment_saturation = s.saturation
 	e.adjustment_contrast = s.contrast
-	# Wet decks mirror what stands on them.
-	e.ssr_enabled = s.wetness > 0
+	_set_mirrors()
 
 	var sky: ShaderMaterial = e.sky.sky_material
 	for key: String in ["zenith", "horizon", "sunward", "haze", "below", "cloud_lit", "cloud_shade", "stars", "sun_disc", "sun_halo"]:
@@ -86,9 +111,14 @@ func wear() -> void:
 	sea.set_shader_parameter(&"to_sun", _sun.basis.z)
 	sea.set_shader_parameter(&"sun_halo", s.sun_halo)
 
+	_set_weather()
+	get_tree().call_group(&"styled", &"restyle")
+
+
+func _set_weather() -> void:
 	for kind: int in _weathers:
 		var w: GPUParticles3D = _weathers[kind]
-		w.visible = kind == s.weather and not Engine.is_editor_hint()
+		w.visible = kind == style.weather and not Engine.is_editor_hint()
 		w.emitting = w.visible
-		w.amount_ratio = s.weather_amount
-	get_tree().call_group(&"styled", &"restyle")
+		if w.visible:
+			w.amount_ratio = style.weather_amount * Quality.particles(Settings.quality)

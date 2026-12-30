@@ -8,7 +8,7 @@ var code := ""
 
 
 func _ready() -> void:
-	%Picture.texture = level.picture
+	%Picture.texture = level.picture()
 	%Name.text = "%s  %s" % [code, level.title]
 	%Best.text = Settings.time_text(Settings.best_time(level.id()))
 	accessibility_name = level.title

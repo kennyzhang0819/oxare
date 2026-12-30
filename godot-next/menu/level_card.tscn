@@ -3,11 +3,19 @@
 [ext_resource type="Script" path="res://menu/level_card.gd" id="1"]
 [ext_resource type="Material" path="res://ui/glass.tres" id="2"]
 
+[sub_resource type="StyleBoxFlat" id="frame"]
+bg_color = Color(1, 1, 1, 0.05)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
 [node name="LevelCard" type="Button"]
 material = ExtResource("2")
-custom_minimum_size = Vector2(232, 196)
+custom_minimum_size = Vector2(232, 200)
 offset_right = 232.0
-offset_bottom = 196.0
+offset_bottom = 200.0
 mouse_default_cursor_shape = 2
 theme_type_variation = &"Card"
 offset_transform_enabled = true
@@ -26,11 +34,17 @@ offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/separation = 1
+theme_override_constants/separation = 2
 
-[node name="Picture" type="TextureRect" parent="Lines"]
-unique_name_in_owner = true
+[node name="Frame" type="PanelContainer" parent="Lines"]
+clip_children = 2
 custom_minimum_size = Vector2(0, 134)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("frame")
+
+[node name="Picture" type="TextureRect" parent="Lines/Frame"]
+unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 texture_filter = 4

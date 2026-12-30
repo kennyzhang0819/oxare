@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://pieces/rails/rails.tscn" id="11_va0va"]
 [ext_resource type="PackedScene" path="res://pieces/launchers/bumper.tscn" id="12_pt687"]
 [ext_resource type="PackedScene" path="res://pieces/obstacles/support.tscn" id="13_dgaru"]
+[ext_resource type="Resource" path="res://styles/midnight.tres" id="style"]
 
 [sub_resource type="Curve3D" id="Curve3D_ghbk0"]
 _data = {
@@ -23,6 +24,7 @@ point_count = 4
 
 [node name="WallJumps" type="Node3D" unique_id=596054662]
 script = ExtResource("1_wdsof")
+style = ExtResource("style")
 
 [node name="Picture" type="Camera3D" parent="." unique_id=1329635688]
 transform = Transform3D(0.87621593, -0.2646645, 0.4027386, 0, 0.8356981, 0.54918903, -0.48191875, -0.48120818, 0.732252, 4.7660084, 11.726376, -0.69816685)

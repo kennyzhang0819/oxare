@@ -123,6 +123,15 @@ static func all() -> Array[Style]:
 	return out
 
 
+# Changes with any of its values, for the editor to see it being turned.
+func fingerprint() -> int:
+	var values := []
+	for p in get_property_list():
+		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			values.append(get(p.name))
+	return values.hash()
+
+
 # Paints every piece. Surroundings.wear() does the sky and the rest.
 func paint() -> void:
 	worn = self

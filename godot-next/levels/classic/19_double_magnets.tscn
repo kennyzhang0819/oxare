@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://pieces/launchers/jump_pad.tscn" id="11_p25je"]
 [ext_resource type="PackedScene" path="res://pieces/loose/plank.tscn" id="12_shxch"]
 [ext_resource type="PackedScene" path="res://pieces/loose/crate.tscn" id="13_t2gs0"]
+[ext_resource type="Resource" path="res://styles/clay.tres" id="style"]
 
 [sub_resource type="Curve3D" id="Curve3D_d310f"]
 _data = {
@@ -44,6 +45,7 @@ point_count = 2
 
 [node name="DoubleMagnets" type="Node3D" unique_id=1206175967]
 script = ExtResource("1_ae3ch")
+style = ExtResource("style")
 
 [node name="Picture" type="Camera3D" parent="." unique_id=1769783053]
 transform = Transform3D(0.9465886, -0.17708267, 0.2694658, 0, 0.8356981, 0.549189, -0.32244396, -0.51985604, 0.7910623, 21.961147, 11.573078, -0.37138462)

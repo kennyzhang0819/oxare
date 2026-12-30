@@ -67,7 +67,7 @@ void fragment() {
 		float pool = noise(world.xz * 0.33) * 0.65 + noise(world.xz * 1.1 + 9.0) * 0.35;
 		float puddle = smoothstep(0.5, 0.62, pool + seam * 0.1) * level;
 		color *= mix(mix(1.0, 0.72, style_wet), 0.5, puddle);
-		rough = mix(rough * mix(1.0, 0.5, style_wet), 0.03, puddle);
+		rough = mix(rough * mix(1.0, 0.5, style_wet), 0.09, puddle);
 		float close = 1.0 - smoothstep(10.0, 40.0, length(VERTEX));
 		vec2 lean = rings(world.xz, TIME) * level * close * mix(0.05, 0.22, puddle);
 		NORMAL = normalize((VIEW_MATRIX * vec4(normalize(up + vec3(lean.x, 0.0, lean.y)), 0.0)).xyz);

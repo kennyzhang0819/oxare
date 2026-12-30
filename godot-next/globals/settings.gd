@@ -1,10 +1,11 @@
 extends Node
-# What the player chose and their best times, kept in user://oxare.cfg. Change a choice with put(), which saves it and
+# What the player chose and their best times, kept in one small file. Change a choice with put(), which saves it and
 # tells whoever listens.
 
 signal changed
 
-const _PATH := "user://oxare.cfg"
+# The checks keep theirs elsewhere.
+var path := "user://oxare.cfg"
 
 # How fast steering turns the view, in radians a second, and the mouse, in radians a point it moves.
 var turn_speed := 1.8
@@ -23,7 +24,7 @@ var _file := ConfigFile.new()
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
-	if _file.load(_PATH) == OK and _file.has_section("settings"):
+	if _file.load(path) == OK and _file.has_section("settings"):
 		for key in _file.get_section_keys("settings"):
 			if key in self:
 				set(key, _file.get_value("settings", key))
@@ -33,7 +34,7 @@ func _ready() -> void:
 func put(key: StringName, value: Variant) -> void:
 	set(key, value)
 	_file.set_value("settings", key, value)
-	_file.save(_PATH)
+	_file.save(path)
 	_apply()
 	changed.emit()
 
@@ -64,7 +65,7 @@ func offer_time(level: String, time: float) -> bool:
 	if time >= best_time(level):
 		return false
 	_file.set_value("best", level, time)
-	_file.save(_PATH)
+	_file.save(path)
 	return true
 
 

@@ -8,6 +8,8 @@ const TAG := &"made"
 static func again(piece: Node) -> void:
 	if piece.is_node_ready():
 		piece.call(&"_build")
+		if piece is Node3D:
+			piece.update_gizmos()
 
 
 static func clear(of: Node) -> void:

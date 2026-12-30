@@ -1,0 +1,112 @@
+extends RefCounted
+# The way through the game: title, level select, a level played, paused, fallen from, finished and left. The screens share
+# the window and stop the clock, so this runs with nothing else going.
+
+const _FILE := "user://oxare_check.cfg"
+
+var run: SceneTree
+
+var _wrong := PackedStringArray()
+
+
+func _init(runner: SceneTree) -> void:
+	run = runner
+
+
+func all() -> Array[Array]:
+	return [["screens", screens, {}, true]]
+
+
+func _check(ok: bool, what: String) -> void:
+	if not ok:
+		_wrong.append(what)
+
+
+func _settled() -> void:
+	await run.process_frame
+	while Game._busy:
+		await run.process_frame
+
+
+func _press(button: Button) -> void:
+	_check(button.is_visible_in_tree(), "%s is not there to press" % button.name)
+	button.pressed.emit()
+	await _settled()
+
+
+func _act(action: StringName) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	run.root.push_input(event)
+	await _settled()
+
+
+func _steps(n: int) -> void:
+	for i in n:
+		await run.physics_frame
+
+
+func screens() -> void:
+	DirAccess.remove_absolute(_FILE)
+	var usual: String = Settings.path
+	var kept: ConfigFile = Settings._file
+	Settings.path = _FILE
+	Settings._file = ConfigFile.new()
+
+	Game.show_menu()
+	await _settled()
+	var menu: Menu = run.current_scene
+	_check(menu.get_node(^"%Home").visible and menu.get_node(^"%Continue").text == "PLAY", "the title does not offer to play")
+	await _press(menu.get_node(^"%ToOptions"))
+	_check(menu.get_node(^"%Options").visible, "the options do not open")
+	await _press(menu.get_node(^"%OptionsBack"))
+	await _press(menu.get_node(^"%ToLevels"))
+	var cards := menu.get_node(^"%Levels/%Cards").get_children()
+	_check(cards.size() == Game.CATALOG.worlds[0].shown().size(), "%d cards" % cards.size())
+
+	await _press(cards[0])
+	var play: Play = run.current_scene
+	_check(play._world.style == play.level.style, "the world wears another style than the level")
+	await _steps(150)
+	var from := play._ball.global_position
+	Input.action_press(&"roll_forward")
+	Input.action_press(&"steer_right")
+	await _steps(120)
+	Input.action_release(&"roll_forward")
+	Input.action_release(&"steer_right")
+	_check(play._ball.global_position.distance_to(from) > 1, "the throttle does not roll the ball")
+	_check(is_equal_approx(play._camera.heading, play.level.start_place().basis.get_euler().y - Settings.turn_speed), "steering right for a second turned the view to %.3f" % play._camera.heading)
+
+	await _act(&"pause")
+	_check(run.paused and play._pause.visible, "it does not pause")
+	var stopped := play.time
+	await _steps(20)
+	_check(play.time == stopped, "the clock runs while paused")
+	await _act(&"pause")
+	_check(not run.paused and not play._pause.visible, "it does not resume")
+
+	await _act(&"back_to_start")
+	await _steps(120)
+	_check(play.falls == 1 and play._ball.global_position.distance_to(from) < 0.1, "it does not go back to the start")
+
+	var goal: Goal = play.level.find_children("*", "Goal", true, false)[0]
+	PhysicsServer3D.body_set_state(play._ball.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, Transform3D(Basis.IDENTITY, goal.global_position + Vector3(0, 1.5, 0)))
+	await _steps(10)
+	_check(play._finish.visible, "the goal does not finish it")
+	_check(Settings.best_time(play.entry.id()) == play.time, "the time is not remembered")
+	await _press(play._finish.get_node(^"%Next"))
+	play = run.current_scene
+	_check(play.entry == Game.CATALOG.worlds[0].shown()[1], "next is not the next level")
+
+	await _act(&"pause")
+	await _press(play._pause.get_node(^"%Levels"))
+	menu = run.current_scene as Menu
+	_check(menu != null and menu.get_node(^"%Levels").visible and not run.paused, "leaving does not lead back to the levels")
+	_check(menu != null and menu.get_node(^"%Continue").text == "CONTINUE", "the title does not offer to go on")
+
+	run.unload_current_scene()
+	Settings.path = usual
+	Settings._file = kept
+	DirAccess.remove_absolute(_FILE)
+	run.result("screens", _wrong.is_empty(), ", ".join(_wrong) if _wrong else "title, levels, playing, pause, fall, finish, next, leave")

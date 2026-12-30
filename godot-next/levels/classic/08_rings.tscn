@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://pieces/platforms/curve.tscn" id="11_gmvkf"]
 [ext_resource type="PackedScene" path="res://pieces/platforms/hole.tscn" id="12_vem52"]
 [ext_resource type="PackedScene" path="res://pieces/rails/rails.tscn" id="13_awchb"]
+[ext_resource type="Resource" path="res://styles/dusk.tres" id="style"]
 
 [sub_resource type="Curve3D" id="Curve3D_s2bio"]
 _data = {
@@ -23,6 +24,7 @@ point_count = 4
 
 [node name="Rings" type="Node3D" unique_id=1349050571]
 script = ExtResource("1_4lduc")
+style = ExtResource("style")
 
 [node name="Picture" type="Camera3D" parent="." unique_id=1125757031]
 transform = Transform3D(0.44133693, -0.4928101, 0.74990666, 0, 0.83569825, 0.54918903, -0.8973415, -0.2423774, 0.36882448, 5.0393724, 1.6905501, -54.0215)

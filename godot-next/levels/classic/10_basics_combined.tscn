@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://pieces/loose/bridge.tscn" id="9_jswju"]
 [ext_resource type="PackedScene" path="res://pieces/rails/rails.tscn" id="10_0vmuo"]
 [ext_resource type="PackedScene" path="res://pieces/loose/plank.tscn" id="11_qefft"]
+[ext_resource type="Resource" path="res://styles/dusk.tres" id="style"]
 
 [sub_resource type="Curve3D" id="Curve3D_b1hb8"]
 _data = {
@@ -42,6 +43,7 @@ point_count = 9
 
 [node name="BasicsCombined" type="Node3D" unique_id=589603798]
 script = ExtResource("1_ayb7s")
+style = ExtResource("style")
 
 [node name="Picture" type="Camera3D" parent="." unique_id=622397069]
 transform = Transform3D(0.8762158, -0.2646646, 0.4027388, 0, 0.83569825, 0.54918903, -0.48191893, -0.48120812, 0.732252, -79.90759, 9.586534, -38.28654)
