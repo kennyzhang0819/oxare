@@ -36,7 +36,7 @@ func _draw(m: Model, rings: Array[Geo.Ring]) -> void:
 		var a := lerpf(-_REACH, _REACH, float(k) / n)
 		var wire := 0.035 if k in [0, n] else Machined.ROD
 		# The one its floor runs along is lit.
-		m.add(Surf.smooth(Geo.sweep_tube(beside(rings, sin(a) * (RADIUS + wire), -cos(a) * (RADIUS + wire)), wire, false, 8)), Paint.LIGHT if 2 * k == n else Paint.WHITE)
+		m.add(Surf.smooth(Geo.sweep_tube(beside(rings, sin(a) * (RADIUS + wire), -cos(a) * (RADIUS + wire)), wire, false, 8)), Paint.LIGHT if 2 * k == n else Paint.WHITE if k in [0, n] else Paint.IRON)
 	var bow := PackedVector3Array()
 	for k in _STEPS + 1:
 		var a := lerpf(-_REACH, _REACH, float(k) / _STEPS)
@@ -45,7 +45,7 @@ func _draw(m: Model, rings: Array[Geo.Ring]) -> void:
 	var ribs := spots(rings, _HOOPS, 0.05)
 	var level := Geo.rail_sides(ribs)
 	for i in ribs.size():
-		m.add(hoop, Paint.BLACK, Transform3D(Basis(level[i], level[i].cross(ribs[i].d), -ribs[i].d), ribs[i].c))
+		m.add(hoop, Paint.WHITE, Transform3D(Basis(level[i], level[i].cross(ribs[i].d), -ribs[i].d), ribs[i].c))
 
 
 # Its cross-section at a radius, as [side, up] from the axis: from the left lip under to the right one, or back.

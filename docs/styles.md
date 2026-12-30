@@ -6,7 +6,7 @@ The one in use is `styles/twilight.tres`, still an experiment. `styles/rain.tres
 
 ## Pieces
 
-Every piece is built from one stock, so that all of them look like one set: thin white metal bars an even step apart, held by black ones, open enough to see through, with one line of light. No colour, and nothing painted on: no stripes, arrows or marked corners. No solid lumps either.
+Every piece is built from one stock, so that all of them look like one set: thin white metal bars an even step apart, held by black ones, open enough to see through, with one line of light. What stands or hangs against the sky, tubes, columns, struts and arches, has it the other way round, dark bars through white hoops, or it would fade. No colour, and nothing painted on: no stripes, arrows or marked corners. No solid lumps either.
 
 What a piece does is told by how it is built, so a new one needs the right build:
 

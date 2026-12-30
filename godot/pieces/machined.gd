@@ -91,10 +91,10 @@ static func lantern(m: Model, size: Vector3, axis := 1) -> void:
 
 # Rods round the y axis between two hoops, from `low` to `high`, wrung round by `turn` on the way: with one it draws in at
 # the waist.
-static func rods_round(m: Model, radius: float, low: float, high: float, n: int, turn := 0.0) -> void:
+static func rods_round(m: Model, radius: float, low: float, high: float, n: int, turn := 0.0, paint: Material = Paint.WHITE) -> void:
 	for k in n:
 		var a := k * TAU / n
-		m.add(rod_between(Vector3(sin(a) * radius, low, cos(a) * radius), Vector3(sin(a + turn) * radius, high, cos(a + turn) * radius), ROD, 8), Paint.WHITE)
+		m.add(rod_between(Vector3(sin(a) * radius, low, cos(a) * radius), Vector3(sin(a + turn) * radius, high, cos(a + turn) * radius), ROD, 8), paint)
 
 
 static func hoop(radius: float, wire := 0.034, sides := 48) -> Surf:
@@ -178,10 +178,11 @@ static func slats(m: Model, size: Vector3, turn := Basis.IDENTITY) -> void:
 
 
 # A square cage along a line of points in a plane, `size` across and deep: what holds things up. `side` is square to the
-# plane. Thin rods through black hoops, and a black plate at each end.
+# plane. As on a Tube its bars are dark and its hoops white, or against the sky it would fade; a black plate at each end.
 static func strut(m: Model, pts: PackedVector3Array, size: Vector2, side: Vector3) -> void:
 	var line := _line(pts)
-	var out := size / 2 - Vector2.ONE * (ROD + 0.02)
+	var thick := ROD * 1.3
+	var out := size / 2 - Vector2.ONE * (thick + 0.015)
 	var places: Array[Vector2] = []
 	for s: float in [-1.0, 1.0]:
 		var n := steps(2 * out.x)
@@ -194,16 +195,16 @@ static func strut(m: Model, pts: PackedVector3Array, size: Vector2, side: Vector
 		var rod := PackedVector3Array()
 		for q in line:
 			rod.push_back(q.c + side * v.x + side.cross(q.d) * v.y)
-		m.add(bent(rod, ROD), Paint.WHITE)
+		m.add(bent(rod, thick), Paint.IRON)
 	var was := m.frame
-	var hoops := PathPiece.spots(line, 0.62, 0.04)
+	var hoops := PathPiece.spots(line, 1, 0.04)
 	for i in hoops.size():
 		var q := hoops[i]
 		m.frame = was * Transform3D(Basis(side, q.d, side.cross(q.d)), q.c)
 		if i in [0, hoops.size() - 1]:
 			m.put(Surf.rounded_box(Vector3(size.x + 0.04, 0.09, size.y + 0.04), 0.02, 1), Paint.BLACK, Vector3.ZERO)
 		else:
-			square(m, size, 0, 0.05, Paint.BLACK)
+			square(m, size + Vector2(0.03, 0.03), 0, 0.055, Paint.WHITE)
 	m.frame = was
 
 
