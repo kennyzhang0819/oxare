@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://play/stats.gd" id="1"]
+
+[node name="Stats" type="PanelContainer"]
+process_mode = 3
+mouse_filter = 2
+theme_type_variation = &"Readout"
+script = ExtResource("1")
+
+[node name="Text" type="Label" parent="."]
+theme_type_variation = &"Mono"
+horizontal_alignment = 2

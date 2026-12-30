@@ -6,6 +6,9 @@ extends Node3D
 
 signal finished
 
+## How it looks: one of styles/.
+@export var style: Style = preload("res://styles/rain.tres")
+
 # How far under the lowest thing in it a fallen ball turns up again.
 const _FALL := 7.0
 
@@ -14,6 +17,9 @@ const _FALL := 7.0
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
+		return
+	if get_tree().current_scene == self:
+		Game.play.call_deferred(scene_file_path)
 		return
 	_gravity()
 	Ball.FEEL.changed.connect(_gravity)

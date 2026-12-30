@@ -49,6 +49,14 @@ func go_home() -> void:
 	_going_home = true
 
 
+# The end of a level: it drifts up out of the player's hands.
+func float_up() -> void:
+	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
+	set_deferred(&"freeze", true)
+	var t := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(self, "global_position:y", global_position.y + 3, 4)
+
+
 # The level calls it when it falls out of the bottom.
 func fell_out() -> void:
 	go_home()

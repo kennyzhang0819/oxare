@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://play/pause_menu.gd" id="1"]
+[ext_resource type="Material" path="res://ui/glass.tres" id="2"]
+[ext_resource type="PackedScene" path="res://ui/options.tscn" id="3"]
+
+[node name="PauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3)
+
+[node name="Centre" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Centre"]
+material = ExtResource("2")
+layout_mode = 2
+theme_type_variation = &"Glass"
+
+[node name="Main" type="VBoxContainer" parent="Centre/Card"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Centre/Card/Main"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Gap" type="Control" parent="Centre/Card/Main"]
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="Centre/Card/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Primary"
+text = "Resume"
+
+[node name="Again" type="Button" parent="Centre/Card/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Restart"
+
+[node name="Options" type="Button" parent="Centre/Card/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Options"
+
+[node name="Levels" type="Button" parent="Centre/Card/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Leave level"
+
+[node name="OptionsPage" type="VBoxContainer" parent="Centre/Card"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Heading" type="Label" parent="Centre/Card/OptionsPage"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "OPTIONS"
+horizontal_alignment = 1
+
+[node name="Options" parent="Centre/Card/OptionsPage" instance=ExtResource("3")]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="Centre/Card/OptionsPage"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Back"

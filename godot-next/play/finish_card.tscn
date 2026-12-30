@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://play/finish_card.gd" id="1"]
+[ext_resource type="Material" path="res://ui/glass.tres" id="2"]
+
+[node name="FinishCard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Centre" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Centre"]
+material = ExtResource("2")
+layout_mode = 2
+theme_type_variation = &"Glass"
+
+[node name="Lines" type="VBoxContainer" parent="Centre/Card"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heading" type="Label" parent="Centre/Card/Lines"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "LEVEL COMPLETE"
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Centre/Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Clock"
+theme_override_font_sizes/font_size = 40
+text = "0:12.34"
+horizontal_alignment = 1
+
+[node name="Best" type="Label" parent="Centre/Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+text = "New best time"
+horizontal_alignment = 1
+
+[node name="Falls" type="Label" parent="Centre/Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "No falls"
+horizontal_alignment = 1
+
+[node name="Gap" type="Control" parent="Centre/Card/Lines"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Centre/Card/Lines"]
+layout_mode = 2
+alignment = 1
+
+[node name="Next" type="Button" parent="Centre/Card/Lines/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Primary"
+text = "Next level"
+
+[node name="Again" type="Button" parent="Centre/Card/Lines/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Again"
+
+[node name="Levels" type="Button" parent="Centre/Card/Lines/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Levels"

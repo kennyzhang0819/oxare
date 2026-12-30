@@ -114,7 +114,16 @@ enum Weather { NONE, RAIN, SNOW, EMBERS }
 static var worn: Style
 
 
-# Paints every piece. World.wear() does the sky and the rest.
+# Every style there is, by file name.
+static func all() -> Array[Style]:
+	var out: Array[Style] = []
+	for file in ResourceLoader.list_directory("res://styles"):
+		if file.get_extension() == "tres":
+			out.append(load("res://styles/" + file))
+	return out
+
+
+# Paints every piece. Surroundings.wear() does the sky and the rest.
 func paint() -> void:
 	worn = self
 	for key: String in ["deck", "rim", "recess", "body", "trim", "panel", "dark", "light", "loose", "launch", "danger", "glass", "ball", "ball_groove", "ball_light"]:

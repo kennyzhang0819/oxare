@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/setting_slider.tscn" id="1"]
+[ext_resource type="Script" path="res://ui/setting_switch.gd" id="2"]
+[ext_resource type="Script" path="res://ui/quality_choice.gd" id="3"]
+
+[node name="Options" type="VBoxContainer"]
+custom_minimum_size = Vector2(320, 0)
+
+[node name="Turn" parent="." instance=ExtResource("1")]
+setting = &"turn_speed"
+text = "Turn speed"
+low = 0.5
+high = 6.0
+usual = 1.8
+
+[node name="Mouse" parent="." instance=ExtResource("1")]
+setting = &"mouse_speed"
+text = "Mouse speed"
+low = 0.0005
+high = 0.01
+step = 0.0005
+usual = 0.0025
+
+[node name="Distance" parent="." instance=ExtResource("1")]
+setting = &"camera_distance"
+text = "Camera distance"
+low = 3.0
+high = 7.0
+step = 0.25
+
+[node name="Height" parent="." instance=ExtResource("1")]
+setting = &"camera_height"
+text = "Camera height"
+low = 1.0
+high = 4.0
+step = 0.25
+
+[node name="Graphics" type="HBoxContainer" parent="."]
+
+[node name="Text" type="Label" parent="Graphics"]
+size_flags_horizontal = 3
+text = "Graphics"
+
+[node name="Choice" type="OptionButton" parent="Graphics"]
+custom_minimum_size = Vector2(130, 0)
+script = ExtResource("3")
+
+[node name="HoldMouse" type="CheckButton" parent="."]
+tooltip_text = "On, the mouse belongs to the game while you play, and Esc lets it go. Off, hold a button and drag to turn."
+mouse_default_cursor_shape = 2
+text = "Hold the mouse"
+script = ExtResource("2")
+setting = &"hold_mouse"
+
+[node name="Fullscreen" type="CheckButton" parent="."]
+tooltip_text = "F11 does this too."
+mouse_default_cursor_shape = 2
+text = "Fullscreen"
+script = ExtResource("2")
+setting = &"fullscreen"
+
+[node name="Vsync" type="CheckButton" parent="."]
+tooltip_text = "Keeps frames in step with the screen. Off, they come as fast as they can, and may tear."
+mouse_default_cursor_shape = 2
+text = "V-sync"
+script = ExtResource("2")
+setting = &"vsync"
+
+[node name="Stats" type="CheckButton" parent="."]
+tooltip_text = "Frame rate, and what a frame costs, while playing."
+mouse_default_cursor_shape = 2
+text = "Performance stats"
+script = ExtResource("2")
+setting = &"show_stats"

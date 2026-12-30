@@ -13,16 +13,23 @@ config_version=5
 config/name="Oxare"
 config/description="Roll a ball through levels in the sky."
 config/version="0.1"
-run/main_scene="res://main/main.tscn"
+run/main_scene="res://menu/menu.tscn"
 config/features=PackedStringArray("4.8")
-boot_splash/bg_color=Color(0.5568628, 0.77254903, 1, 1)
+boot_splash/bg_color=Color(0.039, 0.043, 0.059, 1)
 boot_splash/show_image=false
 config/icon="res://icon.svg"
+
+[autoload]
+
+Settings="*res://globals/settings.gd"
+Game="*res://globals/game.gd"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=800
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [gui]
 
@@ -331,6 +338,27 @@ fullscreen={
 "pressed": false,
 "keycode": 0,
 "physical_keycode": 4194342,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+next_style={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 4194306,
 "key_label": 0,
 "unicode": 0,
 "location": 0,

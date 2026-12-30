@@ -26,8 +26,8 @@ extends Resource
 @export_range(0, 5, 0.1) var prop_damping := 0.8
 @export_range(0.1, 3, 0.05) var slide_mass := 0.75
 ## Slowing of a let-go slider, by how fast it goes and whatever its speed.
-@export_range(0, 10, 0.25) var slide_drag := 0.3
-@export_range(0, 15, 0.25) var slide_friction := 0.4
+@export_range(0, 10, 0.05) var slide_drag := 0.3
+@export_range(0, 15, 0.05) var slide_friction := 0.4
 
 @export_group("Launchers")
 ## Share of its speed a bumper throws the ball back with, and the least it ever throws with.
