@@ -11,6 +11,8 @@ godot --path godot --import   # once after cloning
 godot --path godot
 ```
 
+The very first import complains that the theme's fonts and icons can't be loaded, as it reaches the theme before them. It only does so once.
+
 WASD or the arrow keys, a gamepad, or a finger on the joystick roll the ball; the mouse or a drag turns the view. R goes back to the start, Esc pauses, F11 is fullscreen.
 
 Run from the project (not from an exported build) there are two more keys while playing: **Tab** steps through the styles, Shift+Tab back, and **T** opens the feel dials. Save there writes them to `ball/feel.tres`.
