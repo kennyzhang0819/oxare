@@ -49,6 +49,8 @@ class Part:
 	var state: PhysicsDirectBodyState3D
 	# Waiting to be touched before it falls (`freeze`).
 	var frozen := false
+	# Where it was before the latest step: a frame is drawn part way from there to `at`.
+	var was: Transform3D
 
 	var at: Transform3D:
 		get: return state.transform
@@ -113,6 +115,8 @@ var spinners := {}
 # Every collider as (shape, body, local transform), for the editor's hitbox view.
 var shapes: Array[Array] = []
 
+# Every part with a body of its own.
+var _parts: Array[Part] = []
 var _bodies: Array[RID] = []
 var _joints: Array[RID] = []
 var _fixed_bodies := {}
@@ -169,6 +173,8 @@ func _init(on_level: Dictionary, from: Variant = null, with: Tuning = Tuning.t) 
 	_shape(ball.rid, sphere)
 	PhysicsServer3D.body_set_max_contacts_reported(ball.rid, 32)
 	_query.exclude = [ball.rid]
+	for p in _parts:
+		p.was = p.at
 
 
 # Frees every body; the sim is no use afterwards.
@@ -250,6 +256,7 @@ func _part(index: int, body: RID) -> Part:
 	p.index = index
 	p.rid = body
 	p.state = PhysicsServer3D.body_get_direct_state(body)
+	_parts.append(p)
 	return p
 
 
@@ -629,6 +636,7 @@ func _add_moving(i: int, p: Dictionary) -> void:
 			b.rid = _body(PhysicsServer3D.BODY_MODE_KINEMATIC, b.track.at(0), SOLID, BEAN_FRICTION)
 			b.state = PhysicsServer3D.body_get_direct_state(b.rid)
 			_shape(b.rid, _capsule(Level.BEAN_R, p.len))
+			_parts.append(b)
 			_beans.append(b)
 			planks.append(b)
 
@@ -825,6 +833,8 @@ func _add_gate(i: int, p: Dictionary, place: Transform3D) -> void:
 # the player faces; `throttle` pushes along it.
 func tick(throttle: float, fx: float, fz: float) -> void:
 	settle()
+	for p in _parts:
+		p.was = p.at
 	_push_ball(throttle, fx, fz)
 	_move_bodies()
 	_v0 = ball.state.linear_velocity
@@ -862,6 +872,7 @@ func respawn() -> void:
 	ball.state.transform = Transform3D(ball.state.transform.basis, spawn)
 	ball.state.linear_velocity = Vector3.ZERO
 	ball.state.angular_velocity = Vector3.ZERO
+	ball.was = ball.at
 
 
 # Direction along a tube at `b`, when it is inside one between its two mouths, with that tube.

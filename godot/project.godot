@@ -21,3 +21,9 @@ jolt_physics_3d/simulation/penetration_slop=0.001
 jolt_physics_3d/simulation/speculative_contact_distance=0.01
 jolt_physics_3d/collisions/collision_margin_fraction=1.0
 jolt_physics_3d/limits/max_angular_velocity=100.0
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=2
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+textures/default_filters/anisotropic_filtering_level=4
