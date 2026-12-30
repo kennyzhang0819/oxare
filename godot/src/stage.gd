@@ -46,6 +46,22 @@ func _key(p: Dictionary) -> String:
 	return "%s%s" % [p, holes]
 
 
+# The box round everything drawn under `of`, in the frame of whatever holds its topmost 3D node.
+static func bounds(of: Node3D) -> AABB:
+	var out := AABB()
+	var first := true
+	for m: MeshInstance3D in of.find_children("*", "MeshInstance3D", true, false):
+		var at := m.transform
+		var up := m.get_parent()
+		while up is Node3D:
+			at = up.transform * at
+			up = up.get_parent()
+		var box := at * m.get_aabb()
+		out = box if first else out.merge(box)
+		first = false
+	return out
+
+
 # --- Play ---
 
 # Poses everything the physics moves `f` of the way from the step before last to the last one.

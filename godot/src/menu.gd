@@ -74,15 +74,17 @@ func _open(page: Control, back := Callable()) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.pressed:
 		return
+	var act := Callable()
 	if event.physical_keycode == KEY_S and event.ctrl_pressed and event.shift_pressed:
-		toggle_admin.emit()
-	elif event.keycode == KEY_ESCAPE and _back.is_valid():
-		_back.call()
+		act = toggle_admin.emit
+	elif event.keycode == KEY_ESCAPE:
+		act = _back
 	elif event.keycode in [KEY_LEFT, KEY_RIGHT] and _tabs:
-		_turn(-1 if event.keycode == KEY_LEFT else 1)
-	else:
-		return
-	get_viewport().set_input_as_handled()
+		act = _turn.bind(-1 if event.keycode == KEY_LEFT else 1)
+	if act.is_valid():
+		# First, as acting may take this screen away.
+		get_viewport().set_input_as_handled()
+		act.call()
 
 
 # --- Home and options ---

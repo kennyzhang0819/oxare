@@ -80,7 +80,13 @@ static func remove(id: String) -> void:
 
 static func _write_index() -> String:
 	var ids := _index.keys()
-	ids.sort()
+	# The order the web version writes: plain numbers first, by size, then the rest by name.
+	ids.sort_custom(func(a: String, b: String) -> bool:
+		var na := a == str(a.to_int())
+		var nb := b == str(b.to_int())
+		if na != nb:
+			return na
+		return a.to_int() < b.to_int() if na else a < b)
 	var lines := PackedStringArray()
 	for id: String in ids:
 		lines.push_back('  "%s": "%s"' % [id, _index[id]])
@@ -121,7 +127,7 @@ static func take(level: Dictionary) -> Image:
 			if i >= 0:
 				of = stage.pieces[i]
 				break
-		var box := bounds(of)
+		var box := Stage.bounds(of)
 		# A goal's beam would otherwise set the framing.
 		box.size.y = minf(box.size.y, 6)
 		centre = box.get_center()
@@ -142,7 +148,7 @@ static func pieces(on: Callable) -> void:
 			await _turn()
 			var stage := Stage.new()
 			stage.show_level({"pieces": [k[1]]}, not k[0] in PLAIN)
-			var box := bounds(stage)
+			var box := Stage.bounds(stage)
 			if k[0] == "goal":
 				box.size.y = minf(box.size.y, 2.5)
 			if k[0] == "magnet":
@@ -163,21 +169,6 @@ static func variant(v: Dictionary) -> Dictionary:
 	var p := Level.new_piece(v.base)
 	p.merge(v.set, true)
 	return p
-
-
-static func bounds(of: Node3D) -> AABB:
-	var out := AABB()
-	var first := true
-	for m: MeshInstance3D in of.find_children("*", "MeshInstance3D", true, false):
-		var at := m.transform
-		var up := m.get_parent()
-		while up is Node3D:
-			at = up.transform * at
-			up = up.get_parent()
-		var box := at * m.get_aabb()
-		out = box if first else out.merge(box)
-		first = false
-	return out
 
 
 # Pictures are taken one at a time, however many are asked for at once.
