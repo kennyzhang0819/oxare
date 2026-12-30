@@ -1,7 +1,8 @@
 @tool
 class_name Turnstile
 extends AnimatableBody3D
-# Gates of flat steel bars round a post that swing freely about it: the ball shoves its way through. Its origin is on the surface.
+# Gates of flat steel bars round a post that swing freely about it: the ball shoves its way through. Its origin is on
+# the surface.
 
 const _POST := 0.24
 const _THICK := 0.14

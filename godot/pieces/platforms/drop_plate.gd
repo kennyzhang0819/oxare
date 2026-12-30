@@ -1,6 +1,6 @@
 @tool
 class_name DropPlate
-extends AnimatableBody3D
+extends Node3D
 # Loose steel tiles hanging side by side in the air that give way: once touched they shiver for a moment, then fall apart,
 # and after a while they come back up. Its origin is on their surface.
 

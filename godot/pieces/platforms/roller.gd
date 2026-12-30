@@ -1,8 +1,8 @@
 @tool
 class_name Roller
-extends AnimatableBody3D
-# A drum of steel staves lying along z that turns under the ball and carries it off sideways, so it has to be steered against. Its
-# origin is on the top of it, at its middle.
+extends Node3D
+# A drum of steel staves lying along z that turns under the ball and carries it off sideways, so it has to be steered
+# against. Its origin is on the top of it, at its middle.
 
 @export_range(2, 40, 0.5, "or_greater") var length := 8.0:
 	set(v):

@@ -71,7 +71,7 @@ All of them are in `levels/workshop/01_steelyard.tscn`, one after another.
 
 ## Physics
 
-Jolt at 120 steps a second, drawn in between by Godot's physics interpolation. Given the same 5 seconds of input the ball ends within 0.01 to 0.13 units of where the web version puts it, on every level.
+Jolt at 120 steps a second, drawn in between by Godot's physics interpolation. Given the same 5 seconds of input the ball ends within 0.01 to 0.12 units of where the web version puts it, on every level but the two where it goes over an edge in that time, as edges are finer here.
 
 - **Friction and bounce**: the web version's engine averages a pair's values; Godot takes the lower friction and adds the bounces. The ball has friction 1, so every other body is given `(1 + friction) / 2`, and half its bounce.
 - **The floor is one body.** A level welds its still, level platforms into one mesh as it opens (`FloorMesh`), because separate ones make the ball hop at every seam. Edges only weld where their corners meet, hence the half-unit grid. [platforms.md](platforms.md) has how floors and seams work. An open edge is finer here than in the web version: rounded over 0.16, dropping 0.12 (`Platform.LIP`, `LIP_DROP`), while a seam stays 0.45 wide, or the ball would hop on it.

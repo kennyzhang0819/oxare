@@ -1,8 +1,9 @@
 @tool
 class_name Support
 extends AnimatableBody3D
-# Three struts, each a pair of iron blades, that hold one platform up over another. Its origin is on the lower one's edge, at its surface, with +z
-# out over the drop: each pillar runs out of the side wall, bends up and meets the upper one's underside.
+# Three struts, each a pair of iron blades, that hold one platform up over another. Its origin is on the lower one's
+# edge, at its surface, with +z out over the drop: each pillar runs out of the side wall, bends up and meets the upper
+# one's underside.
 
 const _FOOT := 0.05
 

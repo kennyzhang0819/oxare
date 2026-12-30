@@ -215,20 +215,6 @@ static func sweep_strip(rings: Array[Ring], line: PackedVector2Array) -> Tris:
 	return out
 
 
-# A thick-walled tube between two radii as convex blocks, one per ring pair per side. `r_in` must sit far enough out
-# that each block's flat inner face clears the bore.
-static func tube_wall_blocks(rings: Array[Ring], r_in: float, r_out: float, sides := 20) -> Array[PackedVector3Array]:
-	var inner := sweep_tube(rings, r_in, true, sides).pos
-	var outer := sweep_tube(rings, r_out, false, sides).pos
-	var out: Array[PackedVector3Array] = []
-	for i in rings.size() - 1:
-		for j in sides:
-			var a := i * sides + j
-			var b := i * sides + (j + 1) % sides
-			out.append(PackedVector3Array([inner[a], outer[a], inner[b], outer[b], inner[a + sides], outer[a + sides], inner[b + sides], outer[b + sides]]))
-	return out
-
-
 # A torus round the origin with its axis along `axis`: ring radius `big`, tube radius `r`.
 static func torus(big: float, r: float, tube_sides := 10, segments := 48, axis := Vector3.UP) -> Tris:
 	var out := Tris.new()

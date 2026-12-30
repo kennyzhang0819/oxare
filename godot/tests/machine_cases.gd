@@ -12,7 +12,7 @@ func _init(runner: SceneTree) -> void:
 
 
 func all() -> Array[Array]:
-	return [["piston flush", piston_flush], ["piston lifts", piston_lifts], ["piston blocks", piston_blocks], ["pendulum", pendulum], ["turnstile", turnstile], ["posts", posts], ["grating", surface.bind(Slab.Surface.GRATING)], ["slats", surface.bind(Slab.Surface.SLATS)], ["chute", chute], ["roller", roller], ["turntable", turntable], ["balance plate", balance_plate], ["drop plate", drop_plate], ["booster", booster], ["booster backwards", booster_backwards]]
+	return [["piston flush", piston_flush], ["piston lifts", piston_lifts], ["piston blocks", piston_blocks], ["pendulum", pendulum], ["turnstile", turnstile], ["posts", posts], ["grating", surface.bind(Slab.Surface.GRATING)], ["slats", surface.bind(Slab.Surface.SLATS)], ["chute", chute], ["roller", roller], ["turntable", turntable], ["balance plate", balance_plate], ["drop plate", drop_plate], ["booster", booster], ["booster backwards", booster_backwards], ["shapes", shapes]]
 
 
 # A piece from its scene, set up as told.
@@ -223,3 +223,20 @@ func booster_backwards() -> void:
 		furthest = maxf(furthest, w.ball.z)
 	w.free_world()
 	run.result("booster backwards", furthest < 4, "ball got to z %.2f of the 4 its middle is at" % furthest)
+
+
+# Every body of every piece has a shape, or the editor marks it with a warning wherever it is used.
+func shapes() -> void:
+	var bare := PackedStringArray()
+	for dir in DirAccess.get_directories_at("res://pieces"):
+		for file in ResourceLoader.list_directory("res://pieces/" + dir):
+			# Parts a piece makes for itself are not put in levels.
+			if file.get_extension() != "tscn" or file in ["gate_cube.tscn", "gate_link.tscn", "bridge_plank.tscn"]:
+				continue
+			var p := piece(dir + "/" + file.get_basename())
+			run.root.add_child(p)
+			for body: Node in [p] + p.find_children("*", "CollisionObject3D", true, false):
+				if body is CollisionObject3D and body.get_shape_owners().is_empty():
+					bare.append(file)
+			p.free()
+	run.result("shapes", bare.is_empty(), "every body has one" if bare.is_empty() else "none on " + ", ".join(bare))

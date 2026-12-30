@@ -1,7 +1,8 @@
 @tool
 class_name Start
 extends AnimatableBody3D
-# The pad the ball starts on: a steel ring with a line of light in it round a shallow iron bowl. Turn it to choose which way the player first looks (-z).
+# The pad the ball starts on: a steel ring with a line of light in it round a shallow iron bowl. Turn it to choose which
+# way the player first looks (-z).
 
 const RADIUS := 1.03
 const HEIGHT := 0.22

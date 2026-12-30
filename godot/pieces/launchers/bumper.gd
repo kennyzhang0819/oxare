@@ -42,5 +42,5 @@ func struck_by(ball: Ball) -> void:
 		if _squash:
 			_squash.kill()
 		_tyre.scale = Vector3(1.1, 0.8, 1.1)
-		_squash = create_tween()
+		_squash = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 		_squash.tween_property(_tyre, ^"scale", Vector3.ONE, 0.45).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)

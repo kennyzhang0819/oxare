@@ -1,6 +1,6 @@
 @tool
 class_name BalancePlate
-extends AnimatableBody3D
+extends Node3D
 # A round plate balanced on the tip of a cone. It leans whichever way the ball goes, and comes level again without it. Its
 # origin is on the plate, at its middle.
 

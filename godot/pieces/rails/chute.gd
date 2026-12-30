@@ -1,7 +1,8 @@
 @tool
 class_name Chute
 extends PathPiece
-# A steel half-pipe in slim black ribs, open above, that the ball can ride up the sides of. Its curve is the line its floor runs along.
+# A steel half-pipe in slim black ribs, open above, that the ball can ride up the sides of. Its curve is the line its
+# floor runs along.
 
 const RADIUS := 1.1
 const _WALL := 0.1

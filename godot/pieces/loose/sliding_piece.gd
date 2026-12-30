@@ -2,8 +2,8 @@
 @abstract
 class_name SlidingPiece
 extends AnimatableBody3D
-# Something on a track along its own x, a slot in the deck with light in it: the ball shoves it along and it slows by itself once let go. Its origin is
-# the middle of the track, on the surface.
+# Something on a track along its own x, a slot in the deck with light in it: the ball shoves it along and it slows by
+# itself once let go. Its origin is the middle of the track, on the surface.
 
 const FEEL: Feel = preload("res://ball/feel.tres")
 # Seconds after the ball last touched it before it is slowed: the ball bounces on and off what it pushes.

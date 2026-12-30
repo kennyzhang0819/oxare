@@ -219,42 +219,6 @@ static func twisted(side: float, h: float, turn: float, steps := 28) -> Surf:
 	return out
 
 
-# A box about the origin with its eight corners sliced off, `cut` along each edge.
-static func cut_box(size: Vector3, cut: float) -> Surf:
-	var out := Surf.new()
-	for f in _FACES:
-		var n: Vector3 = f[0]
-		var u: Vector3 = f[1]
-		var d: Vector3 = f[2]
-		var hu := absf(u.dot(size)) / 2
-		var hd := absf(d.dot(size)) / 2
-		var pts: Array[int] = []
-		for q: Vector2 in [Vector2(cut - hu, -hd), Vector2(hu - cut, -hd), Vector2(hu, cut - hd), Vector2(hu, hd - cut), Vector2(hu - cut, hd), Vector2(cut - hu, hd), Vector2(-hu, hd - cut), Vector2(-hu, cut - hd)]:
-			pts.append(out.vert(n * absf(n.dot(size)) / 2 + u * q.x + d * q.y, n))
-		for i in range(1, 7):
-			out.tri(pts[0], pts[i], pts[i + 1])
-	return out
-
-
-# The eight slices themselves, as faces.
-static func cut_corners(size: Vector3, cut: float) -> Surf:
-	var out := Surf.new()
-	for x: float in [-1.0, 1.0]:
-		for y: float in [-1.0, 1.0]:
-			for z: float in [-1.0, 1.0]:
-				var s := Vector3(x, y, z)
-				var v := s * size / 2
-				var n := s.normalized()
-				var a := out.vert(v - Vector3(x * cut, 0, 0), n)
-				var b := out.vert(v - Vector3(0, y * cut, 0), n)
-				var c := out.vert(v - Vector3(0, 0, z * cut), n)
-				if x * y * z > 0:
-					out.tri(a, c, b)
-				else:
-					out.tri(a, b, c)
-	return out
-
-
 # The strip between two loops of as many points each, facing up or out.
 static func between(outer: PackedVector3Array, inner: PackedVector3Array) -> Surf:
 	var out := Surf.new()
@@ -361,12 +325,6 @@ static func patch(outline: PackedVector2Array) -> Surf:
 # A rectangular light strip `strip` wide.
 static func frame(w: float, h: float, strip: float) -> Surf:
 	return flat([Poly.rect(w, h), Poly.rect(w - 2 * strip, h - 2 * strip)])
-
-
-# An arrowhead pointing +y, `w` across and its arms `t` thick, its point at the origin.
-static func arrow(w: float, t: float, slope := 0.6) -> Surf:
-	var h := w / 2 * slope
-	return patch(PackedVector2Array([Vector2(0, 0), Vector2(w / 2, -h), Vector2(w / 2, -h - t), Vector2(0, -t), Vector2(-w / 2, -h - t), Vector2(-w / 2, -h)]))
 
 
 # A flat ring between two radii.
@@ -512,13 +470,3 @@ static func rounded_solid(a: PackedVector3Array, b: PackedVector3Array, r: float
 					else:
 						out.tri(c, p, q)
 	return out
-
-
-# A rounded solid from corners listed in pairs, one from each of its two matching ends.
-static func rounded_pairs(corners: PackedVector3Array, r: float) -> Surf:
-	var a := PackedVector3Array()
-	var b := PackedVector3Array()
-	for i in range(0, corners.size(), 2):
-		a.push_back(corners[i])
-		b.push_back(corners[i + 1])
-	return rounded_solid(a, b, r)

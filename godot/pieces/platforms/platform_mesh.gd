@@ -1,6 +1,7 @@
 class_name PlatformMesh
 # A platform as it is drawn: two thin steel plates, framing the deck above and below, and between them a black core set
-# back from their edges with light in it. Built as a flat strip, x along its length and z across, then bent. Set what it needs, then build(). docs/platforms.md.
+# back from their edges with light in it. Built as a flat strip, x along its length and z across, then bent. Set what it
+# needs, then build(). docs/platforms.md.
 
 # What each group of triangles is; a mesh has one surface per kind it uses.
 enum { FACE, WALL, LIP, BORDER }

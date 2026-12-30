@@ -1,8 +1,8 @@
 @tool
 class_name Gate
 extends AnimatableBody3D
-# Two arches of paired iron blades over a lane with a rail between them, and a heavy cube hung from the rail on a chain. Its origin is on
-# the platform's surface, midway between the arches; the lane runs along z.
+# Two arches of paired iron blades over a lane with a rail between them, and a heavy cube hung from the rail on a chain.
+# Its origin is on the platform's surface, midway between the arches; the lane runs along z.
 
 const _CORNER := 0.6
 const _ROUND := 0.07
