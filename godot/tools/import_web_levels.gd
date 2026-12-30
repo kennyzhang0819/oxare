@@ -1,7 +1,8 @@
 extends SceneTree
 # Brings levels made in the web version over as scenes. From the repo root, all of them or only the named ones:
 #   godot --headless --path godot --script res://tools/import_web_levels.gd -- 01 n01
-# It overwrites their scenes in levels/, changes made in Godot included, and adds new ones to levels/catalog.tres.
+# It overwrites their scenes in levels/, changes made in Godot included but for the style, and adds new ones to
+# levels/catalog.tres.
 
 const FROM := "res://../src/levels"
 const TO := "res://levels"
@@ -41,6 +42,11 @@ func _bring(data: Dictionary, catalog: LevelCatalog) -> void:
 	root.add_child(made.level)
 	made.add_camera(data)
 	made.level.set_script(load("res://level/level.gd"))
+	if ResourceLoader.exists(path):
+		# It keeps the look it was given here.
+		var old: Node = (load(path) as PackedScene).instantiate()
+		made.level.style = old.style
+		old.free()
 	var scene := PackedScene.new()
 	scene.pack(made.level)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))

@@ -1,77 +1,77 @@
 # The Godot version
 
-`godot/` is the whole game on Godot 4.8: menus, play mode, level editor and checks, in GDScript with no add-ons. It is a native port of the web version in `src/`, which still works and is unchanged.
+`godot/` is the game on Godot 4.8, built the way Godot wants it: levels, pieces and screens are scenes, looks are resources, and levels are made in Godot's own editor. The web version in `src/` is where it came from and still works by itself.
 
 ## Run it
 
-Install [Godot 4.8](https://godotengine.org/download) (the standard build), then open `godot/project.godot` and press Play. Or from the repo root:
+Install [Godot 4.8](https://godotengine.org/download) (the standard build), open `godot/project.godot` and press Play. Or from the repo root:
 
 ```
 godot --path godot --import   # once after cloning
 godot --path godot
 ```
 
-Opening the project in the editor does the import for you. Without it the scripts can't find each other.
+WASD or the arrow keys, a gamepad, or a finger on the joystick roll the ball; the mouse or a drag turns the view. R goes back to the start, Esc pauses, F11 is fullscreen.
 
-Controls and the level editor work as in [levels.md](levels.md). What a native game adds: Quit on the home screen, and F11 or the Options switch for fullscreen. `Ctrl+Shift+S` on the menu opens the admin panel, with New level, Edit, Duplicate and the rest.
+Run from the project (not from an exported build) there are two more keys while playing: **Tab** steps through the styles, Shift+Tab back, and **T** opens the feel dials. Save there writes them to `ball/feel.tres`.
 
-## What the two versions share
+## Making levels
 
-- **Levels**: `src/levels/*.json`. Run from the project folder, Godot reads and saves these same files, in the same format and layout, so a level saved in either version plays in both.
-- **Menu pictures**: `public/thumbs/`. Saving a level takes its picture again.
+Open a scene in `levels/`, or make one with Project > Tools > New Level, which also adds it to the catalog. The level is shown in its style as you work, and F6 (Cmd+R on a Mac) plays it.
 
-An exported build carries its own copy of both, so it plays every level but can't save any.
+- **Pieces** are the scenes in `pieces/`. Drag one in and set it up in the inspector; every setting has a tooltip or says what it is.
+- **Sizes**: drag the dots on a selected piece's sides. They move in half units, which keeps platforms on the grid their floors are welded on; for the same when moving pieces, turn on snapping (Y) and set it to 0.5 or 1. Hold Alt to size both sides at once.
+- **Moving platforms**: put a `mover` in and whatever should ride it under it, then draw its curve. Beans, tubes, rails and fences are drawn as curves too.
+- **Holes**: put a `hole` under the slab it goes through.
+- **Style**: the level's root has it ([styles.md](styles.md)).
+- **Its card**: the level select's picture is what the camera named `Picture` sees. Project > Tools > Take Level Pictures takes them all again; do it after changing a style.
+- `levels/catalog.tres` holds the names, the order and which levels are hidden.
 
-Player settings and best times are kept in `user://oxare.cfg`, not shared with the browser.
+Units are the web version's ([levels.md](levels.md) "Units"): 1 along the ground is one grid cell, 1 up is one platform's thickness.
 
-## Export
+To bring over a level made in the web version's editor, from the repo root: `godot --headless --path godot --script res://tools/import_web_levels.gd -- 05 n01`, with the names of its files in `src/levels/`. It replaces the scene of that name, changes made in Godot included, but keeps its style.
 
-In the editor: Project > Export, with presets for macOS, Windows and Linux (install the export templates when it asks). `addons/oxare_export` packs the levels and pictures into the build, and `check/` is left out. Builds land in `godot/build/`, which git ignores. The macOS preset signs ad hoc only: to give the build to other people it needs your own signing identity.
+## Where things are
+
+| | |
+| --- | --- |
+| `pieces/` | the pieces, by kind; `made.gd` is how each builds itself from its settings |
+| `level/` | `Level`, the root of every level scene, and the catalog's resources |
+| `levels/` | the levels, their pictures and the catalog |
+| `ball/` | the ball and `feel.tres`, the dials it is played by |
+| `play/`, `menu/` | playing a level; the title and level select |
+| `ui/` | the theme, the smoked glass, the options |
+| `globals/` | `Game` goes from screen to screen, `Settings` remembers choices and best times (`user://oxare.cfg`) |
+| `styles/`, `world/` | how levels look: the styles, and the sky, sea, sun and weather they dress |
+| `art/` | materials, shaders, the SVG pictures on pieces |
+| `geometry/` | outlines, sweeps and meshes in code, nothing in it knows about the game |
+| `addons/level_tools/` | the size handles and the Tools menu entries |
+| `tools/`, `tests/` | the importer and the picture taker; the checks. Neither goes into a build |
+
+**A new piece** is a scene with a `@tool` script. It draws and collides from its settings in `_build()`, calls `Made.again(self)` from each setter, and hands everything it makes to `Made`, so none of it is saved into levels. `Model.shared()` keeps one mesh for all pieces set up alike. Paint it with `Paint`'s materials only, so that every style colours it.
+
+## Physics
+
+Jolt at 120 steps a second, drawn in between by Godot's physics interpolation. Given the same 5 seconds of input the ball ends within 0.01 to 0.13 units of where the web version puts it, on every level.
+
+- **Friction and bounce**: the web version's engine averages a pair's values; Godot takes the lower friction and adds the bounces. The ball has friction 1, so every other body is given `(1 + friction) / 2`, and half its bounce.
+- **The floor is one body.** A level welds its still, level platforms into one mesh as it opens (`FloorMesh`), because separate ones make the ball hop at every seam. Edges only weld where their corners meet, hence the half-unit grid. [platforms.md](platforms.md) has the shape of edges and seams.
+- **The ball steps last** (`process_physics_priority`), so what pieces did to it this step counts at once.
+- **What rides a mover** is its child, and the mover carries it with a tween in the physics step.
+- **Layers** are named in the project settings and in `Layers`.
+
+## Graphics
+
+Forward+, with four levels of quality in the options (`world/quality.gd`): resolution scale, antialiasing, shadows, ambient occlusion, reflections, cloud detail and how much weather there is. A graphics card of its own starts on High, anything else on Medium, a phone on Low. Options > Performance stats shows what a frame costs.
 
 ## Checks
 
 ```
-godot --headless --path godot --fixed-fps 120 --script res://check/check.gd
+godot --headless --path godot --fixed-fps 120 --script res://tests/run.gd
 ```
 
-It loads, draws and starts every level, runs each piece's physics (the same cases as `npm run check`), and tries every field and button of the editor. After `--`, `part=1/4` runs a quarter of it, so four can run at once, and `only=tube` runs the cases whose name contains "tube". It needs the same import first, and again after adding a script with a `class_name`.
+They play every level's start, run each piece's physics, measure that every style can be read, and go through the screens from title to finish. After `--`, `part=1/4` runs a quarter, so four can run at once, and `only=tube` the cases whose name contains "tube". A fresh clone or a new `class_name` needs the import above first.
 
-## Where things are
+## Export
 
-| Web | Godot | |
-| --- | --- | --- |
-| `level.ts` | `src/level.gd` | the schema, and every piece's shape in local space, drawn and solid alike |
-| `levels/index.ts`, dev server | `src/levels.gd` | reading and writing level files |
-| `platform.ts`, `floor.ts`, `poly.ts`, `geometry.ts` | `src/platform.gd`, `floor.gd`, `poly.gd`, `geo.gd` | platform shapes and the welded floor ([platforms.md](platforms.md)) |
-| `sim.ts` | `src/sim.gd` | the physics, with no nodes |
-| `scene.ts`, `rails.ts` | `src/pieces.gd`, `shapes.gd`, `model.gd`, `stage.gd`, `scenery.gd`, `ball.gd` | what is drawn |
-| `textures.ts`, `palette.ts` | `src/textures.gd`, `svg.gd`, `board.gd`, `mats.gd`, `palette.gd` | textures (drawn as SVG), materials, colours ([colors.md](colors.md)) |
-| shaders in `scene.ts` | `shaders/` | sky, sea, beam, ball, glass |
-| `game.ts`, `input.ts`, `stats.ts` | `src/play.gd`, `controls.gd`, `options.gd`, `stats.gd` | play mode |
-| `menu.ts`, `loading.ts`, `thumbs.ts`, `style.css` | `src/menu.gd`, `loading.gd`, `thumbs.gd`, `ui.gd` | menus |
-| `editor.ts` | `src/editor.gd`, `editor_panel.gd`, `editor_level.gd`, `orbit.gd`, `pick.gd` | the editor |
-| `main.ts` | `src/main.gd`, `main.tscn` | switching between screens |
-
-Adding a piece type: its fields and shape in `level.gd` (`PIECE_TYPES`, `new_piece`, `FIELDS`), its colliders in `sim.gd`, its look in `pieces.gd`, and its place and number fields in `editor_panel.gd`.
-
-## Physics: matching the web version's feel
-
-The web version runs on Rapier, this one on Godot's built-in Jolt at the same 120 steps a second. Given the same 5 seconds of input, the ball ends within 0.01 to 0.14 units of where Rapier puts it, on every level. `tuning.gd` holds the same dials with the same values.
-
-What it takes, for anyone changing `sim.gd` or the physics settings in `project.godot`:
-
-- **Friction and bounce.** Rapier averages a pair's values; Godot takes the lower friction and adds the bounces. The ball has friction 1, so every other body is given `(1 + friction) / 2`, and half its bounce.
-- **Damping** is applied by the sim after each step, as Rapier does it. The engine's own is switched off.
-- **Smooth floors.** Jolt feels any gap between triangles, so welded edges meet exactly and no vertex sits in the middle of a neighbour's edge. The `speculative_contact_distance` of 0.01 rolled over seams most like Rapier, of the values from 0.002 to 0.02.
-- **Rounded shapes** are convex hulls with the rounding built into their points. Jolt's own margin shrinks on sharp edges.
-- **Treadmills** carry the ball by their rods' surface speed, and by a sloped plate at each end of the opening, so it is not left stuck against the edge.
-- **Order of a step.** The engine steps after `_physics_process`, so `Sim.tick()` first finishes the last step (`settle()`), then sets up the next. `_process` calls `settle()` again before drawing, which keeps the picture as fresh as the web version's.
-- **Pausing** stops the level's physics space (`sim.paused`): not calling `tick()` is not enough.
-
-## Look
-
-Light strengths, colours and materials were set by comparing pictures of the same scenes in both versions. Known differences:
-
-- Shadows are sharper near the camera, because they follow the view rather than covering the whole level at once.
-- The ball's reflection has no shadows in it, so what it mirrors from under itself is dimmed in its shader instead.
-- Godot mixes see-through colours as light adds up, the browser as the screen shows them. `Mats.over_pale` and the beam and sea shaders make up for it.
+Project > Export, with presets for macOS, Windows and Linux (install the export templates when it asks). Builds land in `godot/build/`, which git ignores. The macOS preset signs ad hoc only: to give the build to other people it needs your own signing identity.

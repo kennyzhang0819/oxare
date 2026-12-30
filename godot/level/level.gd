@@ -16,8 +16,9 @@ signal finished
 # How far under the lowest thing in it a fallen ball turns up again.
 const _FALL := 7.0
 
-# What the editor shows it in.
-var _shown: Surroundings
+# What the editor shows it in, a Surroundings. That and Game are only reached loosely from here: scripts run from the
+# command line compile this one before the autoloads those two use exist.
+var _shown: Node3D
 
 @onready var _start: Start = _find("Start")
 
@@ -29,7 +30,6 @@ func _ready() -> void:
 		add_child(_shown, false, INTERNAL_MODE_FRONT)
 		return
 	if get_tree().current_scene == self:
-		# By its path, as command line tools compile this before there are autoloads to name.
 		get_node(^"/root/Game").play.call_deferred(scene_file_path)
 		return
 	_gravity()

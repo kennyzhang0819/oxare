@@ -23,9 +23,9 @@ godot --path godot --import   # once after cloning
 godot --path godot
 ```
 
-[docs/godot.md](docs/godot.md) covers exporting builds, the checks and how it is put together.
+[docs/godot.md](docs/godot.md) covers making levels, exporting builds, the checks and how it is put together.
 
-The original web version plays the same levels:
+The original web version, which has the in-game level editor:
 
 ```
 npm install
