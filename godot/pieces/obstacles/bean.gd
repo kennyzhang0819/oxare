@@ -98,7 +98,7 @@ func _build() -> void:
 
 func _draw(m: Model) -> void:
 	var gap := 0.075
-	m.add(_skin(-length / 2 + 0.05, length / 2 - 0.05, 0.05), Paint.WHITE)
+	m.add(_skin(-length / 2 + 0.05, length / 2 - 0.05, 0.05), Paint.IRON)
 	# An even number of gaps, or one would be the middle rib's own.
 	var n := maxi(3, roundi((length - 0.1) / 0.27) | 1)
 	var pitch := (length + gap) / n

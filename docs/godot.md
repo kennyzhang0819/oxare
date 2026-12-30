@@ -42,6 +42,7 @@ All of them are in `levels/workshop/01_steelyard.tscn`, one after another.
 | `obstacles/pendulum` | a wheel swinging across the lane, which knocks the ball away |
 | `obstacles/turnstile` | gates round a post that the ball shoves its way through |
 | `obstacles/posts` | a field of slim posts to weave through |
+| `launchers/booster` | leaning arches that fling the ball on through them, and throw it back out if it comes in at the far end |
 | `platforms/turntable` | a round platform that turns; what is put under it as a child turns with it |
 | `platforms/roller` | a drum turning under the ball, to steer against |
 | `platforms/balance_plate` | a round plate that leans whichever way the ball goes |

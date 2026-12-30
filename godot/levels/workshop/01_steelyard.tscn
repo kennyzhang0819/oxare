@@ -13,7 +13,9 @@
 [ext_resource type="PackedScene" path="res://pieces/platforms/roller.tscn" id="p10"]
 [ext_resource type="PackedScene" path="res://pieces/rails/chute.tscn" id="p11"]
 [ext_resource type="PackedScene" path="res://pieces/platforms/balance_plate.tscn" id="p12"]
-[ext_resource type="PackedScene" path="res://pieces/marks/goal.tscn" id="p13"]
+[ext_resource type="PackedScene" path="res://pieces/launchers/booster.tscn" id="p13"]
+[ext_resource type="PackedScene" path="res://pieces/launchers/kicker.tscn" id="p14"]
+[ext_resource type="PackedScene" path="res://pieces/marks/goal.tscn" id="p15"]
 
 [sub_resource type="Curve3D" id="c1"]
 _data = {
@@ -142,9 +144,20 @@ size = Vector2(6, 5)
 [node name="BalancePlate" parent="." instance=ExtResource("p12")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -3.5, -60.7)
 
-[node name="Last" parent="." instance=ExtResource("p1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -3.5, -67.9)
-size = Vector2(8, 8)
+[node name="Runway" parent="." instance=ExtResource("p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -3.5, -70.9)
+size = Vector2(8, 14)
 
-[node name="Goal" parent="." instance=ExtResource("p13")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -3.5, -69)
+[node name="Booster" parent="." instance=ExtResource("p13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -3.5, -69.5)
+speed = 18
+
+[node name="Kicker" parent="." instance=ExtResource("p14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -3.5, -76.4)
+
+[node name="Last" parent="." instance=ExtResource("p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -3.5, -92)
+size = Vector2(8, 10)
+
+[node name="Goal" parent="." instance=ExtResource("p15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -3.5, -94.5)

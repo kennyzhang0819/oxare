@@ -1,7 +1,7 @@
 shader_type spatial;
 
-// Turned steel, with a black band round its middle, a thin line of light in that, and a ring cut round each pole, so its
-// roll can be read from any side.
+// White metal off the lathe, with a black band round its middle, a thin line of light in that, and a ring cut round each
+// pole, so its roll can be read from any side.
 #include "bands.gdshaderinc"
 
 global uniform vec4 style_ball;

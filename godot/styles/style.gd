@@ -44,7 +44,7 @@ extends Resource
 @export_range(0, 6, 0.1) var glow := 2.6
 
 @export_group("Ball")
-@export var ball := Color("dfe3eb")
+@export var ball := Color("f4f6fb")
 ## The band round it.
 @export var ball_groove := Color("08080a")
 ## The line in the band.

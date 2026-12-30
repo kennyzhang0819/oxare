@@ -428,7 +428,7 @@ style_light={
 }
 style_ball={
 "type": "color",
-"value": Color(0.73791, 0.76815, 0.83077, 1)
+"value": Color(0.90466, 0.92158, 0.96469, 1)
 }
 style_ball_groove={
 "type": "color",

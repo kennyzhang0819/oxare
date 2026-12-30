@@ -140,6 +140,14 @@ func launch(up: Vector3, base: Vector3, rise: float) -> bool:
 	return want - speed > 1
 
 
+# Brings its speed along `way` up toward `most`, by `by` at a time, measured against what does it moving at `base`. It
+# rolls the faster for it, or it would only slip on what it is on, whose surface faces `up`.
+func hurry(way: Vector3, up: Vector3, base: Vector3, most: float, by: float) -> void:
+	var more := clampf(most - (linear_velocity - base).dot(way), 0, by)
+	linear_velocity += way * more
+	angular_velocity += up.cross(way) * more / RADIUS
+
+
 # The upward speed that carries it `rise` up before it stops climbing, stepped and damped the way the engine does.
 static func _launch_speed(rise: float) -> float:
 	var step := 1.0 / Engine.physics_ticks_per_second

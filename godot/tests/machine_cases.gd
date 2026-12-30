@@ -12,7 +12,7 @@ func _init(runner: SceneTree) -> void:
 
 
 func all() -> Array[Array]:
-	return [["piston flush", piston_flush], ["piston lifts", piston_lifts], ["piston blocks", piston_blocks], ["pendulum", pendulum], ["turnstile", turnstile], ["posts", posts], ["grating", surface.bind(Slab.Surface.GRATING)], ["slats", surface.bind(Slab.Surface.SLATS)], ["chute", chute], ["roller", roller], ["turntable", turntable], ["balance plate", balance_plate], ["drop plate", drop_plate]]
+	return [["piston flush", piston_flush], ["piston lifts", piston_lifts], ["piston blocks", piston_blocks], ["pendulum", pendulum], ["turnstile", turnstile], ["posts", posts], ["grating", surface.bind(Slab.Surface.GRATING)], ["slats", surface.bind(Slab.Surface.SLATS)], ["chute", chute], ["roller", roller], ["turntable", turntable], ["balance plate", balance_plate], ["drop plate", drop_plate], ["booster", booster], ["booster backwards", booster_backwards]]
 
 
 # A piece from its scene, set up as told.
@@ -195,3 +195,31 @@ func drop_plate() -> void:
 	var back: bool = plate.position.length() < 0.001 and other.get_node(^"Plate").position == Vector3.ZERO
 	w.free_world()
 	run.result("drop plate", held and fell and back, "held %s, fell %s, came back %s" % [held, fell, back])
+
+
+# Rolled into it slowly, the ball leaves it at its speed, rolling and not slipping.
+func booster() -> void:
+	var w := world([slab(Vector2(8, 24)), piece("launchers/booster", {"speed": 14.0}, Vector3(0, 0, 4))], Vector3(0, 0, 8))
+	var fastest := 0.0
+	var slip := INF
+	for i in 600:
+		await w.step(0.3)
+		var v := w.speed
+		fastest = maxf(fastest, -v.z)
+		if w.ball.z < 0:
+			slip = absf(-v.z + w.node.angular_velocity.x * R)
+			break
+	var at := w.ball
+	w.free_world()
+	run.result("booster", absf(fastest - 14) < 0.5 and slip < 0.3 and absf(at.x) < 0.05 and absf(at.y - R) < 0.05, "ball left it at %.2f, slipping %.2f, at x %.2f y %.2f" % [fastest, slip, at.x, at.y])
+
+
+# Rolled at full speed into its far end, the ball never gets through.
+func booster_backwards() -> void:
+	var w := world([slab(Vector2(8, 24)), piece("launchers/booster", {}, Vector3(0, 0, 4))], Vector3(0, 0, -6))
+	var furthest := -INF
+	for i in 480:
+		await w.step(1, 0, 1)
+		furthest = maxf(furthest, w.ball.z)
+	w.free_world()
+	run.result("booster backwards", furthest < 4, "ball got to z %.2f of the 4 its middle is at" % furthest)

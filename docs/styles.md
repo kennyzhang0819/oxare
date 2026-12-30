@@ -11,7 +11,7 @@ What a piece does is told by how it is built, so a new one needs the right build
 | Built as | Means | Pieces |
 | --- | --- | --- |
 | Round black rubber | it hits back | bumper, spinner, bean, pendulum |
-| Light running along it | it sends the ball that way | kicker, jump pad, treadmill |
+| Light running along it | it sends the ball that way | kicker, jump pad, booster, treadmill |
 | Open: a cage, slats, a stack | it is loose, the ball can move it | crate, cube, barrel, planks, boards, seesaw, turnstile, stool |
 | A lit slot in the deck | what stands on it slides along it | stool, sliding kicker |
 | Closed or bolted down | it stays put | blockade, barrier, pillar, column, block, posts |
