@@ -1,7 +1,7 @@
 @tool
 class_name Roller
 extends Node3D
-# A drum of steel staves lying along z that turns under the ball and carries it off sideways, so it has to be steered
+# A drum of thin staves lying along z that turns under the ball and carries it off sideways, so it has to be steered
 # against. Its origin is on the top of it, at its middle.
 
 @export_range(2, 40, 0.5, "or_greater") var length := 8.0:
@@ -39,8 +39,8 @@ func _build() -> void:
 
 # The gaps between its staves show it turning.
 func _draw(m: Model) -> void:
-	var n := maxi(8, roundi(TAU * radius / 0.55))
-	var gap := 0.07 / radius
+	var n := maxi(8, Machined.steps(TAU * radius))
+	var gap := 0.08 / radius
 	var turn := TAU / n
 	for k in n:
 		var a := k * turn

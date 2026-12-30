@@ -2,7 +2,6 @@ extends RefCounted
 # The ball can be told from what it rolls on, and every level in the catalog has its files.
 
 const CATALOG: LevelCatalog = preload("res://levels/catalog.tres")
-const LOOK: Style = preload("res://styles/rain.tres")
 
 var run: SceneTree
 
@@ -17,8 +16,11 @@ func all() -> Array[Array]:
 
 # How far apart they are in OKLab, where 0.1 is told apart at a glance.
 func stands_out() -> void:
-	var ball := _far(LOOK.ball, LOOK.deck)
-	var band := _far(LOOK.ball, LOOK.ball_groove)
+	var worn: Surroundings = (load("res://world/world.tscn") as PackedScene).instantiate()
+	var look := worn.style
+	worn.free()
+	var ball := _far(look.ball, look.deck)
+	var band := _far(look.ball, look.ball_groove)
 	run.result("ball stands out", ball >= 0.2 and band >= 0.4, "ball %.2f from the deck, its band %.2f from it" % [ball, band])
 
 

@@ -131,7 +131,7 @@ func build() -> PlatformMesh:
 					_join(_add_ring(loop, _b, y), _add_ring(loop, _b + _g, y), side)
 		_kind = FACE
 		for loops in parts:
-			if cut:
+			if cut and open == 0:
 				_carved_face(loops, y, side)
 			else:
 				_grid_face(loops[0], y, side, fine)

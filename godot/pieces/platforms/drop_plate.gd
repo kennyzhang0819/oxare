@@ -81,9 +81,14 @@ func _build() -> void:
 	Made.shape(_plate, Made.box(Vector3(size.x, THICK, size.y), 0.05), Transform3D(Basis.IDENTITY, Vector3(0, -THICK / 2, 0)))
 
 
-# A thin plate with a small dark weight under it, light between.
+# Thin slats on two black bars, with a line of light under the middle.
 static func _draw(m: Model, one: Vector2) -> void:
-	var plate := 0.1
-	m.put(Surf.rounded_box(Vector3(one.x, plate, one.y), 0.03, 2), Paint.WHITE, Vector3(0, -plate / 2, 0))
-	m.put(Surf.box(Vector3(one.x * 0.5, 0.03, one.y * 0.5)), Paint.LIGHT, Vector3(0, -plate - 0.015, 0))
-	m.put(Surf.rounded_box(Vector3(one.x * 0.6, THICK - plate - 0.03, one.y * 0.6), 0.03, 1), Paint.BLACK, Vector3(0, (-THICK - plate - 0.03) / 2, 0))
+	var gap := 0.08
+	var thick := 0.08
+	var n := Machined.steps(one.y)
+	var slat := Vector3(one.x, thick, (one.y + gap) / n - gap)
+	for k in n:
+		m.put(Surf.rounded_box(slat, 0.025, 1), Paint.WHITE, Vector3(0, -thick / 2, (k + 0.5) * (slat.z + gap) - (one.y + gap) / 2))
+	for x: float in [-1.0, 1.0]:
+		m.put(Surf.rounded_box(Vector3(0.1, 0.12, one.y - 0.06), 0.02, 1), Paint.BLACK, Vector3(x * one.x * 0.32, -thick - 0.06, 0))
+	m.put(Surf.box(Vector3(0.03, 0.03, one.y - 0.12)), Paint.LIGHT, Vector3(0, -thick - 0.02, 0))

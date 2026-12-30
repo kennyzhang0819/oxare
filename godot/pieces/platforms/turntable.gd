@@ -34,20 +34,16 @@ func outline() -> PackedVector2Array:
 func _shaped() -> PlatformMesh:
 	var m := PlatformMesh.new(2 * radius, 2 * radius)
 	m.outline = outline()
+	m.open = FRAME
 	return m
 
 
-# On its deck, two rings cut into it and three lines of light from one to the other, so its turning shows.
+# Its deck is a round grille, so its turning shows.
 func _wear(made: PlatformMesh) -> void:
 	super(made)
 	Made.mesh(self, Model.shared("turntable %s" % radius, func(m: Model) -> void:
-		var flat := func(layer: int) -> Transform3D: return Transform3D(Surf.FLAT, Vector3(0, Paint.OFF + layer * Paint.LAYER, 0))
-		var inner := radius * 0.28
-		var outer := radius - LIP - 0.35
-		for r: float in [inner, outer]:
-			m.add(Surf.ring(r + 0.03, r - 0.03, 96), Paint.BLACK, flat.call(0))
-		for k in 3:
-			m.add(Surf.rect(0.035, outer - inner - 0.3), Paint.LIGHT, Transform3D(Basis(Vector3.UP, k * TAU / 3)) * Transform3D(Surf.FLAT, Vector3(0, Paint.OFF, -(inner + outer) / 2)))), Transform3D.IDENTITY, false)
+		Machined.grille(m, radius - FRAME, minf(radius * 0.25, 1))
+		m.add(Surf.tube_side(radius - FRAME, THICKNESS, 96).turned(), Paint.BLACK, Transform3D(Basis.IDENTITY, Vector3(0, -THICKNESS / 2, 0)))))
 
 
 func _lay(on: FloorMesh) -> void:

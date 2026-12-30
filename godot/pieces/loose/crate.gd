@@ -1,7 +1,7 @@
 @tool
 class_name Crate
 extends Prop
-# An open cage of steel bars with a dark core hanging inside it.
+# A cage of thin bars with a core of light hanging in it.
 
 @export var size := Vector3(2, 1.2, 2):
 	set(v):
@@ -11,5 +11,5 @@ extends Prop
 
 func _build() -> void:
 	Made.clear(self)
-	Made.mesh(self, Model.shared("crate %s" % size, Machined.cage.bind(size)))
+	Made.mesh(self, Model.shared("crate %s" % size, Machined.lantern.bind(size)), Transform3D(Basis.IDENTITY, Vector3(0, size.y / 2, 0)))
 	Made.shape(self, Made.box(size, rounding(size)), Transform3D(Basis.IDENTITY, Vector3(0, size.y / 2, 0)))

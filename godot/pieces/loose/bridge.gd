@@ -101,12 +101,13 @@ func _draw_ends(m: Model, hinges: PackedVector3Array) -> void:
 			m.put(Surf.rounded_box(_LUG, _LUG_ROUND, 2), Paint.BLACK, _lug(hinges[-i], i, x))
 
 
-# Two steel bars on a pair of black cables.
+# Thin slats on a pair of black cables.
 func _draw_plank(m: Model, plank: Vector3, link: float) -> void:
-	var gap := 0.07
-	var bar := Vector3(plank.x, plank.y, (plank.z - gap) / 2)
-	for z: float in [-1.0, 1.0]:
-		m.put(Surf.rounded_box(bar, 0.03, 1), Paint.WHITE, Vector3(0, 0, z * (bar.z + gap) / 2))
+	var gap := 0.08
+	var n := Machined.steps(plank.z)
+	var slat := Vector3(plank.x, plank.y * 0.6, (plank.z + gap) / n - gap)
+	for k in n:
+		m.put(Surf.rounded_box(slat, 0.025, 1), Paint.WHITE, Vector3(0, plank.y * 0.2, (k + 0.5) * (slat.z + gap) - (plank.z + gap) / 2))
 	for x: float in [-1.0, 1.0]:
-		m.add(Surf.cylinder(0.045, link, 12), Paint.BLACK, Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(x * (plank.x / 2 - _LUG_AT.x), 0, 0)))
+		m.add(Surf.cylinder(0.05, link, 12), Paint.BLACK, Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(x * (plank.x / 2 - _LUG_AT.x), -0.02, 0)))
 	m.add(Surf.cylinder(_BARREL_R, size.x - 2 * _BARREL_IN, 24), Paint.BLACK, Transform3D(Surf.ALONG_X, Vector3(0, 0, link / 2)))

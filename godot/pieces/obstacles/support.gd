@@ -1,7 +1,7 @@
 @tool
 class_name Support
 extends AnimatableBody3D
-# Three struts, each a pair of iron blades, that hold one platform up over another. Its origin is on the lower one's
+# Three struts, each a cage of thin rods, that hold one platform up over another. Its origin is on the lower one's
 # edge, at its surface, with +z out over the drop: each pillar runs out of the side wall, bends up and meets the upper
 # one's underside.
 
@@ -65,30 +65,23 @@ func _stands() -> Array[Transform3D]:
 
 
 func _draw(m: Model) -> void:
-	var top := height - Platform.THICKNESS
 	for at in _stands():
 		m.frame = at
-		PillarParts.pair(m, _profile())
-		m.put(Surf.box(Vector3(0.04, top - _stem_foot() - 0.3, 0.04)), Paint.LIGHT, Vector3(0, (top + _stem_foot()) / 2, 0))
+		Machined.strut(m, _middle(), Vector2(PillarParts.WIDTH, PillarParts.DEPTH), Vector3.RIGHT)
 
 
-# One blade from the side, z as x: the stem from the upper platform's underside straight down, a quarter bend toward -z,
+# The line down the middle of one: the stem from the upper platform's underside straight down, a quarter bend toward -z,
 # and a short foot running into the lower platform's side wall.
-func _profile() -> PackedVector2Array:
-	var d := PillarParts.DEPTH
-	var ri := _bend()
+func _middle() -> PackedVector3Array:
+	var r := _bend() + PillarParts.DEPTH / 2
 	var top := height - Platform.THICKNESS
-	var y1 := -Platform.THICKNESS / 2 + d / 2
-	var c := Vector2(-d / 2 - ri, y1 + ri)
+	var out := PackedVector3Array()
+	for k in 5:
+		out.push_back(Vector3(0, lerpf(top, _stem_foot(), k / 4.0), 0))
+	for k in range(1, 13):
+		out.push_back(Vector3(0, _stem_foot(), -r) + Vector3(0, -sin(PI / 2 * k / 12), cos(PI / 2 * k / 12)) * r)
 	# Well inside the wall, whose core is set back.
-	var wall := -reach - Platform.FRAME - 0.05
-	var out := PackedVector2Array([Vector2(d / 2, top), Vector2(-d / 2, top)])
-	for k in 17:
-		out.push_back(c + Vector2.from_angle(-PI / 2 * k / 16) * ri)
-	out.push_back(Vector2(wall, y1))
-	out.push_back(Vector2(wall, y1 - d))
-	for k in 17:
-		out.push_back(c + Vector2.from_angle(-PI / 2 + PI / 2 * k / 16) * (ri + d))
+	out.push_back(Vector3(0, _stem_foot() - r, -reach - Platform.FRAME - 0.05))
 	return out
 
 

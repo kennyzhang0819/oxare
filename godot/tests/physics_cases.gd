@@ -533,7 +533,7 @@ func push() -> void:
 	var far := 0.0
 	for i in 600:
 		await w.step(1)
-		if absf(w.ball.x) < Barrier.WIDTH / 2:
+		if absf(w.ball.x) < Barrier.SIZE.x / 2:
 			far = minf(far, w.ball.z)
 	var c: Vector3 = w.piece("Prop").to_global(Vector3(0, 0.6, 0))
 	w.free_world()

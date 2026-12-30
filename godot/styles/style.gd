@@ -1,9 +1,9 @@
 @tool
 class_name Style
 extends Resource
-# How the whole game looks: what its pieces are painted, and the sky, light, sea and rain round them. rain.tres is the
-# one in use. Pieces read their colours straight from the palette on the GPU, so turning one here recolours everything at
-# once (art/shaders/style.gdshaderinc).
+# How the whole game looks: what its pieces are painted, and the sky, light, sea and rain round them. The one in use is
+# set in world/world.gd. Pieces read their colours straight from the palette on the GPU, so turning one here recolours
+# everything at once (art/shaders/style.gdshaderinc).
 
 @export_group("Platforms")
 ## The tiled top and underside.
@@ -31,7 +31,7 @@ extends Resource
 @export_range(0, 2, 0.05) var edge_spill := 0.5
 
 @export_group("Metals")
-## The five everything standing on a platform is made of, from dark to light.
+## The four everything standing on a platform is made of, from dark to light.
 @export var black := Color("121317")
 @export var iron := Color("33363f")
 @export var grey := Color("646a78")
@@ -44,7 +44,7 @@ extends Resource
 @export_range(0, 6, 0.1) var glow := 2.6
 
 @export_group("Ball")
-@export var ball := Color("f4f6fb")
+@export var ball := Color("e8ebf2")
 ## The band round it.
 @export var ball_groove := Color("08080a")
 ## The line in the band.

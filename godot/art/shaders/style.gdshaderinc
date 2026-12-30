@@ -28,3 +28,10 @@ vec3 metal(float tone) {
 float wet(float roughness) {
 	return mix(roughness, roughness * 0.35, style_wet);
 }
+
+// What metal mirrors besides what is round it, along a ray in the world: a light sky overhead and a bright skyline. Under
+// an even sky it would have nothing to mirror, and look like glass or paint.
+float studio(vec3 ray) {
+	float over = (ray.y - 0.03) / 0.16;
+	return 0.42 * smoothstep(0.35, 0.95, ray.y) + 0.2 * exp(-over * over);
+}

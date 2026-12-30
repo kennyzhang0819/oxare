@@ -5,8 +5,8 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_q5s14")
-shader_parameter/metallic = 0.0
-shader_parameter/roughness = 0.3
-shader_parameter/belt = 0.15
-shader_parameter/line = 0.028
-shader_parameter/shine = 0.3
+shader_parameter/metallic = 1.0
+shader_parameter/roughness = 0.22
+shader_parameter/belt = 0.11
+shader_parameter/line = 0.026
+shader_parameter/sheen = 1.8

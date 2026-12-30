@@ -76,7 +76,7 @@ func _draw_under(m: Model) -> void:
 		var q := ties[i]
 		var at := Transform3D(Basis(side[i], side[i].cross(q.d), -q.d), q.c)
 		if rails == 1:
-			m.add(Machined.rod(Vector3.ZERO, Vector3(0, -_HANG, 0), 0.03), Paint.BLACK, at)
+			m.add(Machined.rod_between(Vector3.ZERO, Vector3(0, -_HANG, 0), 0.03), Paint.BLACK, at)
 			continue
 		var bow: Array[Geo.Ring] = []
 		for k in 13:

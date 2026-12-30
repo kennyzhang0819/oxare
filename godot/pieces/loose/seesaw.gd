@@ -108,10 +108,11 @@ func _stub(side: float) -> Vector3:
 	return Vector3(side * (size.x / 2 + _STUB_LONG / 2 - _STUB_IN), 0, 0)
 
 
-# A thin iron wedge at each side for the axle to turn in. The board is thinner than the axle, so the axle shows only as a
+# A pair of thin wedges at each side for the axle to turn in. The board is thinner than the axle, so the axle shows only as a
 # stub from each into the board's edge.
 func _draw_posts(m: Model) -> void:
 	for side: float in [1.0, -1.0]:
-		m.add(Machined.blade(_post_outline(), _POST.x), Paint.IRON, Transform3D(Basis(Vector3.BACK, Vector3.UP, Vector3.LEFT), Vector3(_post_x(side), 0, 0)))
+		for x: float in [-1.0, 1.0]:
+			m.add(Machined.blade(_post_outline(), Machined.BAR), Paint.BLACK if x == side else Paint.WHITE, Transform3D(Basis(Vector3.BACK, Vector3.UP, Vector3.LEFT), Vector3(_post_x(side) + x * (_POST.x - Machined.BAR) / 2, 0, 0)))
 		m.add(Surf.cylinder(_STUB_R, _STUB_LONG, 24), Paint.WHITE, Transform3D(Surf.ALONG_X, Vector3(0, height, 0) + _stub(side)))
 		m.add(Surf.band(_STUB_R + 0.05, _STUB_R + 0.02, _POST.x + 0.02, 32), Paint.LIGHT, Transform3D(Surf.ALONG_X, Vector3(_post_x(side), height, 0)))

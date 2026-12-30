@@ -1,8 +1,8 @@
 @tool
 class_name Bean
 extends Path3D
-# A capsule of black rubber ribs, lit in its gaps, running along its curve: out and back, easing to rest at each end, or
-# with the curve closed, round and round. It knocks the ball away.
+# A coil spring wound round a black capsule, running along its curve: out and back, easing to rest at each end, or with
+# the curve closed, round and round. It knocks the ball away.
 
 const RADIUS := 0.5
 # How far its underside floats over the curve.
@@ -97,29 +97,34 @@ func _build() -> void:
 
 
 func _draw(m: Model) -> void:
-	var gap := 0.075
-	m.add(_skin(-length / 2 + 0.05, length / 2 - 0.05, 0.05), Paint.IRON)
-	# An even number of gaps, or one would be the middle rib's own.
-	var n := maxi(3, roundi((length - 0.1) / 0.27) | 1)
-	var pitch := (length + gap) / n
-	for k in n:
-		var y := -length / 2 + k * pitch
-		m.add(_skin(y, y + pitch - gap, 0), Paint.RUBBER)
-	for side: float in [-1.0, 1.0]:
-		m.put(Surf.tube_side(RADIUS - 0.035, 0.03, 48), Paint.LIGHT, Vector3(0, side * pitch / 2, 0))
+	m.add(_skin(0.13), Paint.BLACK)
+	var wire := 0.042
+	var pts := PackedVector3Array()
+	var turns := roundf((length - 0.1) / 0.19)
+	var n := int(turns * 30)
+	for k in n + 1:
+		var y := lerpf(-length / 2 + 0.08, length / 2 - 0.08, float(k) / n)
+		var a := turns * TAU * k / n
+		var r := _radius_at(y) - wire
+		pts.push_back(Vector3(sin(a) * r, y, cos(a) * r))
+	m.add(Machined.bent(pts, wire), Paint.WHITE)
+	for s: float in [-1.0, 1.0]:
+		m.add(Surf.drum(0.25, minf(s * (length / 2 - 0.1), s * length / 2), maxf(s * (length / 2 - 0.1), s * length / 2), 0.045, 32), Paint.WHITE)
+	m.put(Surf.tube_side(RADIUS - 0.12, 0.035, 48), Paint.LIGHT, Vector3.ZERO)
 
 
-# Its skin between two heights, `under` it by so much.
-func _skin(y0: float, y1: float, under: float) -> Surf:
+func _radius_at(y: float) -> float:
+	var past := maxf(0, absf(y) - (length / 2 - RADIUS))
+	return sqrt(maxf(0, RADIUS * RADIUS - past * past))
+
+
+# Its skin, `under` it by so much.
+func _skin(under: float) -> Surf:
 	var prof := PackedVector2Array()
-	for k in 17:
-		# Closer together toward the tips, where it turns fastest.
-		var y := lerpf(y0, y1, k / 16.0)
-		if y0 <= -length / 2 + 0.06 or y1 >= length / 2 - 0.06:
-			y = lerpf(y0, y1, (1 - cos(k / 16.0 * PI)) / 2)
-		var past := maxf(0, absf(y) - (length / 2 - RADIUS))
-		var r := RADIUS - under
-		prof.push_back(Vector2(sqrt(maxf(0, r * r - past * past)), y))
+	for side: float in [-1.0, 1.0]:
+		for k in 13:
+			var a := PI / 2 * (k / 12.0 if side > 0 else 1 - k / 12.0)
+			prof.push_back(Vector2(cos(a) * (RADIUS - under), side * (length / 2 - RADIUS + sin(a) * (RADIUS - under))))
 	return Surf.revolve(prof, 48)
 
 

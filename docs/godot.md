@@ -39,15 +39,15 @@ All of them are in `levels/workshop/01_steelyard.tscn`, one after another.
 | Piece | |
 | --- | --- |
 | `obstacles/piston` | a plate that comes up out of the platform on a ram and sinks back flush. Several with different head starts make a wave |
-| `obstacles/pendulum` | a wheel swinging across the lane, which knocks the ball away |
-| `obstacles/turnstile` | gates round a post that the ball shoves its way through |
+| `obstacles/pendulum` | a sprung wheel swinging across the lane, which knocks the ball away |
+| `obstacles/turnstile` | barriers round a post that the ball shoves its way through |
 | `obstacles/posts` | a field of slim posts to weave through |
 | `launchers/booster` | leaning arches that fling the ball on through them, and throw it back out if it comes in at the far end |
 | `platforms/turntable` | a round platform that turns; what is put under it as a child turns with it |
 | `platforms/roller` | a drum turning under the ball, to steer against |
-| `platforms/balance_plate` | a round plate that leans whichever way the ball goes |
+| `platforms/balance_plate` | a round grille that leans whichever way the ball goes |
 | `platforms/drop_plate` | tiles that fall apart a moment after the ball is on them, and come back |
-| `rails/chute` | a half-pipe along a curve |
+| `rails/chute` | a half-pipe along a curve, half a tube's cage |
 | `platforms/slab`, Surface | Grating or Slats, instead of plates or glass |
 
 ## Where things are

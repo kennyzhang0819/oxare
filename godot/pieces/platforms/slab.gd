@@ -155,24 +155,25 @@ func _wear(made: PlatformMesh) -> void:
 		super(made)
 
 
-# The frame's inside, and across it steel slats on two beams, or a grating of thin bars on edge.
+# The frame's inside, and across it thin slats on two black beams, or a grating of thin bars on edge.
 func _draw_open(m: Model) -> void:
 	var gap := size - 2 * Vector2(FRAME, FRAME)
 	m.add(Surf.wall(Poly.rect(gap.x, gap.y), THICKNESS, true), Paint.BLACK, Transform3D(Surf.FLAT, Vector3(0, -THICKNESS, 0)))
 	if surface == Surface.SLATS:
-		var n := maxi(1, roundi(gap.y / 0.7))
+		var n := Machined.steps(gap.y)
 		var pitch := gap.y / n
+		var slat := Surf.rounded_box(Vector3(gap.x, 0.1, pitch - 0.08), 0.025, 1)
 		for k in n:
-			m.put(Surf.rounded_box(Vector3(gap.x, 0.16, pitch - 0.16), 0.03, 1), Paint.WHITE, Vector3(0, -0.08, -gap.y / 2 + (k + 0.5) * pitch))
+			m.put(slat, Paint.WHITE, Vector3(0, -0.05, -gap.y / 2 + (k + 0.5) * pitch))
 		for x: float in [-gap.x / 4, gap.x / 4]:
-			m.put(Surf.box(Vector3(0.16, 0.3, gap.y)), Paint.BLACK, Vector3(x, -0.32, 0))
+			m.put(Surf.box(Vector3(0.12, 0.24, gap.y)), Paint.BLACK, Vector3(x, -0.22, 0))
 		return
-	var bars := maxi(1, roundi(gap.x / 0.26))
+	var bars := Machined.steps(gap.x)
 	for k in range(1, bars):
-		m.put(Surf.box(Vector3(0.05, 0.26, gap.y)), Paint.GREY, Vector3(-gap.x / 2 + k * gap.x / bars, -0.13, 0))
-	var ties := maxi(1, roundi(gap.y / 1.5))
+		m.put(Surf.box(Vector3(Machined.BAR, 0.24, gap.y)), Paint.WHITE, Vector3(-gap.x / 2 + k * gap.x / bars, -0.12, 0))
+	var ties := maxi(1, roundi(gap.y / 1.3))
 	for k in range(1, ties):
-		m.put(Surf.box(Vector3(gap.x, 0.14, 0.05)), Paint.GREY, Vector3(0, -0.075, -gap.y / 2 + k * gap.y / ties))
+		m.put(Surf.box(Vector3(gap.x, 0.14, 0.05)), Paint.BLACK, Vector3(0, -0.1, -gap.y / 2 + k * gap.y / ties))
 
 
 func _solidify(made: PlatformMesh) -> void:

@@ -1,8 +1,7 @@
 @tool
 class_name Pendulum
 extends AnimatableBody3D
-# A heavy wheel, a thick rubber tyre on a steel hub, swinging across the lane on a rod from a slim double arch. It knocks
-# the ball away. Its origin is on
+# A coil spring between two spoked wheels, swinging across the lane on a rod from a slim arch. It knocks the ball away. Its origin is on
 # the surface, midway between the posts; the lane runs along z.
 
 const DISC := 0.8
@@ -75,24 +74,27 @@ func _build() -> void:
 
 
 func _draw_arch(m: Model) -> void:
-	var blade := 0.09
-	var out := width / 2 + _BAR
-	var arch := PackedVector2Array([Vector2(-out, 0), Vector2(-out, height), Vector2(out, height), Vector2(out, 0), Vector2(width / 2, 0), Vector2(width / 2, height - _BAR), Vector2(-width / 2, height - _BAR), Vector2(-width / 2, 0)])
-	for z: float in [-1.0, 1.0]:
-		m.put(Machined.blade(arch, blade), Paint.IRON, Vector3(0, 0, z * (_BAR - blade) / 2))
-	m.put(Surf.box(Vector3(width + _BAR, 0.03, 0.03)), Paint.LIGHT, Vector3(0, height - _BAR / 2, 0))
+	var bend := 0.35
+	var x := (width + _BAR) / 2
+	var top := height - _BAR / 2
+	var line := PackedVector3Array([Vector3(-x, 0.06, 0)])
+	for k in 9:
+		line.push_back(Vector3(-x + bend, top - bend, 0) + Vector3(-cos(PI / 2 * k / 8), sin(PI / 2 * k / 8), 0) * bend)
+	for k in 9:
+		line.push_back(Vector3(x - bend, top - bend, 0) + Vector3(sin(PI / 2 * k / 8), cos(PI / 2 * k / 8), 0) * bend)
+	line.push_back(Vector3(x, 0.06, 0))
+	Machined.strut(m, line, Vector2(_BAR, _BAR), Vector3.BACK)
 
 
 func _draw_arm(m: Model) -> void:
 	var lying := Basis(Vector3.RIGHT, PI / 2)
-	m.add(Surf.cylinder(0.07, _drop(), 20), Paint.WHITE, Transform3D(Basis.IDENTITY, Vector3(0, -_drop() / 2, 0)))
-	m.add(Surf.cylinder(0.2, _BAR + 0.12, 32), Paint.WHITE, Transform3D(lying))
+	m.add(Machined.rod_between(Vector3.ZERO, Vector3(0, -_drop(), 0), 0.05, 16), Paint.WHITE)
+	m.add(Surf.cylinder(0.14, _BAR + 0.16, 32), Paint.BLACK, Transform3D(lying))
 	m.frame = Transform3D(lying, Vector3(0, -_drop(), 0))
-	m.add(Surf.drum(DISC, -_THICK / 2, _THICK / 2, 0.14, 64), Paint.RUBBER)
+	m.add(Machined.coil(DISC - 0.05, 0.045, -_THICK / 2 + 0.05, _THICK / 2 - 0.05, 3), Paint.WHITE)
+	m.add(Surf.cylinder(0.16, _THICK, 32), Paint.BLACK)
 	for s: float in [-1.0, 1.0]:
-		m.put(Surf.cylinder(DISC * 0.5, 0.05, 48), Paint.WHITE, Vector3(0, s * _THICK / 2, 0))
-		m.put(Surf.cylinder(DISC * 0.16, 0.05, 24), Paint.BLACK, Vector3(0, s * (_THICK / 2 + 0.03), 0))
-		m.put(Surf.band(DISC * 0.56, DISC * 0.52, 0.03, 48), Paint.LIGHT, Vector3(0, s * _THICK / 2, 0))
+		Machined.wheel(m, DISC, s * (_THICK / 2 - 0.045), 0.26)
 
 
 # Off its rim the ball goes straight out from its middle, off its flat sides straight along the lane; never down.

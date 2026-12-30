@@ -1,7 +1,7 @@
 @tool
 class_name Posts
 extends AnimatableBody3D
-# A field of slim iron posts to weave through. Its origin is on the surface, in the middle of them.
+# A field of slim posts to weave through, each a small Column. Its origin is on the surface, in the middle of them.
 
 const RADIUS := 0.17
 const HEIGHT := 0.95
@@ -45,9 +45,12 @@ func _build() -> void:
 
 
 func _draw(m: Model) -> void:
+	var foot := Machined.FOOT
 	for at in places():
 		m.frame = Transform3D(Basis.IDENTITY, at)
-		m.add(Surf.drum(RADIUS, 0, HEIGHT - 0.2, 0.03, 24), Paint.IRON)
-		m.put(Surf.cylinder(RADIUS - 0.045, 0.2, 24), Paint.BLACK, Vector3(0, HEIGHT - 0.16, 0))
-		m.put(Surf.cylinder(RADIUS - 0.03, 0.028, 24), Paint.LIGHT, Vector3(0, HEIGHT - 0.16, 0))
-		m.add(Surf.drum(RADIUS, HEIGHT - 0.12, HEIGHT, 0.03, 24), Paint.WHITE)
+		m.add(Surf.drum(RADIUS + 0.03, 0, foot, 0.025, 24), Paint.BLACK)
+		for k in 6:
+			var side := Vector3(sin(k * TAU / 6), 0, cos(k * TAU / 6)) * (RADIUS - 0.03)
+			m.add(Machined.rod_between(side + Vector3(0, foot, 0), side + Vector3(0, HEIGHT - 0.05, 0), 0.022, 6), Paint.WHITE)
+		m.add(Surf.drum(RADIUS, HEIGHT - 0.06, HEIGHT, 0.02, 24), Paint.WHITE)
+		m.add(Surf.ring(RADIUS + 0.005, RADIUS - 0.02, 24), Paint.LIGHT, Transform3D(Surf.FLAT, Vector3(0, foot + Paint.OFF, 0)))

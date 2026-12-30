@@ -1,14 +1,13 @@
 @tool
 class_name Booster
 extends AnimatableBody3D
-# Steel arches one behind the other, leaning the way they fling the ball: on through them, toward -z. Light runs from the
+# Thin arches one behind the other, leaning the way they fling the ball: on through them, toward -z. Light runs from the
 # first to the last. A ball that comes in at the far end is thrown back out of it.
 
 const HEIGHT := 1.7
 const LENGTH := 2.8
-const _ARCHES := 3
+const _ARCHES := 7
 const _BAR := 0.13
-const _THICK := 0.16
 const _LEAN := deg_to_rad(18)
 
 ## Between the arches' legs.
@@ -41,7 +40,7 @@ func _physics_process(delta: float) -> void:
 # Where an arch stands, and which way it leans.
 func _place(k: int) -> Transform3D:
 	var pitch := (LENGTH - 0.6) / (_ARCHES - 1)
-	return Transform3D(Basis(Vector3.RIGHT, -_LEAN), Vector3(0, 0, LENGTH / 2 - 0.1 - k * pitch))
+	return Transform3D(Basis(Vector3.RIGHT, -_LEAN), Vector3(0, 0, LENGTH / 2 - 0.05 - k * pitch))
 
 
 func _build() -> void:
@@ -51,8 +50,8 @@ func _build() -> void:
 	for k in _ARCHES:
 		var at := _place(k)
 		for side: float in [-1.0, 1.0]:
-			Made.shape(self, Made.box(Vector3(_BAR, HEIGHT, _THICK), 0.02), at * Transform3D(Basis.IDENTITY, Vector3(side * (width + _BAR) / 2, HEIGHT / 2, 0)))
-		Made.shape(self, Made.box(Vector3(width, _BAR, _THICK), 0.02), at * Transform3D(Basis.IDENTITY, Vector3(0, HEIGHT - _BAR / 2, 0)))
+			Made.shape(self, Made.box(Vector3(_BAR, HEIGHT, Machined.BAR), 0.02), at * Transform3D(Basis.IDENTITY, Vector3(side * (width + _BAR) / 2, HEIGHT / 2, 0)))
+		Made.shape(self, Made.box(Vector3(width, _BAR, Machined.BAR), 0.02), at * Transform3D(Basis.IDENTITY, Vector3(0, HEIGHT - _BAR / 2, 0)))
 	Made.shape(_zone, Made.box(Vector3(width, HEIGHT, LENGTH)), Transform3D(Basis.IDENTITY, Vector3(0, HEIGHT / 2, 0)))
 
 
@@ -62,11 +61,16 @@ func _draw(m: Model) -> void:
 	var arch := PackedVector2Array([Vector2(-x - _BAR, -0.1), Vector2(-x - _BAR, HEIGHT), Vector2(x + _BAR, HEIGHT), Vector2(x + _BAR, -0.1), Vector2(x, -0.1), Vector2(x, HEIGHT - _BAR), Vector2(-x, HEIGHT - _BAR), Vector2(-x, -0.1)])
 	for k in _ARCHES:
 		m.frame = _place(k)
-		m.add(Machined.blade(arch, _THICK), Paint.WHITE)
-		for part: AABB in [AABB(Vector3(-x, 0, 0), Vector3(0.02, HEIGHT - _BAR, 0.035)), AABB(Vector3(x - 0.02, 0, 0), Vector3(0.02, HEIGHT - _BAR, 0.035)), AABB(Vector3(-x, HEIGHT - _BAR - 0.02, 0), Vector3(width, 0.02, 0.035))]:
-			var line := Surf.box(part.size)
-			line.uv.fill(Vector2(k, 0))
-			m.put(line, Paint.RUN_IN, part.get_center() - Vector3(0, 0, part.size.z / 2))
+		# Every other one black, with light on its near edge.
+		m.add(Machined.blade(arch, Machined.BAR), Paint.BLACK if k % 2 else Paint.WHITE)
+		if k % 2 == 0:
+			continue
+		var line := Surf.new()
+		for side: float in [-1.0, 1.0]:
+			line.append(Surf.rect(0.024, HEIGHT), Transform3D(Basis.IDENTITY, Vector3(side * (x + _BAR / 2), HEIGHT / 2, 0)))
+		line.append(Surf.rect(width + _BAR, 0.024), Transform3D(Basis.IDENTITY, Vector3(0, HEIGHT - _BAR / 2, 0)))
+		line.uv.fill(Vector2(k / 2, 0))
+		m.put(line, Paint.RUN_IN, Vector3(0, 0, Machined.BAR / 2 + 0.004))
 	m.frame = Transform3D.IDENTITY
 	m.add(Surf.patch(Poly.round_rect(width - 0.3, LENGTH, 0.12)), Paint.BLACK, Transform3D(Surf.FLAT, Vector3(0, Paint.OFF, 0)))
 	m.add(Surf.rect(0.035, LENGTH - 0.3), Paint.RUN, Transform3D(Surf.FLAT, Vector3(0, Paint.OFF + Paint.LAYER, 0)))

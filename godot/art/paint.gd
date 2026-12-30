@@ -3,9 +3,7 @@ class_name Paint
 
 const BLACK := preload("res://art/materials/black.tres")
 const IRON := preload("res://art/materials/iron.tres")
-const GREY := preload("res://art/materials/grey.tres")
 const WHITE := preload("res://art/materials/white.tres")
-const RUBBER := preload("res://art/materials/rubber.tres")
 const LIGHT := preload("res://art/materials/light.tres")
 const RUN := preload("res://art/materials/run.tres")
 const RUN_IN := preload("res://art/materials/run_in.tres")

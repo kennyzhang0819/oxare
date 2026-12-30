@@ -1,14 +1,13 @@
 @tool
 class_name Magnet
 extends AnimatableBody3D
-# A drum split in two poles, one light and one dark, with light in the split and hoops of wire leaping from one to the
-# other. It pulls the ball toward its axis: full against it, fading to nothing at its reach, which glows on whatever it
-# stands on.
+# A magnet's field in steel: thin bars leaping from a white pole round to a black one, about a core of light. It pulls the
+# ball toward its axis: full against it, fading to nothing at its reach, which glows on whatever it stands on.
 
 const RADIUS := 1.0
 const HEIGHT := 1.0
 const REACH := 5.0
-const _HEAD := 0.1
+const _HEAD := 0.45
 const FEEL: Feel = preload("res://ball/feel.tres")
 
 @onready var _zone: Area3D = $Zone
@@ -49,18 +48,13 @@ static func _outline() -> PackedVector2Array:
 
 
 static func _draw(m: Model) -> void:
-	var gap := 0.045
-	var bevel := 0.04
-	var half := PackedVector2Array()
-	for k in 41:
-		var v := Vector2.from_angle(lerpf(-PI / 2, PI / 2, k / 40.0)) * (RADIUS - bevel)
-		half.push_back(Vector2(maxf(v.x, gap + bevel), v.y))
-	for side in 2:
-		m.add(Surf.bar(half, HEIGHT - 2 * bevel, bevel, 2), Paint.IRON if side else Paint.WHITE, Transform3D(Basis(Vector3.UP, side * PI) * Surf.FLAT, Vector3(0, HEIGHT / 2, 0)))
-	m.put(Surf.box(Vector3(0.03, HEIGHT - 0.1, 2 * RADIUS - 0.26)), Paint.LIGHT, Vector3(0, HEIGHT / 2 - 0.02, 0))
-	for r: float in [0.26, 0.45, 0.64]:
-		var hoop: Array[Geo.Ring] = []
-		for k in 25:
-			var a := PI * k / 24
-			hoop.append(Geo.Ring.new(Vector3(-cos(a) * r, HEIGHT - 0.01 + sin(a) * r, 0), Vector3(sin(a), cos(a), 0)))
-		m.add(Surf.smooth(Geo.sweep_tube(hoop, 0.018, false, 8)), Paint.WHITE)
+	m.add(Surf.drum(0.36, 0, 0.12, 0.03), Paint.BLACK)
+	m.add(Surf.drum(0.36, HEIGHT - 0.12, HEIGHT, 0.03), Paint.WHITE)
+	m.add(Machined.rod_between(Vector3(0, 0.12, 0), Vector3(0, HEIGHT - 0.12, 0), 0.06, 20), Paint.LIGHT)
+	var line := PackedVector3Array()
+	for k in 25:
+		var a := lerpf(-1.0, 1.0, k / 24.0) * deg_to_rad(118)
+		line.push_back(Vector3(0.5 + (RADIUS - 0.5 - Machined.ROD) * cos(a), HEIGHT / 2 + (HEIGHT / 2 - Machined.ROD) * sin(a), 0))
+	var arc := Machined.bent(line, Machined.ROD)
+	for k in 16:
+		m.add(arc, Paint.WHITE, Transform3D(Basis(Vector3.UP, k * TAU / 16)))

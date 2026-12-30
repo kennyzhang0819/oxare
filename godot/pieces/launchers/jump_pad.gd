@@ -1,16 +1,14 @@
 @tool
 class_name JumpPad
 extends AnimatableBody3D
-# Steel rings one inside the other, each a little higher, round a plate in the middle that punches up: it throws whatever
-# ball comes over that straight up. Light runs in from ring to ring.
+# A ramp's ribs all round, light running up them to a plate on a spring in the middle that punches up: it throws whatever
+# ball comes over that straight up.
 
 const HEIGHT := 0.35
 # How high over its top the launch zone reaches.
 const REACH := 0.5
 const _RUN := 1.0
 const _PLATE := 0.17
-# How far up the ramp each ring starts and ends, from its foot.
-const _RINGS: Array[Vector2] = [Vector2(0, 0.28), Vector2(0.36, 0.62), Vector2(0.7, 0.96)]
 const _PUNCH := 0.55
 
 ## Width (x) and length (z), ramps and all.
@@ -97,38 +95,51 @@ func _inset(r: float) -> float:
 	return r * (_RUN - Vector2(HEIGHT, _RUN).length()) / HEIGHT
 
 
-# The outline `share` of the way up the ramp, `under` its surface by so much.
-func _step(share: float, under := 0.0) -> PackedVector3Array:
-	return _ring(_RUN * (1 - share), HEIGHT * share - under)
-
-
 func _draw(m: Model) -> void:
-	var thick := 0.09
-	m.add(Surf.between(_step(0, 0.02), _step(1, thick)), Paint.BLACK)
-	for k in _RINGS.size():
-		var q := _RINGS[k]
-		m.add(Surf.between(_step(q.x), _step(q.y)), Paint.WHITE)
-		m.add(Surf.between(_step(q.x, thick), _step(q.x)), Paint.IRON)
-		var glow := Surf.between(_step(q.y + 0.03, thick - 0.01), _step(q.y + 0.055, thick - 0.01))
-		glow.uv.fill(Vector2(k, 0))
-		m.add(glow, Paint.RUN_IN)
-	# The flat top, open round the plate.
-	var edge := PackedVector2Array()
-	for v in _step(1):
-		edge.push_back(Vector2(v.x, v.z))
 	var hole := _radius() + 0.07
-	m.add(Surf.flat([edge, Poly.circle(Vector2.ZERO, hole, 48)]), Paint.WHITE, Transform3D(Surf.FLAT, Vector3(0, HEIGHT, 0)))
-	m.add(Surf.between(_step(1, thick), _step(1)), Paint.IRON)
-	m.add(Surf.disc(hole + 0.02, 48), Paint.BLACK, Transform3D(Basis.IDENTITY, Vector3(0, HEIGHT - 0.08, 0)))
-	m.put(Surf.tube_side(hole, 0.08, 48).turned(), Paint.BLACK, Vector3(0, HEIGHT - 0.04, 0))
+	# How far in over the flat top the ribs reach: to the plate if it is that close.
+	var inward := clampf(minf(size.x, size.y) / 2 - _RUN - hole, 0.1, 0.4)
+	var foot := _ring(_RUN, 0)
+	var inner := _ring(-inward, HEIGHT)
+	var ground := PackedVector2Array()
+	var top := PackedVector2Array()
+	var total := 0.0
+	for i in foot.size():
+		ground.push_back(Vector2(foot[i].x, foot[i].z))
+		top.push_back(Vector2(inner[i].x, inner[i].z))
+		total += foot[i].distance_to(foot[(i + 1) % foot.size()])
+	m.add(Surf.flat([ground]), Paint.BLACK, Transform3D(Surf.FLAT, Vector3(0, 0.012, 0)))
+	var rib := Machined.blade(PackedVector2Array([Vector2(_RUN, 0), Vector2(0, HEIGHT), Vector2(-inward, HEIGHT), Vector2(-inward, 0)]), Machined.BAR)
+	var way := Vector2(_RUN, HEIGHT)
+	var line := Surf.rect(0.024, way.length() - 0.14)
+	var n := 2 * Machined.steps(total, 2 * Machined.STEP)
+	var i := 0
+	var gone := 0.0
+	for k in n:
+		while gone + foot[i].distance_to(foot[(i + 1) % foot.size()]) < total * k / n:
+			gone += foot[i].distance_to(foot[(i + 1) % foot.size()])
+			i += 1
+		var j := (i + 1) % foot.size()
+		var t := (total * k / n - gone) / foot[i].distance_to(foot[j])
+		var low := foot[i].lerp(foot[j], t)
+		var high := inner[i].lerp(inner[j], t)
+		var out := Vector3(low.x - high.x, 0, low.z - high.z).normalized()
+		var at := low - out * _RUN
+		m.add(rib, Paint.BLACK if k % 2 else Paint.WHITE, Transform3D(Basis(out, Vector3.UP, out.cross(Vector3.UP)), at))
+		if k % 2:
+			m.add(line, Paint.RUN, Transform3D(Basis(Vector3.UP.cross(out), Vector3.UP, out) * Basis(Vector3.RIGHT, atan2(HEIGHT, _RUN)) * Surf.FLAT, at + out * _RUN / 2 + Vector3(0, HEIGHT / 2 + 0.018, 0)))
+	# A big one's flat top, open round the plate.
+	if minf(size.x, size.y) / 2 - _RUN - inward > hole + 0.01:
+		m.add(Surf.flat([top, Poly.circle(Vector2.ZERO, hole, 48)]), Paint.DECK_GREY, Transform3D(Surf.FLAT, Vector3(0, HEIGHT - 0.004, 0)))
+	m.put(Surf.band(hole + 0.02, hole - 0.03, 0.05, 64), Paint.WHITE, Vector3(0, HEIGHT - 0.025, 0))
 
 
-# The plate, and the ram it stands on, which only shows as it punches.
+# The plate, and the spring under it, which shows as it punches.
 func _draw_plate(m: Model) -> void:
 	var r := _radius()
 	m.add(Surf.drum(r, HEIGHT - 0.06, HEIGHT + 0.003, 0.02), Paint.WHITE)
 	m.add(Surf.ring(r * 0.62, r * 0.62 - 0.035, 48), Paint.LIGHT, Transform3D(Surf.FLAT, Vector3(0, HEIGHT + 0.003 + Paint.OFF, 0)))
-	m.put(Surf.cylinder(r * 0.3, _PUNCH, 24), Paint.BLACK, Vector3(0, HEIGHT - 0.06 - _PUNCH / 2, 0))
+	m.add(Machined.coil(r * 0.6, 0.035, HEIGHT - 0.1 - _PUNCH, HEIGHT - 0.08, 4.5), Paint.WHITE)
 
 
 func _draw_rising(m: Model) -> void:

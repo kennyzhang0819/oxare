@@ -1,7 +1,7 @@
 @tool
 class_name Gate
 extends AnimatableBody3D
-# Two arches of paired iron blades over a lane with a rail between them, and a heavy cube hung from the rail on a chain.
+# Two arches, cages of thin rods, over a lane with a rail between them, and a heavy cube hung from the rail on a chain.
 # Its origin is on the platform's surface, midway between the arches; the lane runs along z.
 
 const _CORNER := 0.6
@@ -130,13 +130,12 @@ func _strip(inset: float) -> Array[PackedVector2Array]:
 
 func _draw(m: Model) -> void:
 	var strip := _strip(0)
-	var outline := strip[0].duplicate()
-	for i in range(strip[1].size() - 1, -1, -1):
-		outline.push_back(strip[1][i])
-	var across := size.x + 2 * (_GAP - _CORNER)
 	for z: float in [size.y / 2, -size.y / 2]:
-		PillarParts.pair(m, outline, Transform3D(Basis(Vector3.UP, PI / 2), Vector3(0, 0, z)))
-		m.put(Surf.box(Vector3(across, 0.04, 0.04)), Paint.LIGHT, Vector3(0, height - PillarParts.DEPTH / 2, z))
+		var middle := PackedVector3Array()
+		for i in strip[0].size():
+			var v := (strip[0][i] + strip[1][i]) / 2
+			middle.push_back(Vector3(v.x, v.y, z))
+		Machined.strut(m, middle, Vector2(PillarParts.WIDTH, PillarParts.DEPTH), Vector3.BACK)
 	m.add(Surf.cylinder(Rails.RADIUS, size.y, 24), Paint.WHITE, Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(0, _rail_y(), 0)))
 
 

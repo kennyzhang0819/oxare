@@ -1,7 +1,7 @@
 @tool
 class_name Barrel
 extends Prop
-# Steel discs stacked on a thinner dark core.
+# A round cage of thin rods with a core of light hanging in it.
 
 @export_range(0.2, 5, 0.05, "or_greater") var radius := 0.4:
 	set(v):
@@ -25,13 +25,12 @@ func _round() -> float:
 
 
 func _draw(m: Model) -> void:
-	var gap := 0.08
-	var n := maxi(2, roundi(height / 0.24))
-	var thick := (height + gap) / n - gap
-	for k in n:
-		var y := k * (thick + gap) - height / 2
-		m.add(Surf.drum(radius, y, y + thick, minf(0.03, thick / 3)), Paint.WHITE)
-	m.put(Surf.tube_side(radius * 0.7, height - thick, 32), Paint.BLACK, Vector3.ZERO)
+	var half := height / 2
+	var r := radius - Machined.ROD
+	Machined.rods_round(m, r, -half, half, maxi(6, roundi(TAU * radius / Machined.STEP)))
+	var n := Machined.steps(height, 0.45)
+	for k in range(1, n):
+		m.put(Machined.hoop(r, Machined.ROD), Paint.WHITE, Vector3(0, lerpf(-half, half, float(k) / n), 0))
 	for s: float in [-1.0, 1.0]:
-		var ring := Surf.ring(radius * 0.5, radius * 0.5 - 0.035, 48)
-		m.add(ring if s > 0 else ring.turned(), Paint.LIGHT, Transform3D(Surf.FLAT, Vector3(0, s * (height / 2 + Paint.OFF), 0)))
+		m.add(Surf.drum(radius, minf(s * (half - 0.07), s * half), maxf(s * (half - 0.07), s * half), 0.02), Paint.WHITE)
+	m.add(Machined.rod_between(Vector3(0, -half, 0), Vector3(0, half, 0), radius * 0.1, 12), Paint.LIGHT)

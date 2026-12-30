@@ -44,15 +44,7 @@ func _build() -> void:
 		m.put(Surf.cylinder(0.5, 0.03, 48), Paint.LIGHT, Vector3(0, -_THICK - _CONE - 0.015, 0))))
 
 
-# Two thin plates with light between, the top one cut by fine black rings about its middle.
+# A round grille in a thin rim.
 func _draw(m: Model) -> void:
-	m.add(Surf.drum(radius, -0.1, 0, 0.04, 96), Paint.WHITE)
-	m.add(Surf.drum(radius * 0.7, -_THICK, -_THICK + 0.08, 0.03, 96), Paint.WHITE)
-	m.add(Surf.tube_side(radius * 0.66, _THICK - 0.18, 96), Paint.LIGHT, Transform3D(Basis.IDENTITY, Vector3(0, -(0.1 + _THICK - 0.08) / 2, 0)))
-	var top := Surf.disc(radius - 0.12, 96)
-	for i in top.pos.size():
-		top.uv[i] = Vector2(top.pos[i].x, top.pos[i].z)
-	m.put(top, Paint.DECK_GREY, Vector3(0, Paint.LAYER, 0))
-	for k in range(1, 4):
-		var r := radius * k / 4
-		m.add(Surf.ring(r + 0.02, r - 0.02, 96), Paint.BLACK, Transform3D(Surf.FLAT, Vector3(0, Paint.OFF, 0)))
+	m.put(Surf.band(radius, radius - 0.16, _THICK, 96), Paint.WHITE, Vector3(0, -_THICK / 2, 0))
+	Machined.grille(m, radius - 0.16, 0.5, _THICK - 0.04)

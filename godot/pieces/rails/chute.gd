@@ -1,7 +1,7 @@
 @tool
 class_name Chute
 extends PathPiece
-# A steel half-pipe in slim black ribs, open above, that the ball can ride up the sides of. Its curve is the line its
+# Half a Tube's cage, open above, that the ball can ride up the sides of. Its curve is the line its
 # floor runs along.
 
 const RADIUS := 1.1
@@ -9,6 +9,7 @@ const _WALL := 0.1
 # How far up either side it goes, from straight down.
 const _REACH := deg_to_rad(82)
 const _STEPS := 20
+const _HOOPS := 1.3
 
 
 func _make() -> void:
@@ -26,28 +27,25 @@ func _make() -> void:
 		lips.append(Geo.sweep_strip(rings, PackedVector2Array([a, b] if k else [b, a])))
 	for t: Geo.Tris in [skin, back] + lips:
 		Made.shape(body, Made.surface(t))
-	var m := Model.new()
-	m.add(Surf.smooth(skin), Paint.WHITE)
-	m.add(Surf.smooth(back), Paint.IRON)
-	for lip in lips:
-		m.add(Surf.smooth(lip), Paint.LIGHT)
-	var ribs := spots(rings, 1.6, 0.2)
+	Made.mesh(self, Model.drawn(_draw.bind(rings)))
+
+
+func _draw(m: Model, rings: Array[Geo.Ring]) -> void:
+	var n := 2 * Machined.steps(_REACH * RADIUS, 0.2)
+	for k in n + 1:
+		var a := lerpf(-_REACH, _REACH, float(k) / n)
+		var wire := 0.035 if k in [0, n] else Machined.ROD
+		# The one its floor runs along is lit.
+		m.add(Surf.smooth(Geo.sweep_tube(beside(rings, sin(a) * (RADIUS + wire), -cos(a) * (RADIUS + wire)), wire, false, 8)), Paint.LIGHT if 2 * k == n else Paint.WHITE)
+	var bow := PackedVector3Array()
+	for k in _STEPS + 1:
+		var a := lerpf(-_REACH, _REACH, float(k) / _STEPS)
+		bow.push_back(Vector3(sin(a), -cos(a), 0) * (RADIUS + 2 * Machined.ROD + 0.03))
+	var hoop := Machined.bent(bow, 0.04)
+	var ribs := spots(rings, _HOOPS, 0.05)
 	var level := Geo.rail_sides(ribs)
 	for i in ribs.size():
-		var bow: Array[Geo.Ring] = []
-		for k in _STEPS + 1:
-			var a := lerpf(-_REACH, _REACH, float(k) / _STEPS)
-			bow.append(Geo.Ring.new(Vector3(sin(a), -cos(a), 0) * (RADIUS + _WALL), Vector3(cos(a), sin(a), 0)))
-		m.add(Surf.smooth(Geo.sweep_tube(bow, 0.05, false, 8)), Paint.BLACK, Transform3D(Basis(level[i], level[i].cross(ribs[i].d), -ribs[i].d), ribs[i].c))
-	# Its two ends, the cut through its wall.
-	var cut := inside.duplicate()
-	cut.append_array(outside)
-	for end: int in [0, -1]:
-		var ring := rings[end]
-		var side := Geo.rail_sides(rings)[end]
-		var face := Surf.patch(cut)
-		m.add(face if end else face.turned(), Paint.BLACK, Transform3D(Basis(side, side.cross(ring.d), ring.d), ring.c))
-	Made.mesh(self, m.mesh())
+		m.add(hoop, Paint.BLACK, Transform3D(Basis(level[i], level[i].cross(ribs[i].d), -ribs[i].d), ribs[i].c))
 
 
 # Its cross-section at a radius, as [side, up] from the axis: from the left lip under to the right one, or back.
