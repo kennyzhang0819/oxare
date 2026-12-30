@@ -12,7 +12,7 @@ const _THICK := 0.16
 const _LEAN := deg_to_rad(18)
 
 ## Between the arches' legs.
-@export_range(1.4, 8, 0.1, "or_greater") var width := 2.4:
+@export_range(1.4, 8, 0.1, "or_greater") var width := 2.5:
 	set(v):
 		width = v
 		Made.again(self)
