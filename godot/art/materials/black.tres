@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/shaders/metal.gdshader" id="1_uamg4"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_uamg4")
+shader_parameter/tone = 0.0
+shader_parameter/brushed = 0.25
+shader_parameter/roughness = 0.55
+shader_parameter/metallic = 0.25

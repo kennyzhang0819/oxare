@@ -1,11 +1,12 @@
 @tool
 class_name Spinner
 extends AnimatableBody3D
-# A bar turning round a hub at a steady speed.
+# A steel bar with striped ends, turning round a black hub at a steady speed.
 
 const HEIGHT := 0.6
 const _WIDTH := 0.4
 const _HUB := 0.35
+const _TIP := 0.8
 
 @export_range(2, 40, 0.5, "or_greater") var length := 8.0:
 	set(v):
@@ -30,8 +31,18 @@ func _build() -> void:
 	Made.clear(self)
 	Made.clear(_bar)
 	var h := HEIGHT + 0.05
-	Made.mesh(self, Model.shared("spinner hub", func(m: Model) -> void: m.put(Surf.cylinder(_HUB, h, 48), Paint.DECK_BLOCK, Vector3(0, h / 2, 0))))
+	Made.mesh(self, Model.shared("spinner hub", func(m: Model) -> void: m.add(Surf.drum(_HUB, 0, h, 0.04), Paint.BLACK)))
 	Made.shape(self, Made.cylinder(_HUB, h), Transform3D(Basis.IDENTITY, Vector3(0, h / 2, 0)))
 	var size := Vector3(length, HEIGHT, _WIDTH)
-	Made.mesh(_bar, Model.shared("spinner %s" % length, func(m: Model) -> void: m.add(Surf.box(size), Paint.LAUNCH)))
+	Made.mesh(_bar, Model.shared("spinner %s" % length, _draw_bar))
 	Made.shape(_bar, Made.box(size))
+
+
+func _draw_bar(m: Model) -> void:
+	var gap := 0.04
+	var middle := length - 2 * (_TIP + gap)
+	m.add(Surf.box(Vector3(length - 0.2, HEIGHT - 0.1, _WIDTH - 0.1)), Paint.BLACK)
+	m.add(Surf.rounded_box(Vector3(middle, HEIGHT, _WIDTH), 0.04, 2), Paint.STEEL)
+	m.add(Surf.rect(middle - 0.3, 0.03), Paint.LIGHT, Transform3D(Surf.FLAT, Vector3(0, HEIGHT / 2 + Paint.OFF, 0)))
+	for side: float in [1.0, -1.0]:
+		m.put(Surf.rounded_box(Vector3(_TIP, HEIGHT, _WIDTH), 0.04, 2), Paint.STRIPES_BAR, Vector3(side * (length - _TIP) / 2, 0, 0))

@@ -13,7 +13,6 @@
 [ext_resource type="PackedScene" path="res://pieces/launchers/kicker.tscn" id="11_33u40"]
 [ext_resource type="PackedScene" path="res://pieces/launchers/jump_pad.tscn" id="12_guwqj"]
 [ext_resource type="PackedScene" path="res://pieces/marks/goal.tscn" id="13_x5l5s"]
-[ext_resource type="Resource" path="res://styles/clay.tres" id="style"]
 
 [sub_resource type="Curve3D" id="Curve3D_h72rw"]
 _data = {
@@ -31,7 +30,6 @@ point_count = 8
 
 [node name="Jumps2" type="Node3D" unique_id=2086451293]
 script = ExtResource("1_mnqdn")
-style = ExtResource("style")
 
 [node name="Picture" type="Camera3D" parent="." unique_id=1625529425]
 transform = Transform3D(0.98819953, -0.08412041, 0.12800558, 0, 0.8356981, 0.5491891, -0.15317203, -0.5427084, 0.8258365, -1.0430715, 12.686266, -36.92318)

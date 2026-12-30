@@ -30,5 +30,5 @@ func _ready() -> void:
 
 func _build() -> void:
 	Made.clear(self)
-	Made.mesh(self, Model.shared("board %s" % size, func(m: Model) -> void: Plank.board(m, Vector3(size.x, size.y, Plank.THICKNESS), 0.1, Basis(Vector3.RIGHT, PI / 2))))
+	Made.mesh(self, Model.shared("board %s" % size, func(m: Model) -> void: Plank.board(m, Vector3(size.x, size.y, Plank.THICKNESS), Basis(Vector3.RIGHT, PI / 2))))
 	Made.shape(self, Made.box(Vector3(size.x, Plank.THICKNESS, size.y), Plank.THICKNESS / 2 - 0.01))

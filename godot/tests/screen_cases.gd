@@ -67,7 +67,6 @@ func screens() -> void:
 
 	await _press(cards[0])
 	var play: Play = run.current_scene
-	_check(play._world.style == play.level.style, "the world wears another style than the level")
 	await _steps(150)
 	var from := play._ball.global_position
 	Input.action_press(&"roll_forward")

@@ -1,9 +1,8 @@
 extends RefCounted
-# Every style can be read by the player, and every level in the catalog has its files.
+# The ball can be told from what it rolls on, and every level in the catalog has its files.
 
 const CATALOG: LevelCatalog = preload("res://levels/catalog.tres")
-# How far apart two colours must be to be told apart at a glance, in OKLab.
-const _APART := 0.12
+const LOOK: Style = preload("res://styles/rain.tres")
 
 var run: SceneTree
 
@@ -13,21 +12,14 @@ func _init(runner: SceneTree) -> void:
 
 
 func all() -> Array[Array]:
-	var out: Array[Array] = [["catalog", catalog]]
-	for style in Style.all():
-		out.append(["style " + style.resource_path.get_file().get_basename(), readable.bind(style)])
-	return out
+	return [["catalog", catalog], ["ball stands out", stands_out]]
 
 
-# What launches, what is dangerous and what can be shoved are three colours, and the ball stands out from the deck.
-func readable(style: Style) -> void:
-	var lights := [style.loose, style.launch, style.danger]
-	var least := INF
-	for i in 3:
-		for j in i:
-			least = minf(least, _far(lights[i], lights[j]))
-	var ball := maxf(_far(style.ball, style.deck), _far(style.ball_light, style.deck))
-	run.result("style " + style.title, style.title != "" and least >= _APART and ball >= 1.5 * _APART, "lights %.2f apart, ball %.2f from the deck" % [least, ball])
+# How far apart they are in OKLab, where 0.1 is told apart at a glance.
+func stands_out() -> void:
+	var ball := _far(LOOK.ball, LOOK.deck)
+	var band := _far(LOOK.ball, LOOK.ball_groove)
+	run.result("ball stands out", ball >= 0.2 and band >= 0.4, "ball %.2f from the deck, its band %.2f from it" % [ball, band])
 
 
 static func _far(a: Color, b: Color) -> float:

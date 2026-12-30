@@ -11,7 +11,6 @@ var falls := 0
 
 var _done := false
 
-@onready var _world: Surroundings = $World
 @onready var _ball: Ball = $Ball
 @onready var _camera: ChaseCamera = $Camera
 @onready var _player: Player = $Player
@@ -24,7 +23,6 @@ var _done := false
 func _ready() -> void:
 	add_child(level)
 	move_child(level, 0)
-	_world.style = level.style
 	var from := level.start_place()
 	_ball.place(from)
 	_camera.look(from.basis.get_euler().y)
@@ -85,15 +83,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			_player.let_go()
 		else:
 			_player.take_hold()
-	elif OS.is_debug_build() and event.is_action_pressed(&"next_style"):
-		_next_style(-1 if Input.is_key_pressed(KEY_SHIFT) else 1)
 	else:
 		return
 	get_viewport().set_input_as_handled()
-
-
-# Steps through every style there is, to try a level in each.
-func _next_style(by: int) -> void:
-	var all := Style.all()
-	_world.style = all[posmod(all.find(_world.style) + by, all.size())]
-	_hud.tell(_world.style.title)

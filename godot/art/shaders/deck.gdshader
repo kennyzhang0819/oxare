@@ -6,17 +6,10 @@ shader_type spatial;
 #include "bands.gdshaderinc"
 #include "style.gdshaderinc"
 
-// Whose deck it is: a platform's, or in a neutral a loose board's or a block's.
-uniform float tone : hint_range(-1.0, 3.0) = -1.0;
+// Whose deck it is: a platform's, or in one of the metals a block's or a board's.
+uniform float tone : hint_range(-1.0, 4.0) = -1.0;
 
 const float SHADES = 5.0;
-
-float noise(vec2 p) {
-	vec2 i = floor(p);
-	vec2 f = fract(p);
-	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
-}
 
 // The lean of the water's surface where rings spread from drops, one to a cell at a time.
 vec2 rings(vec2 p, float time) {
@@ -56,7 +49,7 @@ void fragment() {
 	float seam = style_seam.x > 0.0 ? max(band(gap.x, -1.0, style_seam.x * 0.5, gw.x), band(gap.y, -1.0, style_seam.x * 0.5, gw.y)) : 0.0;
 	float near = 1.0 - smoothstep(0.35, 1.1, max(w.x, w.y));
 
-	vec3 base = tone < 0.0 ? style_deck.rgb : neutral(tone);
+	vec3 base = tone < 0.0 ? style_deck.rgb : metal(tone);
 	vec3 color = base * (1.0 + near * (shade + (lit - dark) * style_tile.w));
 	color *= 1.0 - seam * style_seam.y;
 	float rough = style_seam.w;

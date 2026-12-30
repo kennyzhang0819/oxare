@@ -1,11 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://art/shaders/belt.gdshader" id="1_hn3sw"]
-[ext_resource type="Texture2D" path="res://art/textures/belt_glow.svg" id="2_o66l2"]
-[ext_resource type="Texture2D" path="res://art/textures/belt.svg" id="3_5ff52"]
+[ext_resource type="Shader" path="res://art/shaders/belt.gdshader" id="1_hio7m"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_hn3sw")
-shader_parameter/picture = ExtResource("3_5ff52")
-shader_parameter/glow = ExtResource("2_o66l2")
+shader = ExtResource("1_hio7m")

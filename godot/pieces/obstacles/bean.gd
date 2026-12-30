@@ -1,7 +1,7 @@
 @tool
 class_name Bean
 extends Path3D
-# A striped capsule running along its curve: out and back, easing to rest at each end, or with the curve closed, round and
+# A steel capsule, striped round its middle, running along its curve: out and back, easing to rest at each end, or with the curve closed, round and
 # round. It knocks the ball away.
 
 const RADIUS := 0.5
@@ -97,16 +97,27 @@ func _build() -> void:
 
 
 func _draw(m: Model) -> void:
+	var belt := maxf(length / 2 - RADIUS - 0.05, 0.2)
+	m.add(_slice(-belt, belt), Paint.STRIPES_ROUND)
+	for side: float in [1.0, -1.0]:
+		m.add(_slice(minf(side * belt, side * (belt + 0.05)), maxf(side * belt, side * (belt + 0.05))), Paint.BLACK)
+	m.add(_slice(belt + 0.05, length / 2), Paint.STEEL)
+	m.add(_slice(-length / 2, -belt - 0.05), Paint.STEEL)
+
+
+# Its skin between two heights.
+func _slice(y0: float, y1: float) -> Surf:
 	var prof := PackedVector2Array()
-	for s: float in [-1.0, 1.0]:
-		for k in 13:
-			var a := (k / 12.0 - (1 if s < 0 else 0)) * PI / 2
-			prof.push_back(Vector2(RADIUS * cos(a) if absf(a) < PI / 2 - 1e-6 else 0.0, s * (length / 2 - RADIUS) + RADIUS * sin(a)))
-	var paint := Paint.BEAN
-	if not is_equal_approx(length, 2.0):
-		paint = paint.duplicate()
-		paint.set_shader_parameter(&"span", length)
-	m.add(Surf.revolve(prof, 48), paint)
+	for k in 17:
+		var y := lerpf(y0, y1, k / 16.0)
+		# Closer together toward a tip, where it turns fastest.
+		if absf(y0) > absf(y1) and is_equal_approx(absf(y0), length / 2):
+			y = lerpf(y0, y1, 1 - cos(k / 16.0 * PI / 2))
+		elif is_equal_approx(absf(y1), length / 2):
+			y = lerpf(y0, y1, sin(k / 16.0 * PI / 2))
+		var past := maxf(0, absf(y) - (length / 2 - RADIUS))
+		prof.push_back(Vector2(sqrt(maxf(0, RADIUS * RADIUS - past * past)), y))
+	return Surf.revolve(prof, 48)
 
 
 # Knocks the ball straight out from its axis.

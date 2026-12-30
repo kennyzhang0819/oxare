@@ -8,7 +8,6 @@ var first_page := &"Home"
 var _time := 0.0
 var _eye: Transform3D
 
-@onready var _world: Surroundings = $World
 @onready var _camera: Camera3D = $Camera
 @onready var _pages: Array[Control] = [%Home, %Levels, %Options]
 
@@ -39,7 +38,6 @@ func _up_to() -> LevelEntry:
 func _show_backdrop(entry: LevelEntry) -> void:
 	var level: Level = load(entry.scene).instantiate()
 	add_child(level)
-	_world.style = level.style
 	var from: Camera3D = level.get_node_or_null(^"Picture")
 	# Seen from further back than its picture, which is framed close.
 	_eye = (from.global_transform if from else Transform3D(Basis.IDENTITY, Vector3(0, 6, 14))).translated_local(Vector3(0, 0, 9))

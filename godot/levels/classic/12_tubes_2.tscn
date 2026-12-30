@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" path="res://pieces/launchers/bumper.tscn" id="10_i3l81"]
 [ext_resource type="PackedScene" path="res://pieces/platforms/treadmill.tscn" id="11_d78vt"]
 [ext_resource type="PackedScene" path="res://pieces/launchers/kicker.tscn" id="12_y4s1j"]
-[ext_resource type="Resource" path="res://styles/midnight.tres" id="style"]
 
 [sub_resource type="Curve3D" id="Curve3D_qpvn4"]
 _data = {
@@ -72,7 +71,6 @@ point_count = 3
 
 [node name="Tubes2" type="Node3D" unique_id=1175570861]
 script = ExtResource("1_l7ym0")
-style = ExtResource("style")
 
 [node name="Picture" type="Camera3D" parent="." unique_id=1966017589]
 transform = Transform3D(0.876216, -0.2646645, 0.40273854, 0, 0.8356981, 0.54918903, -0.48191875, -0.4812082, 0.73225194, 9.799426, 12.89564, 4.1654987)

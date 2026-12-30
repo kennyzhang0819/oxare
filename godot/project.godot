@@ -357,27 +357,6 @@ fullscreen={
 "script": null
 )]
 }
-next_style={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 4194306,
-"key_label": 0,
-"unicode": 0,
-"location": 0,
-"echo": false,
-"script": null
-)]
-}
 
 [layer_names]
 
@@ -417,83 +396,75 @@ anti_aliasing/quality/msaa_3d=2
 
 style_deck={
 "type": "color",
-"value": Color(0.8148, 0.85492, 0.89618, 1)
+"value": Color(0.20508, 0.22323, 0.27468, 1)
 }
 style_rim={
 "type": "color",
-"value": Color(0.8148, 0.85492, 0.89618, 1)
+"value": Color(0.10702, 0.11954, 0.15593, 1)
 }
 style_recess={
 "type": "color",
-"value": Color(0.034333, 0.043745, 0.056109, 1)
+"value": Color(0.0056054, 0.0065121, 0.0091341, 1)
 }
-style_body={
+style_black={
 "type": "color",
-"value": Color(0.8148, 0.85492, 0.89618, 1)
+"value": Color(0.0060488, 0.0065121, 0.0085681, 1)
 }
-style_trim={
+style_iron={
 "type": "color",
-"value": Color(0.45644, 0.50892, 0.55826, 1)
+"value": Color(0.033105, 0.036889, 0.049707, 1)
 }
-style_panel={
+style_grey={
 "type": "color",
-"value": Color(0.1144, 0.14129, 0.17787, 1)
+"value": Color(0.12744, 0.14413, 0.18782, 1)
 }
-style_dark={
+style_steel={
 "type": "color",
-"value": Color(0.034333, 0.043745, 0.056109, 1)
+"value": Color(0.39676, 0.42869, 0.50888, 1)
+}
+style_white={
+"type": "color",
+"value": Color(0.7913, 0.81485, 0.87137, 1)
 }
 style_light={
 "type": "color",
-"value": Color(0.028422, 0.79138, 1, 1)
-}
-style_loose={
-"type": "color",
-"value": Color(0.049723, 0.80694, 0.19459, 1)
-}
-style_launch={
-"type": "color",
-"value": Color(1, 0.19459, 0.027323, 1)
-}
-style_danger={
-"type": "color",
-"value": Color(1, 0.024151, 0.024151, 1)
-}
-style_glass={
-"type": "color",
-"value": Color(0.10222, 0.64443, 0.79138, 0.4)
+"value": Color(0.56471, 0.55201, 0.90466, 1)
 }
 style_ball={
 "type": "color",
-"value": Color(0.05286, 0.20862, 0.80694, 1)
+"value": Color(0.73791, 0.76815, 0.83077, 1)
 }
 style_ball_groove={
 "type": "color",
-"value": Color(0.0069915, 0.035587, 0.23069, 1)
+"value": Color(0.0024282, 0.0024282, 0.0030353, 1)
 }
 style_ball_light={
 "type": "color",
-"value": Color(0.028422, 0.69391, 0.88788, 1)
+"value": Color(0.77582, 0.7913, 1, 1)
+}
+style_glass={
+"type": "color",
+"value": Color(0.3424, 0.3931, 0.6038, 0.28)
 }
 style_tile={
 "type": "vec4",
-"value": Vector4(0.25, 0.35, 0.09, 0.055)
+"value": Vector4(1, 0.4, 0.14, 0.03)
 }
 style_seam={
 "type": "vec4",
-"value": Vector4(0, 0, 0, 0.75)
+"value": Vector4(0.022, 0.6, 0, 0.6)
 }
 style_edge={
 "type": "vec4",
-"value": Vector4(0.12, 0.17, 0.22, 0)
+"value": Vector4(0.15, 0.18, 0.18, 0)
 }
 style_glow={
 "type": "float",
-"value": 2.0
+"value": 2.6
 }
 style_wet={
 "type": "float",
-"value": 0.0
+"value": 0.85
 }
 style_ball_outline={
 "type": "float",

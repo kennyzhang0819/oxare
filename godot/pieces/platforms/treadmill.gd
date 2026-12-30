@@ -63,7 +63,7 @@ func _shaped() -> PlatformMesh:
 func _wear(made: PlatformMesh) -> void:
 	super(made)
 	# The opening's walls, a dark box seen from inside, and the rods in it: all one mesh, turned by its material.
-	Made.mesh(self, Model.drawn(func(m: Model) -> void: m.put(Surf.box(Vector3(2 * _open.x, THICKNESS, 2 * _open.y)).turned(), Paint.PANEL, Vector3(0, -THICKNESS / 2, 0))))
+	Made.mesh(self, Model.drawn(func(m: Model) -> void: m.put(Surf.box(Vector3(2 * _open.x, THICKNESS, 2 * _open.y)).turned(), Paint.BLACK, Vector3(0, -THICKNESS / 2, 0))))
 	var rod := Surf.tube_side(_r, 2 * _half, 48)
 	for i in rod.uv.size():
 		rod.uv[i].y = 1 - (1 - rod.uv[i].y) * 2 * _half / _TILE

@@ -1,8 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3]
-
-[ext_resource type="Shader" path="res://art/shaders/holo.gdshader" id="1_ine2c"]
-
-[resource]
-render_priority = 0
-shader = ExtResource("1_ine2c")
-shader_parameter/alpha = 0.08

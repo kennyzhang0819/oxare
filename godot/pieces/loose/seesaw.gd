@@ -77,7 +77,7 @@ func _build() -> void:
 	board.top_level = false
 	board.transform = Transform3D(Basis(Vector3.RIGHT, clampf(deg_to_rad(tilt), turns.x, turns.y)), axle)
 	var solid := Vector3(size.x, _THICKNESS, size.y)
-	Made.mesh(board, Model.shared("seesaw %s" % size, func(m: Model) -> void: Plank.board(m, Vector3(size.x, size.y, _THICKNESS), 0.1, Basis(Vector3.RIGHT, PI / 2))))
+	Made.mesh(board, Model.shared("seesaw %s" % size, func(m: Model) -> void: Plank.board(m, Vector3(size.x, size.y, _THICKNESS), Basis(Vector3.RIGHT, PI / 2))))
 	Made.shape(board, Made.box(solid, _THICKNESS / 2 - 0.01))
 	_joint.position = axle
 	_joint.set_flag(HingeJoint3D.FLAG_USE_LIMIT, dips != Dips.BOTH_ENDS)
@@ -95,17 +95,13 @@ func _stub(side: float) -> Vector3:
 	return Vector3(side * (size.x / 2 + _STUB_LONG / 2 - _STUB_IN), 0, 0)
 
 
-# Rounded white posts with a dark slotted face and a lit cap. The board is thinner than the axle, so the axle shows only
+# Rounded iron posts, a channel of light down the outside of each. The board is thinner than the axle, so the axle shows only
 # as a stub from each post into the board's edge.
 func _draw_posts(m: Model) -> void:
 	for side: float in [1.0, -1.0]:
-		m.add(Surf.cylinder(_STUB_R, _STUB_LONG, 24), Paint.METAL, Transform3D(Surf.ALONG_X, Vector3(0, height, 0) + _stub(side)))
+		m.add(Surf.cylinder(_STUB_R, _STUB_LONG, 24), Paint.STEEL, Transform3D(Surf.ALONG_X, Vector3(0, height, 0) + _stub(side)))
 		var post := _post(side)
 		var at := post.get_center()
-		m.put(Surf.rounded_box(post.size, _POST_ROUND), Paint.BODY, at)
-		var b := Basis(Vector3.UP, side * PI / 2)
-		var face := func(z: float, off: float) -> Transform3D: return Transform3D(b, at + Vector3(side * (post.size.x / 2 + off), -0.05, z))
-		m.add(Surf.rect(post.size.z * 0.5, post.size.y - 0.6), Paint.METAL, face.call(0.0, Paint.OFF / 2))
-		for z: float in [-0.08, 0.08]:
-			m.add(Surf.rect(0.06, post.size.y - 0.8), Paint.PANEL, face.call(z, Paint.OFF))
-		m.add(Surf.rect(post.size.x - 2 * _POST_ROUND, post.size.z - 2 * _POST_ROUND), Paint.LIGHT, Transform3D(Surf.FLAT, at + Vector3(0, post.size.y / 2 + Paint.OFF, 0)))
+		m.put(Surf.rounded_box(post.size, _POST_ROUND), Paint.IRON, at)
+		if post.size.y > 0.7:
+			Machined.channel(m, 0.16, post.size.y - 0.4, Transform3D(Basis(Vector3.UP, side * PI / 2), at + Vector3(side * (post.size.x / 2 + Paint.OFF / 2), 0, 0)))

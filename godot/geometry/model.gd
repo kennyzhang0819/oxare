@@ -29,6 +29,7 @@ func mesh() -> ArrayMesh:
 		arrays[Mesh.ARRAY_VERTEX] = s.pos
 		arrays[Mesh.ARRAY_NORMAL] = s.normal
 		arrays[Mesh.ARRAY_TEX_UV] = s.uv
+		arrays[Mesh.ARRAY_TEX_UV2] = s.uv2
 		arrays[Mesh.ARRAY_INDEX] = s.idx
 		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		out.surface_set_material(out.get_surface_count() - 1, paint)

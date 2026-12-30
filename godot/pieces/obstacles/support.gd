@@ -1,7 +1,7 @@
 @tool
 class_name Support
 extends AnimatableBody3D
-# Three pillars that hold one platform up over another. Its origin is on the lower one's edge, at its surface, with +z
+# Three iron struts that hold one platform up over another. Its origin is on the lower one's edge, at its surface, with +z
 # out over the drop: each pillar runs out of the side wall, bends up and meets the upper one's underside.
 
 const _FOOT := 0.05
@@ -47,11 +47,10 @@ func _build() -> void:
 	var foot := _stem_foot()
 	var top := height - Platform.THICKNESS
 	var stem := Made.box(Vector3(PillarParts.WIDTH, top - foot, PillarParts.DEPTH))
-	var ears := PillarParts.ear_hulls(foot, top)
 	var bend := _bend_hulls()
 	for at in _stands():
 		Made.shape(self, stem, at * Transform3D(Basis.IDENTITY, Vector3(0, (foot + top) / 2, 0)))
-		for s: Shape3D in ears + bend:
+		for s in bend:
 			Made.shape(self, s, at)
 
 
@@ -68,7 +67,7 @@ func _draw(m: Model) -> void:
 	var body := _body()
 	for at in _stands():
 		m.frame = at
-		m.add(body, Paint.BODY)
+		m.add(body, Paint.IRON)
 		PillarParts.draw_trim(m, _stem_foot(), height - Platform.THICKNESS)
 
 

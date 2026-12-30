@@ -1,7 +1,7 @@
 @tool
 class_name Pillar
 extends AnimatableBody3D
-# A slatted column with a domed cap and a glowing ring round its foot.
+# An iron post on a black foot, its shallow steel dome cut off it by a ring of light.
 
 const RADIUS := 0.6
 const HEIGHT := 2.6
@@ -25,7 +25,8 @@ func _ready() -> void:
 
 static func _draw(m: Model) -> void:
 	var top := HEIGHT - CAP
-	m.put(Surf.tube_side(RADIUS, top, 64), Paint.PILLAR, Vector3(0, top / 2, 0))
-	m.put(Surf.cylinder(COLLAR_R, COLLAR_H, 64), Paint.BODY, Vector3(0, top + COLLAR_H / 2, 0))
-	m.put(Surf.ball(COLLAR_R, 32, 12, true, (CAP - COLLAR_H) / COLLAR_R), Paint.BODY, Vector3(0, top + COLLAR_H, 0))
-	m.put(Surf.cylinder(RING_R, RING_H, 64), Paint.LIGHT, Vector3(0, RING_H / 2, 0))
+	m.add(Surf.drum(RING_R, 0, RING_H, 0.03, 64), Paint.BLACK)
+	m.add(Surf.drum(RADIUS, RING_H - 0.03, top - 0.11, 0.05, 64), Paint.IRON)
+	Machined.round_cut(m, RADIUS, 0.24, Vector3(0, top - 0.055, 0))
+	m.add(Surf.drum(COLLAR_R, top, top + COLLAR_H, 0.04, 64), Paint.STEEL)
+	m.put(Surf.ball(COLLAR_R - 0.02, 48, 12, true, (CAP - COLLAR_H) / COLLAR_R), Paint.STEEL, Vector3(0, top + COLLAR_H, 0))

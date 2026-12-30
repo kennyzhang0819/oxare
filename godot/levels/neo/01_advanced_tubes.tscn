@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" path="res://pieces/obstacles/support.tscn" id="10_f3bes"]
 [ext_resource type="PackedScene" path="res://pieces/platforms/curve.tscn" id="11_yiqhr"]
 [ext_resource type="PackedScene" path="res://pieces/launchers/kicker.tscn" id="12_e35wj"]
-[ext_resource type="Resource" path="res://styles/storm.tres" id="style"]
 
 [sub_resource type="Curve3D" id="Curve3D_8jkej"]
 _data = {
@@ -51,7 +50,6 @@ point_count = 4
 
 [node name="AdvancedTubes" type="Node3D" unique_id=325881989]
 script = ExtResource("1_xbdw8")
-style = ExtResource("style")
 
 [node name="Picture" type="Camera3D" parent="." unique_id=1370558950]
 transform = Transform3D(0.87621593, -0.26466447, 0.40273857, 0, 0.8356981, 0.54918903, -0.48191872, -0.48120818, 0.732252, 9.094651, 14.696798, -25.267828)

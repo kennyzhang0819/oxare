@@ -60,20 +60,6 @@ text = "Menu"
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="Word" type="Label" parent="."]
-unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0)
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_top = 40.0
-offset_bottom = 72.0
-grow_horizontal = 2
-theme_type_variation = &"Heading"
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.45)
-theme_override_constants/outline_size = 8
-
 [node name="Stick" type="VirtualJoystick" parent="."]
 layout_mode = 1
 anchors_preset = 2

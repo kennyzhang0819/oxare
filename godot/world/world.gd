@@ -1,20 +1,15 @@
 @tool
 class_name Surroundings
 extends Node3D
-# What every level hangs in: the sky and its light, the sun, the sea, the haze between and the weather. wear() dresses it,
-# and the level's pieces, in a Style. In the editor each Level shows itself in one.
+# What every level hangs in: the sky and its light, the sun, the sea, the haze between and the rain. wear() dresses it, and
+# every piece, in the game's Style. In the editor each Level shows itself in one of these.
 
-const _CLASSIC := preload("res://styles/sky.tres")
 # How deep the cloud deck is.
 const _CLOUD_DEPTH := 38.0
-# How far over the eye the weather is made.
-const _WEATHER_UP := 11.0
+# How far over the eye the rain starts.
+const _RAIN_UP := 11.0
 
-@export var style: Style = _CLASSIC:
-	set(v):
-		style = v if v else _CLASSIC
-		if is_node_ready():
-			wear()
+@export var style: Style = preload("res://styles/rain.tres")
 
 # The style as it was when last worn.
 var _worn := 0
@@ -22,7 +17,8 @@ var _worn := 0
 @onready var _environment: Environment = $Environment.environment
 @onready var _sun: DirectionalLight3D = $Sun
 @onready var _sea: MeshInstance3D = $Sea
-@onready var _weathers := {Style.Weather.RAIN: $Rain, Style.Weather.SNOW: $Snow, Style.Weather.EMBERS: $Embers}
+@onready var _rain: GPUParticles3D = $Rain
+@onready var _roof: GPUParticlesCollisionHeightField3D = $Rain/Roof
 
 
 func _ready() -> void:
@@ -32,16 +28,10 @@ func _ready() -> void:
 	wear()
 
 
-# The editor takes a scene out of the tree while another one's tab is open, and that one may have worn something else.
-func _enter_tree() -> void:
-	if is_node_ready():
-		wear()
-
-
 func _set_quality() -> void:
 	Quality.apply(Settings.quality, get_viewport(), _environment, _sun, _environment.sky.sky_material)
 	_set_mirrors()
-	_set_weather()
+	_set_rain()
 
 
 # Wet decks mirror what stands on them.
@@ -49,7 +39,7 @@ func _set_mirrors() -> void:
 	_environment.ssr_enabled = style.wetness > 0 and (Engine.is_editor_hint() or Settings.quality > Quality.LOW)
 
 
-# The sea and the weather ride along with whatever camera is looking.
+# The sea and the rain ride along with whatever camera is looking.
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		# Turned in the inspector, a style tells nobody.
@@ -62,9 +52,7 @@ func _process(_delta: float) -> void:
 	var eye := camera.get_camera_transform()
 	_sea.global_position = Vector3(eye.origin.x, _sea.global_position.y, eye.origin.z)
 	var ahead := -eye.basis.z * 6
-	for w: GPUParticles3D in _weathers.values():
-		if w.visible:
-			w.global_position = eye.origin + Vector3(ahead.x, -_WEATHER_UP if w == $Embers else _WEATHER_UP, ahead.z)
+	_rain.global_position = eye.origin + Vector3(ahead.x, _RAIN_UP, ahead.z)
 
 
 func wear() -> void:
@@ -91,7 +79,7 @@ func wear() -> void:
 	_set_mirrors()
 
 	var sky: ShaderMaterial = e.sky.sky_material
-	for key: String in ["zenith", "horizon", "sunward", "haze", "below", "cloud_lit", "cloud_shade", "stars", "sun_disc", "sun_halo"]:
+	for key: String in ["zenith", "horizon", "sunward", "haze", "below", "cloud_lit", "cloud_shade", "sun_disc", "sun_halo"]:
 		sky.set_shader_parameter(key, s.get(key))
 	sky.set_shader_parameter(&"cloud_amount", s.clouds)
 	sky.set_shader_parameter(&"cloud_y", s.cloud_height)
@@ -102,8 +90,6 @@ func wear() -> void:
 	sea.set_shader_parameter(&"deep", s.sea_deep)
 	sea.set_shader_parameter(&"shallow", s.sea_shallow)
 	sea.set_shader_parameter(&"roughness", s.sea_roughness)
-	sea.set_shader_parameter(&"molten", s.sea_molten)
-	sea.set_shader_parameter(&"heat", s.launch)
 	sea.set_shader_parameter(&"cloud_amount", s.clouds)
 	sea.set_shader_parameter(&"haze", s.haze)
 	sea.set_shader_parameter(&"haze_density", s.haze_density)
@@ -111,16 +97,13 @@ func wear() -> void:
 	sea.set_shader_parameter(&"to_sun", _sun.basis.z)
 	sea.set_shader_parameter(&"sun_halo", s.sun_halo)
 
-	_set_weather()
-	get_tree().call_group(&"styled", &"restyle")
+	_set_rain()
 
 
-func _set_weather() -> void:
-	for kind: int in _weathers:
-		var w: GPUParticles3D = _weathers[kind]
-		w.visible = kind == style.weather and not Engine.is_editor_hint()
-		w.emitting = w.visible
-		if w.visible:
-			w.amount_ratio = style.weather_amount * Quality.particles(Settings.quality)
-			# What rain lands on is drawn afresh from above as it moves along.
-			$Rain/Roof.visible = Settings.quality > Quality.LOW
+func _set_rain() -> void:
+	_rain.visible = style.rain > 0 and not Engine.is_editor_hint()
+	_rain.emitting = _rain.visible
+	if _rain.visible:
+		_rain.amount_ratio = style.rain * Quality.particles(Settings.quality)
+		# What rain lands on is drawn afresh from above as it moves along.
+		_roof.visible = Settings.quality > Quality.LOW

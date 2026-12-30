@@ -1,7 +1,7 @@
 @tool
 class_name SlidingKicker
 extends SlidingPiece
-# A kicker on a track across the lane: shove it where it is needed. Its strips are green, with < > chevrons at its foot.
+# A kicker on a track across the lane: shove it where it is needed. Its edges are white, with < > at its foot.
 
 ## Width, height and length of the slope.
 @export var size := Vector3(2.5, 1, 3):
@@ -17,8 +17,7 @@ extends SlidingPiece
 
 func _wedge() -> Wedge:
 	var w := Wedge.new(size, deck)
-	w.chevrons = true
-	w.paint_strip = Paint.LIGHT_LOOSE
+	w.slides = true
 	return w
 
 

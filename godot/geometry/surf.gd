@@ -22,13 +22,16 @@ const _CREASE := deg_to_rad(31)
 var pos := PackedVector3Array()
 var normal := PackedVector3Array()
 var uv := PackedVector2Array()
+# The size in units of the face a corner is on, for boxes.
+var uv2 := PackedVector2Array()
 var idx := PackedInt32Array()
 
 
-func vert(v: Vector3, n: Vector3, t := Vector2.ZERO) -> int:
+func vert(v: Vector3, n: Vector3, t := Vector2.ZERO, face := Vector2.ZERO) -> int:
 	pos.push_back(v)
 	normal.push_back(n)
 	uv.push_back(t)
+	uv2.push_back(face)
 	return pos.size() - 1
 
 
@@ -50,6 +53,7 @@ func turned() -> Surf:
 	out.pos = pos
 	out.normal = Transform3D(Basis.from_scale(-Vector3.ONE)) * normal
 	out.uv = uv
+	out.uv2 = uv2
 	out.idx = Geo.flip(idx)
 	return out
 
@@ -59,6 +63,7 @@ func append(s: Surf, at := Transform3D.IDENTITY) -> void:
 	pos.append_array(at * s.pos)
 	normal.append_array(Transform3D(at.basis) * s.normal)
 	uv.append_array(s.uv)
+	uv2.append_array(s.uv2)
 	# A copy: packed arrays are shared, and a surface is often added more than once.
 	var more := s.idx.duplicate()
 	for i in more.size():
@@ -109,6 +114,7 @@ static func rounded_box(size: Vector3, r: float, steps := 4, tile := 0.0) -> Sur
 			au.push_back((near if i <= steps else lu - near) / lu)
 			ad.push_back((near if i <= steps else ld - near) / ld)
 		var base := out.pos.size()
+		var face := Vector2(PI / 2 * r + 2 * hu, PI / 2 * r + 2 * hd)
 		for j in n:
 			for i in n:
 				var q := (fn + fu * lean[i] + fd * lean[j]).normalized()
@@ -117,7 +123,7 @@ static func rounded_box(size: Vector3, r: float, steps := 4, tile := 0.0) -> Sur
 				if tile > 0:
 					t = Vector2(v.x, -v.z) if absf(fn.y) > 0.5 else Vector2(v.z, -v.y) if absf(fn.x) > 0.5 else Vector2(v.x, -v.y)
 					t /= tile
-				out.vert(v, q, t)
+				out.vert(v, q, t, face)
 		for j in n - 1:
 			for i in n - 1:
 				var a := base + j * n + i
@@ -157,6 +163,21 @@ static func cylinder(r: float, h: float, sides: int) -> Surf:
 	var out := tube_side(r, h, sides)
 	out.append(disc(r, sides, true), Transform3D(Basis.IDENTITY, Vector3(0, h / 2, 0)))
 	out.append(disc(r, sides, false), Transform3D(Basis.IDENTITY, Vector3(0, -h / 2, 0)))
+	return out
+
+
+# An upright drum from `y0` up to `y1` with both its rims rounded by `rim`.
+static func drum(r: float, y0: float, y1: float, rim := 0.05, sides := 48) -> Surf:
+	var prof := PackedVector2Array()
+	for k in 5:
+		var a := (k / 4.0 - 1) * PI / 2
+		prof.push_back(Vector2(r - rim + rim * cos(a), y0 + rim + rim * sin(a)))
+	for k in 5:
+		var a := k / 4.0 * PI / 2
+		prof.push_back(Vector2(r - rim + rim * cos(a), y1 - rim + rim * sin(a)))
+	var out := revolve(prof, sides)
+	out.append(disc(r - rim, sides, true), Transform3D(Basis.IDENTITY, Vector3(0, y1, 0)))
+	out.append(disc(r - rim, sides, false), Transform3D(Basis.IDENTITY, Vector3(0, y0, 0)))
 	return out
 
 
@@ -206,6 +227,7 @@ static func smooth(t: Geo.Tris) -> Surf:
 	out.pos = t.pos
 	out.normal = t.normals()
 	out.uv.resize(t.pos.size())
+	out.uv2.resize(t.pos.size())
 	out.idx = t.idx
 	return out
 
@@ -243,6 +265,17 @@ static func patch(outline: PackedVector2Array) -> Surf:
 # A rectangular light strip `strip` wide.
 static func frame(w: float, h: float, strip: float) -> Surf:
 	return flat([Poly.rect(w, h), Poly.rect(w - 2 * strip, h - 2 * strip)])
+
+
+# An arrowhead pointing +y, `w` across and its arms `t` thick, its point at the origin.
+static func arrow(w: float, t: float, slope := 0.6) -> Surf:
+	var h := w / 2 * slope
+	return patch(PackedVector2Array([Vector2(0, 0), Vector2(w / 2, -h), Vector2(w / 2, -h - t), Vector2(0, -t), Vector2(-w / 2, -h - t), Vector2(-w / 2, -h)]))
+
+
+# A flat ring between two radii.
+static func ring(outer: float, inner: float, sides := 48) -> Surf:
+	return flat([Poly.circle(Vector2.ZERO, outer, sides), Poly.circle(Vector2.ZERO, inner, sides)])
 
 
 # The upright wall of an outline from z = 0 up to `h`, facing out of it, or into it for a hole's.

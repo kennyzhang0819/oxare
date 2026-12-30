@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/shaders/metal.gdshader" id="1_pfhah"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_pfhah")
+shader_parameter/tone = 4.0
+shader_parameter/brushed = 0.0
+shader_parameter/roughness = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/shine = 0.45

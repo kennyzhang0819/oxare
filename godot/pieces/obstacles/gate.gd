@@ -1,7 +1,7 @@
 @tool
 class_name Gate
 extends AnimatableBody3D
-# Two white arches over a lane with a rail between them, and a heavy cube hung from the rail on a chain. Its origin is on
+# Two iron arches over a lane with a rail between them, and a heavy cube hung from the rail on a chain. Its origin is on
 # the platform's surface, midway between the arches; the lane runs along z.
 
 const _CORNER := 0.6
@@ -60,8 +60,6 @@ func _build() -> void:
 	Made.mesh(self, Model.shared("gate %s %s" % [size, height], _draw))
 	var z := PillarParts.WIDTH / 2 - _ROUND
 	var strip := _strip(_ROUND)
-	var foot := -Platform.THICKNESS / 2 + PillarParts.DEPTH / 2 + _BEND
-	var ears := PillarParts.ear_hulls(foot, _leg_top())
 	for at: float in [size.y / 2, -size.y / 2]:
 		for k in strip[0].size() - 1:
 			var pts := PackedVector3Array()
@@ -69,9 +67,6 @@ func _build() -> void:
 				pts.push_back(Vector3(q.x, q.y, at + z))
 				pts.push_back(Vector3(q.x, q.y, at - z))
 			Made.shape(self, Made.hull(Geo.rounded_cloud(pts, _ROUND)))
-		for leg: float in [1.0, -1.0]:
-			for ear in ears:
-				Made.shape(self, ear, _leg(leg, at))
 	Made.shape(self, Made.capsule(Rails.RADIUS, size.y + 2 * Rails.RADIUS), Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(0, _rail_y(), 0)))
 	_hang()
 
@@ -150,22 +145,18 @@ func _draw(m: Model) -> void:
 	for i in range(strip[1].size() - 1, -1, -1):
 		outline.push_back(strip[1][i])
 	var arch := Surf.bar(outline, w - 2 * _ROUND, _ROUND)
-	var cx := size.x / 2 + _GAP - _CORNER
-	var gap := 0.25
-	var n := maxi(1, roundi(cx))
-	var pw := (2 * cx - gap * (n + 1)) / n
+	var across := size.x + 2 * (_GAP - _CORNER) - 0.4
 	for z: float in [size.y / 2, -size.y / 2]:
 		m.frame = Transform3D(Basis.IDENTITY, Vector3(0, 0, z))
-		m.add(arch, Paint.BODY)
+		m.add(arch, Paint.IRON)
 		for yaw: float in [0.0, PI]:
 			var b := Basis(Vector3.UP, yaw)
-			for k in n:
-				m.add(Surf.rect(pw, d * 0.6), Paint.BOARD_WIDE, Transform3D(b, b * Vector3(-cx + gap + pw / 2 + k * (pw + gap), 0, w / 2 + Paint.OFF) + Vector3(0, height - d / 2, 0)))
+			Machined.channel(m, across, 0.2, Transform3D(b, b * Vector3(0, 0, w / 2 + Paint.OFF / 2) + Vector3(0, height - d / 2, 0)))
 		for side: float in [1.0, -1.0]:
 			m.frame = _leg(side, z)
 			PillarParts.draw_trim(m, -Platform.THICKNESS / 2 + d / 2 + _BEND, _leg_top())
 	m.frame = Transform3D.IDENTITY
-	m.add(Surf.cylinder(Rails.RADIUS, size.y, 24), Paint.BODY, Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(0, _rail_y(), 0)))
+	m.add(Surf.cylinder(Rails.RADIUS, size.y, 24), Paint.STEEL, Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(0, _rail_y(), 0)))
 
 
 static func _draw_link(m: Model) -> void:
@@ -177,4 +168,4 @@ static func _draw_link(m: Model) -> void:
 		rings.append(Geo.Ring.new(Vector3(_LINK_R * cos(a), _LINK_R * sin(a) + _LINK_LONG * (1 if k <= 32 else -1), 0), d))
 		if k == 32 or k == 64:
 			rings.append(Geo.Ring.new(Vector3(_LINK_R * cos(a), -rings[-1].c.y, 0), d))
-	m.add(Surf.smooth(Geo.sweep_tube(rings, _LINK_T, false, 10)), Paint.BODY)
+	m.add(Surf.smooth(Geo.sweep_tube(rings, _LINK_T, false, 10)), Paint.STEEL)

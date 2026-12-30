@@ -9,11 +9,9 @@
 [ext_resource type="PackedScene" path="res://pieces/obstacles/support.tscn" id="7_3m8nn"]
 [ext_resource type="PackedScene" path="res://pieces/launchers/jump_pad.tscn" id="8_5t0tr"]
 [ext_resource type="PackedScene" path="res://pieces/platforms/hole.tscn" id="9_og0l3"]
-[ext_resource type="Resource" path="res://styles/clay.tres" id="style"]
 
 [node name="BigC" type="Node3D" unique_id=737955635]
 script = ExtResource("1_17hle")
-style = ExtResource("style")
 
 [node name="Picture" type="Camera3D" parent="." unique_id=292143744]
 transform = Transform3D(0.9997846, 0.011398006, -0.017344289, 0, 0.8356981, 0.54918903, 0.02075425, -0.5490707, 0.8355182, 9.235117, 29.219234, -27.153652)

@@ -39,7 +39,7 @@ func _make() -> void:
 
 # A ring of rail with a light strip round its outside, its axis along `d`.
 static func draw_ring(m: Model, d: Vector3) -> void:
-	m.add(Surf.smooth(Geo.torus(RING_R, RING_T, 16, 48, d)), Paint.BODY)
+	m.add(Surf.smooth(Geo.torus(RING_R, RING_T, 16, 48, d)), Paint.STEEL)
 	m.add(Surf.smooth(Geo.torus(RING_R + RING_T * 0.85, 0.022, 6, 48, d)), Paint.LIGHT)
 
 

@@ -1,7 +1,7 @@
 @tool
 class_name Bumper
 extends AnimatableBody3D
-# A drum with a red rubber band that throws the ball straight back off its side.
+# A steel drum with a striped rubber band that throws the ball straight back off its side.
 
 const RADIUS := 1.0
 const HEIGHT := 1.0
@@ -35,9 +35,10 @@ static func _bands() -> Array[PackedVector2Array]:
 
 static func _draw(m: Model) -> void:
 	var bands := _bands()
-	var paints: Array[Material] = [Paint.BODY, Paint.DANGER, Paint.BODY, Paint.BOARD_ROUND]
+	var paints: Array[Material] = [Paint.BLACK, Paint.STRIPES_ROUND, Paint.STEEL, Paint.STEEL]
 	for i in bands.size():
-		m.add(Surf.revolve(bands[i], 48, bands[-1][0].x), paints[i])
+		m.add(Surf.revolve(bands[i], 48), paints[i])
+	m.add(Surf.ring(0.52, 0.47), Paint.BLACK, Transform3D(Surf.FLAT, Vector3(0, HEIGHT + Paint.OFF, 0)))
 
 
 func struck_by(ball: Ball) -> void:

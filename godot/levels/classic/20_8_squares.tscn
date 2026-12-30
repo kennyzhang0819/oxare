@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" path="res://pieces/obstacles/barrier.tscn" id="10_7r8bt"]
 [ext_resource type="PackedScene" path="res://pieces/loose/crate.tscn" id="11_7u08r"]
 [ext_resource type="PackedScene" path="res://pieces/launchers/jump_pad.tscn" id="12_0bhkb"]
-[ext_resource type="Resource" path="res://styles/clay.tres" id="style"]
 
 [sub_resource type="Curve3D" id="Curve3D_juavl"]
 _data = {
@@ -30,7 +29,6 @@ point_count = 2
 
 [node name="8Squares" type="Node3D" unique_id=232367465]
 script = ExtResource("1_0i8tj")
-style = ExtResource("style")
 
 [node name="Picture" type="Camera3D" parent="." unique_id=1282963357]
 transform = Transform3D(0.87621593, -0.26466447, 0.40273857, 0, 0.8356981, 0.54918903, -0.48191872, -0.48120818, 0.732252, 4.027562, 14.956677, 14.595569)

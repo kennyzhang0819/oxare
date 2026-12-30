@@ -9,7 +9,6 @@ const _SAVED := Vector2i(640, 400)
 const _FRAMES := 24
 
 @onready var _view: SubViewport = $View
-@onready var _world: Surroundings = $View/World
 
 
 func _ready() -> void:
@@ -27,7 +26,6 @@ func _ready() -> void:
 func _take(entry: LevelEntry) -> void:
 	var level: Level = load(entry.scene).instantiate()
 	_view.add_child(level)
-	_world.style = level.style
 	var camera: Camera3D = level.get_node_or_null(^"Picture")
 	if camera:
 		camera.make_current()

@@ -9,6 +9,7 @@ const SUITES := ["res://tests/physics_cases.gd", "res://tests/level_cases.gd", "
 
 var failed := 0
 var passed := 0
+var errors := Errors.new()
 
 var _queue: Array[Array] = []
 var _busy := 0
@@ -21,7 +22,19 @@ var _alone := false
 var _suites := []
 
 
+# Notes script errors, any of which would otherwise just end its case early, unreported.
+class Errors:
+	extends Logger
+
+	var seen := PackedStringArray()
+
+	func _log_error(_function: String, file: String, line: int, code: String, rationale: String, _notify: bool, type: int, _traces: Array[ScriptBacktrace]) -> void:
+		if type == ERROR_TYPE_SCRIPT:
+			seen.append("%s:%d %s" % [file, line, rationale if rationale else code])
+
+
 func _initialize() -> void:
+	OS.add_logger(errors)
 	var only := ""
 	var part := 1
 	var parts := 1
@@ -66,6 +79,9 @@ func _go_on() -> void:
 		_run(_queue.pop_front())
 	if _busy == 0:
 		_turn({})
+		OS.remove_logger(errors)
+		for e in errors.seen:
+			result("script error", false, e)
 		print("%d ok, %d failed" % [passed, failed])
 		quit(1 if failed else 0)
 

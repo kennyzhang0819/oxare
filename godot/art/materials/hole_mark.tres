@@ -4,4 +4,4 @@
 transparency = 1
 cull_mode = 2
 shading_mode = 0
-albedo_color = Color(0.18431373, 0.9019608, 1, 0.22)
+albedo_color = Color(0.8745098, 0.8901961, 0.9607843, 0.22)

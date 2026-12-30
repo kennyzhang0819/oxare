@@ -13,9 +13,8 @@ var deck: float
 var top: float
 # Narrows toward its left side instead of its right.
 var mirrored: bool
-var paint_strip: Material = Paint.LIGHT_LAUNCH
-# Marks it with < > chevrons at its foot, for one that slides.
-var chevrons := false
+# Marked with < > at its foot and white edges, for one that slides.
+var slides := false
 
 
 func _init(size: Vector3, deck_length := 0.0, top_width := 0.0, mirror := false) -> void:
@@ -28,7 +27,7 @@ func _init(size: Vector3, deck_length := 0.0, top_width := 0.0, mirror := false)
 
 
 func key() -> String:
-	return "wedge %s %s %s %s %s %s %s" % [width, height, length, deck, top, mirrored, chevrons]
+	return "wedge %s %s %s %s %s %s %s" % [width, height, length, deck, top, mirrored, slides]
 
 
 # Its corner rounding, drawn and solid alike.
@@ -65,53 +64,47 @@ func hull() -> ConvexPolygonShape3D:
 	return Made.hull(Geo.rounded_cloud(_corners(), _round()))
 
 
-# A dark tread inset on the slope, pale slats across it and a light strip along each side; the deck carries the same,
-# flat, and the back a circuit board.
+# Iron, with a black tread let into its slope, arrows running up that and a line of light along each edge of it. The deck
+# carries the same tread, plain.
 func draw(m: Model) -> void:
-	m.add(Surf.rounded_pairs(_corners(), _round()), Paint.BODY)
+	m.add(Surf.rounded_pairs(_corners(), _round()), Paint.IRON)
 	var along := Vector2(length, height).length()
 	m.frame = Transform3D(Basis(Vector3.RIGHT, atan2(height, length)), Vector3(0, height / 2, deck / 2))
-	_tread(m, along, func(z: float) -> float: return 0.5 - z / along, chevrons)
+	_tread(m, along, func(z: float) -> float: return 0.5 - z / along, true)
 	if deck > 0.5:
 		m.frame = Transform3D(Basis.IDENTITY, Vector3(0, height, -length / 2))
 		_tread(m, deck, func(_z: float) -> float: return 1.0, false)
 	m.frame = Transform3D.IDENTITY
-	var back := _span((height - 0.15) / height)
-	if back.y - back.x > 0.6:
-		m.add(Surf.rect(back.y - back.x - 0.4, maxf(0.1, height - 0.3)), Paint.BOARD_WIDE, Transform3D(Basis(Vector3.UP, PI), Vector3((back.x + back.y) / 2, height / 2, -(length + deck) / 2 - Paint.OFF)))
 
 
 # A tread `long` down local z, lying level. `share` is the height fraction of the slope at each z, so on a side kicker it
-# narrows with the solid. `marks` keeps its low end clear of slats for the chevrons.
-func _tread(m: Model, long: float, share: Callable, marks: bool) -> void:
-	var tl := long - 0.5
-	var pl := tl * 0.88
-	var ml := minf(0.8, pl * 0.35) if marks else 0.0
+# narrows with the solid.
+func _tread(m: Model, long: float, share: Callable, launches: bool) -> void:
+	var tl := long - 0.4
 	# How far in from each side, a usual kicker's margin shrunk in proportion where the solid is narrower.
 	var edge := func(z: float, k: float) -> Vector2:
 		var s := _span(share.call(z))
 		var g := k * minf(1, (s.y - s.x) / _USUAL_WIDTH)
 		return Vector2(s.x + g, s.y - g)
-	var margin := 0.42
-	var e0: Vector2 = edge.call(-pl / 2, margin)
-	var e1: Vector2 = edge.call(pl / 2, margin)
-	var r := maxf(0, minf(minf(0.35, (e0.y - e0.x) * 0.45), minf((e1.y - e1.x) * 0.45, pl * 0.45)))
-	var plate := Poly.rounded(PackedVector2Array([Vector2(e0.x, pl / 2), Vector2(e0.y, pl / 2), Vector2(e1.y, -pl / 2), Vector2(e1.x, -pl / 2)]), r, 8)
-	m.add(Surf.patch(plate), Paint.METAL, Transform3D(Surf.FLAT, Vector3(0, Paint.LAYER, 0)))
-	var sl := pl - ml - 0.1
-	var n := maxi(3, roundi(sl / 0.22))
-	var pitch := sl / n
-	for i in n:
-		var z := -pl / 2 + 0.05 + (i + 0.5) * pitch
-		var cut := Vent.corner_at(pl / 2 - absf(z) - pitch / 4, r)
-		var e: Vector2 = edge.call(z, margin + 0.05)
-		if e.y - e.x - 2 * cut >= 0.05:
-			m.add(Surf.rect(e.y - e.x - 2 * cut, pitch / 2), Paint.TRIM, Transform3D(Surf.FLAT, Vector3((e.x + e.y) / 2, 2 * Paint.LAYER, z)))
-	if marks:
-		Vent.chevrons(m, Transform3D(Surf.FLAT, Vector3(0, 2 * Paint.LAYER, pl / 2 - ml / 2)), 0.42, 0.16, 0.07, 0.05)
-	# A strip along each side the whole length, slanting with a side kicker's narrowing one.
-	var s0: Vector2 = edge.call(-tl / 2, 0.24)
-	var s1: Vector2 = edge.call(tl / 2, 0.24)
+	var up := func(layer: int, x := 0.0, z := 0.0) -> Transform3D: return Transform3D(Surf.FLAT, Vector3(x, layer * Paint.LAYER, z))
+	var far: Vector2 = edge.call(-tl / 2, 0.2)
+	var near: Vector2 = edge.call(tl / 2, 0.2)
+	m.add(Surf.patch(Poly.rounded(PackedVector2Array([Vector2(near.x, -tl / 2), Vector2(near.y, -tl / 2), Vector2(far.y, tl / 2), Vector2(far.x, tl / 2)]), minf(0.12, (far.y - far.x) * 0.3), 5)), Paint.BLACK, up.call(1))
+	# The lines slant with a side kicker's narrowing edge.
+	var s0: Vector2 = edge.call(-tl / 2, 0.26)
+	var s1: Vector2 = edge.call(tl / 2, 0.26)
 	for k in 2:
 		var dx := s1[k] - s0[k]
-		m.add(Surf.rect(0.12, Vector2(dx, tl).length()), paint_strip, Transform3D(Basis(Vector3.UP, atan2(dx, tl)) * Surf.FLAT, Vector3((s0[k] + s1[k]) / 2, 3 * Paint.LAYER, 0)))
+		m.add(Surf.rect(0.07 if slides else 0.03, Vector2(dx, tl).length() - 0.2), Paint.WHITE if slides else Paint.LIGHT, Transform3D(Basis(Vector3.UP, atan2(dx, tl)) * Surf.FLAT, Vector3((s0[k] + s1[k]) / 2, 2 * Paint.LAYER, 0)))
+	if not launches:
+		return
+	for k in 3:
+		var z := tl * (0.22 - 0.24 * k)
+		var e: Vector2 = edge.call(z, 0.55)
+		var w := minf(e.y - e.x, 1.1)
+		if w > 0.2:
+			var arrow := Surf.arrow(w, minf(0.13, tl * 0.05), 0.55)
+			arrow.uv.fill(Vector2(k, 0))
+			m.add(arrow, Paint.ARROWS, up.call(3, (e.x + e.y) / 2, z - w * 0.15))
+	if slides:
+		Machined.sideways(m, up.call(3, 0, tl / 2 - 0.26), 0.42, 0.26, 0.06)

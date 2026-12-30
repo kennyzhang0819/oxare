@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" path="res://pieces/loose/crate.tscn" id="12_ie62s"]
 [ext_resource type="PackedScene" path="res://pieces/rails/rails.tscn" id="13_0qscn"]
 [ext_resource type="PackedScene" path="res://pieces/launchers/jump_pad.tscn" id="14_3cc6q"]
-[ext_resource type="Resource" path="res://styles/clay.tres" id="style"]
 
 [sub_resource type="Curve3D" id="Curve3D_wmhg4"]
 _data = {
@@ -39,7 +38,6 @@ point_count = 8
 
 [node name="ZigzagRails" type="Node3D" unique_id=607940030]
 script = ExtResource("1_i4646")
-style = ExtResource("style")
 
 [node name="Picture" type="Camera3D" parent="." unique_id=1312825915]
 transform = Transform3D(0.876216, -0.26466444, 0.4027385, 0, 0.8356982, 0.54918903, -0.48191863, -0.4812082, 0.73225206, 45.383003, 9.113188, -89.84908)

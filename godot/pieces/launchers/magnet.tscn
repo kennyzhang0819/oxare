@@ -24,6 +24,6 @@ shape = SubResource("reach")
 [node name="Aura" type="Decal" parent="."]
 size = Vector3(10, 1.6, 10)
 texture_albedo = ExtResource("2")
-modulate = Color(1, 0.157, 0.157, 0.75)
+modulate = Color(0.8, 0.82, 0.95, 0.3)
 normal_fade = 0.6
 cull_mask = 1

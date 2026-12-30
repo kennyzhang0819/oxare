@@ -1,7 +1,7 @@
 @tool
 class_name Start
 extends AnimatableBody3D
-# The pad the ball starts on, a shallow bowl of rings. Turn it to choose which way the player first looks (-z).
+# The pad the ball starts on: a steel ring with a line of light in it round a shallow iron bowl. Turn it to choose which way the player first looks (-z).
 
 const RADIUS := 1.03
 const HEIGHT := 0.22
@@ -35,9 +35,15 @@ static func _outline() -> PackedVector2Array:
 static func _draw(m: Model) -> void:
 	var line := _outline()
 	var rim := _EDGE_STEPS + 1
-	m.add(Surf.revolve(line.slice(0, rim + 1), 48), Paint.BODY)
-	m.add(Surf.revolve(line.slice(rim, rim + 2), 48, RADIUS), Paint.START_RIM)
-	m.add(Surf.revolve(line.slice(rim + 1), 48, _BOWL), Paint.START_BOWL)
+	m.add(Surf.revolve(line.slice(0, rim + 2), 64), Paint.STEEL)
+	m.add(Surf.ring(0.85, 0.81, 64), Paint.LIGHT, Transform3D(Surf.FLAT, Vector3(0, HEIGHT + Paint.OFF, 0)))
+	var bowl := line.slice(rim + 1)
+	m.add(Surf.revolve(bowl, 64), Paint.IRON)
+	# Two fine black rings cut round the bowl.
+	for k: int in [3, 6]:
+		var out := (bowl[k - 1] - bowl[k + 1]).orthogonal().normalized()
+		out *= signf(out.y) * Paint.OFF
+		m.add(Surf.revolve(PackedVector2Array([bowl[k].lerp(bowl[k - 1], 0.18) + out, bowl[k].lerp(bowl[k + 1], 0.18) + out]), 64), Paint.BLACK)
 
 
 # Where the ball is set down: just over its resting place, facing the way the pad does.

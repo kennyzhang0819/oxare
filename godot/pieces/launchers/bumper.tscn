@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://pieces/launchers/bumper.gd" id="1"]
-[ext_resource type="Material" path="res://art/materials/bit_danger.tres" id="2"]
+[ext_resource type="Material" path="res://art/materials/bit.tres" id="2"]
 
 [sub_resource type="Curve" id="sparks_shrink_curve"]
 _limits = [0.0, 1.0, 0.0, 1.0]

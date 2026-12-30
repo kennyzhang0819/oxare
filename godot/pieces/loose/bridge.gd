@@ -95,14 +95,15 @@ func _lug(hinge: Vector3, end: int, x: float) -> Vector3:
 
 
 func _draw_ends(m: Model, hinges: PackedVector3Array) -> void:
-	m.add(Surf.cylinder(_BARREL_R, size.x - 2 * _BARREL_IN, 24), Paint.METAL, Transform3D(Surf.ALONG_X, hinges[-1]))
+	m.add(Surf.cylinder(_BARREL_R, size.x - 2 * _BARREL_IN, 24), Paint.BLACK, Transform3D(Surf.ALONG_X, hinges[-1]))
 	for i in 2:
 		for x: float in [1.0, -1.0]:
-			m.put(Surf.rounded_box(_LUG, _LUG_ROUND, 2), Paint.METAL, _lug(hinges[-i], i, x))
+			m.put(Surf.rounded_box(_LUG, _LUG_ROUND, 2), Paint.BLACK, _lug(hinges[-i], i, x))
 
 
-# A tiled slat with a green light strip round its rim.
+# A steel slat with a white mark at each end.
 func _draw_plank(m: Model, plank: Vector3, link: float) -> void:
-	m.add(Surf.rounded_box(plank, 0.04, 2, 1), Paint.DECK_LOOSE)
-	m.add(Surf.frame(plank.x - 0.08, plank.z - 0.08, 0.1), Paint.LIGHT_LOOSE, Transform3D(Surf.FLAT, Vector3(0, plank.y / 2 + Paint.OFF, 0)))
-	m.add(Surf.cylinder(_BARREL_R, size.x - 2 * _BARREL_IN, 24), Paint.METAL, Transform3D(Surf.ALONG_X, Vector3(0, 0, link / 2)))
+	m.add(Surf.rounded_box(plank, 0.04, 2, 1), Paint.DECK_STEEL)
+	for x: float in [1.0, -1.0]:
+		m.add(Surf.rect(0.09, plank.z - 0.24), Paint.WHITE, Transform3D(Surf.FLAT, Vector3(x * (plank.x / 2 - 0.16), plank.y / 2 + Paint.OFF, 0)))
+	m.add(Surf.cylinder(_BARREL_R, size.x - 2 * _BARREL_IN, 24), Paint.BLACK, Transform3D(Surf.ALONG_X, Vector3(0, 0, link / 2)))

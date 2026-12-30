@@ -1,7 +1,7 @@
 @tool
 class_name Barrel
 extends Prop
-# A white rounded drum with a green ring near its foot and its head, and four circuit boards round its side.
+# An iron drum, steel at both ends, with a white ring inside each.
 
 @export_range(0.2, 5, 0.05, "or_greater") var radius := 0.4:
 	set(v):
@@ -27,21 +27,9 @@ func _round() -> float:
 func _draw(m: Model) -> void:
 	var rr := _round()
 	var h := height
-	var prof := PackedVector2Array()
+	var end := minf(0.2, h * 0.2)
+	m.add(Surf.drum(radius, -h / 2, h / 2, rr), Paint.IRON)
 	for s: float in [-1.0, 1.0]:
-		for k in 7:
-			var a := (PI / 2) * (k / 6.0 - (1 if s < 0 else 0))
-			prof.push_back(Vector2(radius - rr + rr * cos(a), s * (h / 2 - rr) + rr * sin(a)))
-	m.add(Surf.revolve(prof, 48), Paint.BODY)
-	for up: bool in [true, false]:
-		m.put(Surf.disc(radius - rr, 48, up), Paint.BODY, Vector3(0, h / 2 if up else -h / 2, 0))
-	for s: float in [-1.0, 1.0]:
-		m.put(Surf.tube_side(radius + Paint.OFF, 0.08, 48), Paint.LIGHT_LOOSE, Vector3(0, s * (h / 2 - rr - 0.08), 0))
-	var ph := h - 2 * rr - 0.42
-	var arc := minf(1.1, 0.5 / radius)
-	if ph <= 0.1:
-		return
-	for k in 4:
-		var a := (k + 0.5) * PI / 2
-		m.add(Surf.tube_side(radius + Paint.OFF / 2, ph + 0.08, 12, a - arc / 2 - 0.06, arc + 0.12), Paint.METAL)
-		m.add(Surf.tube_side(radius + Paint.OFF, ph, 12, a - arc / 2, arc), Paint.BOARD_TALL)
+		m.put(Surf.disc(radius - rr, 48, s > 0), Paint.STEEL, Vector3(0, s * (h / 2 + Paint.OFF / 2), 0))
+		m.put(Surf.tube_side(radius + Paint.OFF, end - rr, 48), Paint.STEEL, Vector3(0, s * (h / 2 - (end + rr) / 2), 0))
+		m.put(Surf.tube_side(radius + Paint.OFF, 0.06, 48), Paint.WHITE, Vector3(0, s * (h / 2 - end - 0.09), 0))

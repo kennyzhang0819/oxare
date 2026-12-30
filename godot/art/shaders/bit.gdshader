@@ -4,7 +4,6 @@ render_mode unshaded, cull_disabled, shadows_disabled;
 // A small square of light thrown by a hit, turning as it flies and always facing the eye.
 #include "style.gdshaderinc"
 
-uniform int light : hint_enum("Light", "Loose", "Launch", "Danger") = 0;
 uniform float energy = 1.2;
 
 void vertex() {
@@ -16,5 +15,5 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = light_of(light) * energy * max(style_glow, 0.8);
+	ALBEDO = style_light.rgb * energy * max(style_glow, 0.8);
 }

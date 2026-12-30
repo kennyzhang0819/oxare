@@ -19,7 +19,6 @@ uniform vec3 cloud_shade : source_color;
 uniform float cloud_y = 40.0;
 uniform float cloud_deep = 38.0;
 uniform float sun_disc = 6.0;
-uniform float stars : hint_range(0.0, 1.0) = 0.0;
 uniform int steps : hint_range(8, 64) = 32;
 
 // The sky without its clouds: the horizon takes the sun's colour on the sun's side.
@@ -29,21 +28,6 @@ vec3 gradient(vec3 d, vec3 sun) {
 	// It starts from the haze the sea fades into, so there is no line where they meet.
 	low = mix(haze, low, smoothstep(0.0, 0.11, d.y));
 	return mix(low, zenith, smoothstep(0.0, 0.62, d.y));
-}
-
-float scatter(vec3 p) {
-	p = fract(p * 0.1031);
-	p += dot(p, p.zyx + 31.32);
-	return fract((p.x + p.y) * p.z);
-}
-
-float star_light(vec3 d, float time) {
-	vec3 p = d * 140.0;
-	vec3 i = floor(p);
-	float here = scatter(i);
-	float size = smoothstep(0.988, 1.0, here);
-	vec3 off = fract(p) - 0.3 - 0.4 * vec3(scatter(i + 1.0), scatter(i + 2.0), scatter(i + 3.0));
-	return size * smoothstep(0.32, 0.0, length(off)) * (0.75 + 0.25 * sin(time * (1.0 + 3.0 * here) + here * 400.0)) * smoothstep(0.02, 0.3, d.y);
 }
 
 // Soft top and bottom so the march never crosses a hard edge, which would show as bands.
@@ -110,9 +94,6 @@ void sky() {
 		vec3 back = gradient(EYEDIR, LIGHT0_DIRECTION);
 		float near_sun = max(dot(EYEDIR, LIGHT0_DIRECTION), 0.0);
 		back += LIGHT0_COLOR * (halo(near_sun) + sun_disc * smoothstep(0.9990, 0.9995, near_sun));
-		if (stars > 0.0) {
-			back += vec3(0.9, 0.95, 1.0) * star_light(EYEDIR, TIME) * stars * 1.6;
-		}
 		COLOR = back * HALF_RES_COLOR.a + HALF_RES_COLOR.rgb;
 	}
 }

@@ -1,39 +1,27 @@
 @tool
 class_name Magnet
 extends AnimatableBody3D
-# A dark drum that pulls the ball toward its axis: full against it, fading to nothing at its reach, which glows on
-# whatever it stands on.
+# A stack of steel fins on a black core, light burning between them, that pulls the ball toward its axis: full against it,
+# fading to nothing at its reach, which glows on whatever it stands on.
 
 const RADIUS := 1.0
 const HEIGHT := 1.0
 const REACH := 5.0
+const _HEAD := 0.1
 const FEEL: Feel = preload("res://ball/feel.tres")
 
 @onready var _zone: Area3D = $Zone
-@onready var _aura: Decal = $Aura
 
 
 func _ready() -> void:
-	add_to_group(&"styled")
-	restyle()
 	Made.mesh(self, Model.shared("magnet", _draw))
-	var bands := _bands()
-	var all := bands[0]
-	for b in bands.slice(1):
-		all.append_array(b.slice(1))
-	Made.shape(self, Made.surface(Geo.revolve(all, 48)))
+	Made.shape(self, Made.surface(Geo.revolve(_outline(), 48)))
 	set_physics_process(not Engine.is_editor_hint())
 
 
 func _physics_process(_delta: float) -> void:
 	for ball: Ball in _zone.get_overlapping_bodies():
 		ball.apply_central_force(_pull(ball.global_position))
-
-
-# A decal can't read the palette, so it is told of a new style.
-func restyle() -> void:
-	if Style.worn:
-		_aura.modulate = Color(Style.worn.danger, _aura.modulate.a)
 
 
 # The level part is held under the throttle, so the ball can always be driven off.
@@ -49,30 +37,22 @@ func _pull(at: Vector3) -> Vector3:
 	return pull * Vector3(most / across, 1, most / across) if across > most else pull
 
 
-# Its outline as [radius, y] in the bands it is painted in: foot, lower disc, groove, upper disc, glow, rim, sunk top.
-static func _bands() -> Array[PackedVector2Array]:
-	var r := RADIUS
-	var h := HEIGHT
-	var b := 0.03
-	var rim := PackedVector2Array()
+# Its outline as [radius, y], from its foot over its rounded head to the middle.
+static func _outline() -> PackedVector2Array:
+	var out := PackedVector2Array([Vector2(RADIUS, 0)])
 	for k in 9:
 		var a := (PI / 2) * k / 8
-		rim.push_back(Vector2(r - 0.18 + 0.18 * cos(a), 0.76 + (h - 0.76) * sin(a)))
-	var top := r - 0.26
-	rim.push_back(Vector2(top, h))
-	return [
-		PackedVector2Array([Vector2(r - b, 0), Vector2(r, b), Vector2(r, 0.1)]),
-		PackedVector2Array([Vector2(r, 0.1), Vector2(r, 0.4), Vector2(r - b, 0.43)]),
-		PackedVector2Array([Vector2(r - b, 0.43), Vector2(r - 0.1, 0.45), Vector2(r - 0.1, 0.49), Vector2(r - b, 0.51)]),
-		PackedVector2Array([Vector2(r - b, 0.51), Vector2(r, 0.54), Vector2(r, 0.68)]),
-		PackedVector2Array([Vector2(r, 0.68), Vector2(r, 0.76)]),
-		rim,
-		PackedVector2Array([Vector2(top, h), Vector2(top - b, h - b), Vector2(0, h - b)]),
-	]
+		out.push_back(Vector2(RADIUS - _HEAD + _HEAD * cos(a), HEIGHT - _HEAD + _HEAD * sin(a)))
+	out.push_back(Vector2(0, HEIGHT))
+	return out
 
 
 static func _draw(m: Model) -> void:
-	var bands := _bands()
-	var paints: Array[Material] = [Paint.LIGHT_DANGER, Paint.DANGER_DARK, Paint.DARK, Paint.DARK, Paint.LIGHT_DANGER, Paint.BODY, Paint.BOARD_ROUND]
-	for i in bands.size():
-		m.add(Surf.revolve(bands[i], 48, bands[-1][0].x), paints[i])
+	var fin := 0.09
+	var pitch := 0.19
+	m.put(Surf.tube_side(RADIUS - 0.14, HEIGHT - 0.1, 48), Paint.BLACK, Vector3(0, HEIGHT / 2, 0))
+	for k in 4:
+		m.add(Surf.drum(RADIUS, k * pitch, k * pitch + fin, 0.03), Paint.STEEL if k else Paint.BLACK)
+		m.put(Surf.cylinder(RADIUS - 0.12, 0.03, 48), Paint.LIGHT, Vector3(0, k * pitch + (pitch + fin) / 2, 0))
+	m.add(Surf.drum(RADIUS, 4 * pitch, HEIGHT, _HEAD), Paint.STEEL)
+	m.add(Surf.ring(0.62, 0.57), Paint.BLACK, Transform3D(Surf.FLAT, Vector3(0, HEIGHT + Paint.OFF, 0)))
