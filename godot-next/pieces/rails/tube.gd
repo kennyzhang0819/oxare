@@ -39,8 +39,8 @@ func _make() -> void:
 
 # A ring of rail with a light strip round its outside, its axis along `d`.
 static func draw_ring(m: Model, d: Vector3) -> void:
-	m.add(Surf.smooth(Geo.torus(RING_R, RING_T, 16, 48, d)), Paint.WHITE)
-	m.add(Surf.smooth(Geo.torus(RING_R + RING_T * 0.85, 0.022, 6, 48, d)), Paint.GLOW_CYAN)
+	m.add(Surf.smooth(Geo.torus(RING_R, RING_T, 16, 48, d)), Paint.BODY)
+	m.add(Surf.smooth(Geo.torus(RING_R + RING_T * 0.85, 0.022, 6, 48, d)), Paint.LIGHT)
 
 
 # The way along the tube at a point in the world, or zero when that is outside its two mouths.

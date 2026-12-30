@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="Style" format=3]
+
+[ext_resource type="Script" path="res://styles/style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Moss"
+deck = Color(0.8118, 0.7882, 0.6902, 1)
+rim = Color(0.4196, 0.5412, 0.2902, 1)
+recess = Color(0.149, 0.2, 0.1216, 1)
+tile_size = 0.8
+tile_doubles = 0.45
+tile_contrast = 0.16
+tile_bevel = 0.05
+seam_width = 0.03
+seam_darkness = 0.55
+deck_roughness = 0.85
+wall_bands = Vector3(0.09, 0.13, 0.13)
+body = Color(0.8667, 0.8392, 0.7412, 1)
+trim = Color(0.6039, 0.6588, 0.4667, 1)
+panel = Color(0.298, 0.3725, 0.2667, 1)
+dark = Color(0.1333, 0.1765, 0.1333, 1)
+glass = Color(0.7, 0.95, 0.75, 0.28)
+light = Color(0.7137, 0.9176, 0.1725, 1)
+loose = Color(0.1843, 0.8275, 0.651, 1)
+launch = Color(1, 0.5804, 0.1333, 1)
+danger = Color(1, 0.251, 0.251, 1)
+glow = 2
+ball = Color(0.851, 0.5882, 0.1725, 1)
+ball_groove = Color(0.2275, 0.1647, 0.06275, 1)
+ball_light = Color(1, 0.949, 0.6902, 1)
+zenith = Color(0.27, 0.47, 0.45, 1)
+horizon = Color(0.76, 0.83, 0.68, 1)
+sunward = Color(0.98, 0.93, 0.66, 1)
+below = Color(0.36, 0.47, 0.33, 1)
+clouds = 0.55
+cloud_lit = Color(0.98, 0.98, 0.88, 1)
+cloud_shade = Color(0.55, 0.66, 0.58, 1)
+cloud_height = 36
+sun_color = Color(1, 0.92, 0.7, 1)
+sun_energy = 0.95
+sun_height = 38
+sun_side = 118
+sun_softness = 2
+sun_disc = 3
+sun_halo = 0.2
+ambient = 0.48
+ambient_tint = 0.45
+haze = Color(0.72, 0.8, 0.65, 1)
+haze_density = 0.0052
+sea_deep = Color(0.07, 0.25, 0.2, 1)
+sea_shallow = Color(0.17, 0.4, 0.31, 1)
+sea_roughness = 0.22
+weather = 3
+weather_amount = 0.4

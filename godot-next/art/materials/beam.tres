@@ -5,7 +5,5 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_4c8ss")
-shader_parameter/edge = Color(0.45, 0.93, 1, 1)
-shader_parameter/core = Color(0.9, 1, 1, 1)
 shader_parameter/energy = 1.0
 shader_parameter/height = 20.0

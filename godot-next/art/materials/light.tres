@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/shaders/light.gdshader" id="1_o57ab"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_o57ab")
+shader_parameter/light = 0
+shader_parameter/energy = 1.0

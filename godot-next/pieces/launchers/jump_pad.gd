@@ -98,7 +98,7 @@ func _draw(m: Model) -> void:
 	var rt := _corner() - _RUN
 	var r := _round()
 	var foot := (_RUN * (h + Wedge.SINK) - r * (Vector2(h, _RUN).length() + _RUN)) / h
-	m.add(Surf.rounded_solid(_ring(foot, r - Wedge.SINK), _ring(_inset(r), h - r), r), Paint.WHITE)
+	m.add(Surf.rounded_solid(_ring(foot, r - Wedge.SINK), _ring(_inset(r), h - r), r), Paint.BODY)
 	var rs := Vent.rounding(s, s)
 	var up := func(y: float) -> Transform3D: return Transform3D(Surf.FLAT, Vector3(0, h + y, 0))
 	m.add(Surf.patch(Poly.round_rect(s, s, rs)), Paint.METAL, up.call(Paint.LAYER))
@@ -109,8 +109,8 @@ func _draw(m: Model) -> void:
 		for k in n:
 			var c := Vector2(i + 0.5 - n / 2.0, k + 0.5 - n / 2.0) * pitch
 			if (c.abs() - Vector2(inner, inner)).max(Vector2.ZERO).length() <= rs - 0.06 - pitch * 0.28:
-				m.add(Surf.patch(Poly.circle(c, pitch * 0.28, 14)), Paint.PALE, up.call(2 * Paint.LAYER))
-	m.add(Surf.flat([Poly.round_rect(s + 0.05, s + 0.05, rs + 0.025), Poly.round_rect(s - 0.05, s - 0.05, rs - 0.025)]), Paint.GLOW_ORANGE, up.call(3 * Paint.LAYER))
+				m.add(Surf.patch(Poly.circle(c, pitch * 0.28, 14)), Paint.TRIM, up.call(2 * Paint.LAYER))
+	m.add(Surf.flat([Poly.round_rect(s + 0.05, s + 0.05, rs + 0.025), Poly.round_rect(s - 0.05, s - 0.05, rs - 0.025)]), Paint.LIGHT_LAUNCH, up.call(3 * Paint.LAYER))
 	# The four ramp faces are alike: a vent over most of each one's straight part.
 	var slope := atan2(h, _RUN)
 	for k in 4:
@@ -150,10 +150,10 @@ func _draw_corners(m: Model, at: Vector2, rt: float) -> void:
 		return out
 	for c: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(-1, -1), Vector2(1, -1)]:
 		for q: Array in [
-			[Poly.round_rect(0.6, 0.46, 0.1, Vector2(0, middle)), Paint.PALE, Paint.OFF],
+			[Poly.round_rect(0.6, 0.46, 0.1, Vector2(0, middle)), Paint.TRIM, Paint.OFF],
 			[Poly.rounded(tri.call(1.0), 0.05), Paint.METAL, Paint.OFF + Paint.LAYER],
-			[Poly.rounded(tri.call((inc - 0.045) / inc), 0.03), Paint.WHITE, Paint.OFF + 2 * Paint.LAYER],
-			[Poly.round_rect(0.64, 0.08, 0.04, Vector2(0, 0.29)), Paint.GLOW_ORANGE, Paint.OFF],
+			[Poly.rounded(tri.call((inc - 0.045) / inc), 0.03), Paint.BODY, Paint.OFF + 2 * Paint.LAYER],
+			[Poly.round_rect(0.64, 0.08, 0.04, Vector2(0, 0.29)), Paint.LIGHT_LAUNCH, Paint.OFF],
 		]:
 			m.add(_wrapped(q[0], c * at, c.angle(), rt, q[2]), q[1])
 

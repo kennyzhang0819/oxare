@@ -58,24 +58,24 @@ static func draw_trim(m: Model, foot: float, top: float) -> void:
 		var line := PackedVector2Array([Vector2(-hw, ye), Vector2(-hw + c, q.x), Vector2(hw - c, q.x), Vector2(hw, ye)])
 		for i in range(3, -1, -1):
 			line.push_back(line[i] - Vector2(0, q.y * t))
-		_both(m, DEPTH / 2, Surf.patch(line), Paint.SLATE, 0)
+		_both(m, DEPTH / 2, Surf.patch(line), Paint.PANEL, 0)
 		for yaw: float in [PI / 2, -PI / 2]:
 			var b := Basis(Vector3.UP, yaw)
-			m.add(Surf.rect(DEPTH - 2 * BEVEL, t), Paint.SLATE, Transform3D(b, b * Vector3(0, ye - q.y * t / 2, WIDTH / 2 + Paint.OFF / 2)))
+			m.add(Surf.rect(DEPTH - 2 * BEVEL, t), Paint.PANEL, Transform3D(b, b * Vector3(0, ye - q.y * t / 2, WIDTH / 2 + Paint.OFF / 2)))
 	var pw := WIDTH * 0.42
 	for s in stretches(foot, top):
 		var y := Vector2(0, s.x)
 		var h := s.y
 		var ribs := maxi(3, roundi((h - 0.16) / 0.11))
 		var pitch := (h - 0.16) / ribs
-		_both(m, DEPTH / 2, Surf.patch(Poly.round_rect(pw + 0.08, h + 0.08, 0.12, y)), Paint.PALE, 0)
-		_both(m, DEPTH / 2, Surf.patch(Poly.round_rect(pw, h, 0.09, y)), Paint.SLATE, 1)
+		_both(m, DEPTH / 2, Surf.patch(Poly.round_rect(pw + 0.08, h + 0.08, 0.12, y)), Paint.TRIM, 0)
+		_both(m, DEPTH / 2, Surf.patch(Poly.round_rect(pw, h, 0.09, y)), Paint.PANEL, 1)
 		for i in ribs:
-			_both(m, DEPTH / 2, Surf.patch(Poly.round_rect(pw - 0.12, pitch * 0.45, 0.015, y + Vector2(0, (i + 0.5) * pitch - (h - 0.16) / 2), 2)), Paint.PALE, 2)
+			_both(m, DEPTH / 2, Surf.patch(Poly.round_rect(pw - 0.12, pitch * 0.45, 0.015, y + Vector2(0, (i + 0.5) * pitch - (h - 0.16) / 2), 2)), Paint.TRIM, 2)
 		for x: float in [-1.0, 1.0]:
-			_both(m, DEPTH / 2, Surf.patch(Poly.round_rect(0.035, h * 0.9, 0.0175, y + Vector2(x * (pw / 2 + 0.1), 0), 3)), Paint.GLOW_CYAN, 0)
-			m.add(Surf.rounded_pairs(ear(s, x), EAR_ROUND), Paint.WHITE)
-			_both(m, EAR_DEPTH / 2, Surf.patch(Poly.round_rect(0.11, h * 0.37, 0.05, y + Vector2(x * (WIDTH / 2 + 0.08), 0))), Paint.SLATE, 0)
+			_both(m, DEPTH / 2, Surf.patch(Poly.round_rect(0.035, h * 0.9, 0.0175, y + Vector2(x * (pw / 2 + 0.1), 0), 3)), Paint.LIGHT, 0)
+			m.add(Surf.rounded_pairs(ear(s, x), EAR_ROUND), Paint.BODY)
+			_both(m, EAR_DEPTH / 2, Surf.patch(Poly.round_rect(0.11, h * 0.37, 0.05, y + Vector2(x * (WIDTH / 2 + 0.08), 0))), Paint.PANEL, 0)
 
 
 # Paint on the faces at +-z, `layer` coats up.

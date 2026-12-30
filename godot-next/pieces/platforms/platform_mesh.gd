@@ -4,7 +4,7 @@ class_name PlatformMesh
 
 # What each group of triangles is; a mesh has one surface per kind it uses.
 enum { FACE, WALL, LIP, BORDER }
-const PAINTS := {FACE: Paint.TILES, WALL: Paint.EDGE, LIP: Paint.RIM, BORDER: Paint.PALE}
+const PAINTS := {FACE: Paint.DECK, WALL: Paint.EDGE, LIP: Paint.RIM, BORDER: Paint.TRIM}
 
 const _CORNER_STEPS := 4
 const _LIP_STEPS := 4

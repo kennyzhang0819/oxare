@@ -19,12 +19,12 @@ func _ready() -> void:
 
 static func _draw(m: Model) -> void:
 	var h := HEIGHT - LEG
-	m.put(Surf.rounded_box(Vector3(WIDTH, h, DEPTH), ROUND), Paint.WHITE, Vector3(0, LEG + h / 2, 0))
+	m.put(Surf.rounded_box(Vector3(WIDTH, h, DEPTH), ROUND), Paint.BODY, Vector3(0, LEG + h / 2, 0))
 	for yaw: float in [0.0, PI]:
 		var b := Basis(Vector3.UP, yaw)
-		m.add(Surf.rect(WIDTH - 2 * ROUND, 0.1), Paint.GLOW_CYAN, Transform3D(b, b * Vector3(0, LEG + ROUND + 0.06, DEPTH / 2 + Paint.OFF)))
+		m.add(Surf.rect(WIDTH - 2 * ROUND, 0.1), Paint.LIGHT, Transform3D(b, b * Vector3(0, LEG + ROUND + 0.06, DEPTH / 2 + Paint.OFF)))
 		m.add(Surf.rect(WIDTH * 0.6, h * 0.4), Paint.BOARD_WIDE, Transform3D(b, b * Vector3(0, LEG + h * 0.62, DEPTH / 2 + Paint.OFF)))
 		b = Basis(Vector3.UP, yaw + PI / 2)
 		m.add(Surf.rect(DEPTH - 2 * ROUND, h * 0.4), Paint.GRILLE, Transform3D(b, b * Vector3(0, LEG + h * 0.62, WIDTH / 2 + Paint.OFF)))
 	for x: float in [LEG_X, -LEG_X]:
-		m.put(Surf.cylinder(LEG_R, LEG + 0.1, 24), Paint.WHITE, Vector3(x, (LEG + 0.1) / 2, 0))
+		m.put(Surf.cylinder(LEG_R, LEG + 0.1, 24), Paint.BODY, Vector3(x, (LEG + 0.1) / 2, 0))

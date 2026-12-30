@@ -102,10 +102,10 @@ func _draw_posts(m: Model) -> void:
 		m.add(Surf.cylinder(_STUB_R, _STUB_LONG, 24), Paint.METAL, Transform3D(Surf.ALONG_X, Vector3(0, height, 0) + _stub(side)))
 		var post := _post(side)
 		var at := post.get_center()
-		m.put(Surf.rounded_box(post.size, _POST_ROUND), Paint.WHITE, at)
+		m.put(Surf.rounded_box(post.size, _POST_ROUND), Paint.BODY, at)
 		var b := Basis(Vector3.UP, side * PI / 2)
 		var face := func(z: float, off: float) -> Transform3D: return Transform3D(b, at + Vector3(side * (post.size.x / 2 + off), -0.05, z))
 		m.add(Surf.rect(post.size.z * 0.5, post.size.y - 0.6), Paint.METAL, face.call(0.0, Paint.OFF / 2))
 		for z: float in [-0.08, 0.08]:
-			m.add(Surf.rect(0.06, post.size.y - 0.8), Paint.SLATE, face.call(z, Paint.OFF))
-		m.add(Surf.rect(post.size.x - 2 * _POST_ROUND, post.size.z - 2 * _POST_ROUND), Paint.GLOW_CYAN, Transform3D(Surf.FLAT, at + Vector3(0, post.size.y / 2 + Paint.OFF, 0)))
+			m.add(Surf.rect(0.06, post.size.y - 0.8), Paint.PANEL, face.call(z, Paint.OFF))
+		m.add(Surf.rect(post.size.x - 2 * _POST_ROUND, post.size.z - 2 * _POST_ROUND), Paint.LIGHT, Transform3D(Surf.FLAT, at + Vector3(0, post.size.y / 2 + Paint.OFF, 0)))

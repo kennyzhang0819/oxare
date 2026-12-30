@@ -156,7 +156,7 @@ func _draw(m: Model) -> void:
 	var pw := (2 * cx - gap * (n + 1)) / n
 	for z: float in [size.y / 2, -size.y / 2]:
 		m.frame = Transform3D(Basis.IDENTITY, Vector3(0, 0, z))
-		m.add(arch, Paint.WHITE)
+		m.add(arch, Paint.BODY)
 		for yaw: float in [0.0, PI]:
 			var b := Basis(Vector3.UP, yaw)
 			for k in n:
@@ -165,7 +165,7 @@ func _draw(m: Model) -> void:
 			m.frame = _leg(side, z)
 			PillarParts.draw_trim(m, -Platform.THICKNESS / 2 + d / 2 + _BEND, _leg_top())
 	m.frame = Transform3D.IDENTITY
-	m.add(Surf.cylinder(Rails.RADIUS, size.y, 24), Paint.WHITE, Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(0, _rail_y(), 0)))
+	m.add(Surf.cylinder(Rails.RADIUS, size.y, 24), Paint.BODY, Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(0, _rail_y(), 0)))
 
 
 static func _draw_link(m: Model) -> void:
@@ -177,4 +177,4 @@ static func _draw_link(m: Model) -> void:
 		rings.append(Geo.Ring.new(Vector3(_LINK_R * cos(a), _LINK_R * sin(a) + _LINK_LONG * (1 if k <= 32 else -1), 0), d))
 		if k == 32 or k == 64:
 			rings.append(Geo.Ring.new(Vector3(_LINK_R * cos(a), -rings[-1].c.y, 0), d))
-	m.add(Surf.smooth(Geo.sweep_tube(rings, _LINK_T, false, 10)), Paint.WHITE)
+	m.add(Surf.smooth(Geo.sweep_tube(rings, _LINK_T, false, 10)), Paint.BODY)

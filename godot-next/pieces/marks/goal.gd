@@ -23,9 +23,9 @@ func _ready() -> void:
 
 
 static func _draw(m: Model) -> void:
-	m.put(Surf.tube_side(RADIUS, _DISC, 64), Paint.SLATE, Vector3(0, _DISC / 2, 0))
+	m.put(Surf.tube_side(RADIUS, _DISC, 64), Paint.PANEL, Vector3(0, _DISC / 2, 0))
 	m.put(Surf.disc(RADIUS, 64), Paint.GOAL_DISC, Vector3(0, _DISC, 0))
-	m.put(Surf.smooth(Geo.torus(RADIUS + 0.06, 0.07)), Paint.GLOW_CYAN, Vector3(0, 0.08, 0))
+	m.put(Surf.smooth(Geo.torus(RADIUS + 0.06, 0.07)), Paint.LIGHT, Vector3(0, 0.08, 0))
 
 
 static func _draw_beam(m: Model) -> void:

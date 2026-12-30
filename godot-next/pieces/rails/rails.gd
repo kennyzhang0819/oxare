@@ -49,17 +49,17 @@ func _make() -> void:
 		var off: float = rail[1]
 		# A flat facet turned to where the ball touches it, so it rolls as on a true circle.
 		Made.shape(body, Made.surface(Geo.rail_sweep(along, off, RADIUS, _SIDES, _touch())))
-		m.add(Surf.smooth(Geo.rail_sweep(along, off, RADIUS, 16, 0)), Paint.WHITE)
+		m.add(Surf.smooth(Geo.rail_sweep(along, off, RADIUS, 16, 0)), Paint.BODY)
 		# A light strip down its outer side; a joined line's outside is on its right.
 		for side: float in ([-1.0, 1.0] if rails == 1 else [-1.0] if off == 0 else [signf(off)]):
-			m.add(Surf.smooth(Geo.rail_sweep(along, off + side * RADIUS * 0.85, 0.022, 6, 0)), Paint.GLOW_CYAN)
+			m.add(Surf.smooth(Geo.rail_sweep(along, off + side * RADIUS * 0.85, 0.022, 6, 0)), Paint.LIGHT)
 	if rails == 1:
 		for cap: Array in [[start, rings[0].c], [finish, rings[-1].c]]:
 			if cap[0] == End.JOINED:
 				var ball := SphereShape3D.new()
 				ball.radius = RADIUS
 				Made.shape(body, ball, Transform3D(Basis.IDENTITY, cap[1]))
-				m.put(Surf.ball(RADIUS, 16, 8), Paint.WHITE, cap[1])
+				m.put(Surf.ball(RADIUS, 16, 8), Paint.BODY, cap[1])
 	Made.mesh(self, m.mesh())
 
 

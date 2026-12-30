@@ -1,16 +1,15 @@
 shader_type spatial;
 
-// Lacquered blue metal in eight panels, split by four great circles: a groove along each with a bright bevel either
-// side, and cyan light dashes running in it.
+// Lacquered metal in eight panels, split by four great circles: a groove along each with a bright bevel either side, and
+// light dashes running in it. In a dark style its outline glows, or it would be lost.
 #include "bands.gdshaderinc"
 
-uniform vec3 top : source_color;
-uniform vec3 middle : source_color;
-uniform vec3 bottom : source_color;
-uniform vec3 bevel : source_color;
-uniform vec3 groove : source_color;
-uniform vec3 light : source_color;
-uniform float energy = 2.0;
+global uniform vec4 style_ball;
+global uniform vec4 style_ball_groove;
+global uniform vec4 style_ball_light;
+global uniform float style_ball_outline;
+global uniform float style_glow;
+
 uniform float dashes = 4.0;
 
 // Three circles square to each other and one across their corner, turned so that last one is the ball's equator.
@@ -39,11 +38,12 @@ void fragment() {
 		float along = abs(fract(turn) - 0.5) / dashes * TAU;
 		dash = max(dash, band(d, -1.0, 0.019, w) * band(along, -1.0, 0.31 / dashes * TAU, w));
 	}
-	vec3 body = p.y > 0.0 ? mix(middle, top, p.y) : mix(middle, bottom, -p.y);
-	ALBEDO = mix(mix(mix(body, bevel, rim), groove, cut), light, dash);
-	METALLIC = 1.0;
-	ROUGHNESS = mix(0.1, 0.4, cut);
-	EMISSION = light * dash * energy;
-	CLEARCOAT = 0.6;
-	CLEARCOAT_ROUGHNESS = 0.12;
+	vec3 body = style_ball.rgb * (1.0 + 0.22 * p.y);
+	ALBEDO = mix(mix(mix(body, body * 1.5 + 0.04, rim), style_ball_groove.rgb, cut), style_ball_light.rgb, dash);
+	METALLIC = 0.7;
+	ROUGHNESS = mix(0.12, 0.4, cut);
+	float turned = 1.0 - max(dot(NORMAL, VIEW), 0.0);
+	EMISSION = style_ball_light.rgb * (dash + style_ball_outline * turned * turned * turned) * style_glow;
+	CLEARCOAT = 0.8;
+	CLEARCOAT_ROUGHNESS = 0.08;
 }

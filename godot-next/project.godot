@@ -372,3 +372,90 @@ common/physics_interpolation=true
 
 textures/default_filters/anisotropic_filtering_level=4
 anti_aliasing/quality/msaa_3d=2
+
+[shader_globals]
+
+style_deck={
+"type": "color",
+"value": Color(0.8148, 0.85492, 0.89618, 1)
+}
+style_rim={
+"type": "color",
+"value": Color(0.8148, 0.85492, 0.89618, 1)
+}
+style_recess={
+"type": "color",
+"value": Color(0.034333, 0.043745, 0.056109, 1)
+}
+style_body={
+"type": "color",
+"value": Color(0.8148, 0.85492, 0.89618, 1)
+}
+style_trim={
+"type": "color",
+"value": Color(0.45644, 0.50892, 0.55826, 1)
+}
+style_panel={
+"type": "color",
+"value": Color(0.1144, 0.14129, 0.17787, 1)
+}
+style_dark={
+"type": "color",
+"value": Color(0.034333, 0.043745, 0.056109, 1)
+}
+style_light={
+"type": "color",
+"value": Color(0.028422, 0.79138, 1, 1)
+}
+style_loose={
+"type": "color",
+"value": Color(0.049723, 0.80694, 0.19459, 1)
+}
+style_launch={
+"type": "color",
+"value": Color(1, 0.19459, 0.027323, 1)
+}
+style_danger={
+"type": "color",
+"value": Color(1, 0.024151, 0.024151, 1)
+}
+style_glass={
+"type": "color",
+"value": Color(0.10222, 0.64443, 0.79138, 0.4)
+}
+style_ball={
+"type": "color",
+"value": Color(0.05286, 0.20862, 0.80694, 1)
+}
+style_ball_groove={
+"type": "color",
+"value": Color(0.0069915, 0.035587, 0.23069, 1)
+}
+style_ball_light={
+"type": "color",
+"value": Color(0.028422, 0.69391, 0.88788, 1)
+}
+style_tile={
+"type": "vec4",
+"value": Vector4(0.25, 0.35, 0.09, 0.055)
+}
+style_seam={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0.75)
+}
+style_edge={
+"type": "vec4",
+"value": Vector4(0.12, 0.17, 0.22, 0)
+}
+style_glow={
+"type": "float",
+"value": 2.0
+}
+style_wet={
+"type": "float",
+"value": 0.0
+}
+style_ball_outline={
+"type": "float",
+"value": 0.0
+}

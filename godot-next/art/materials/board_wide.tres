@@ -1,8 +1,10 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Texture2D" path="res://art/textures/board_wide.svg" id="1_sj1fu"]
+[ext_resource type="Shader" path="res://art/shaders/picture.gdshader" id="1_h10bl"]
+[ext_resource type="Texture2D" path="res://art/textures/board_wide.svg" id="2_gn15l"]
 
 [resource]
-albedo_texture = ExtResource("1_sj1fu")
-roughness = 0.55
-texture_filter = 5
+render_priority = 0
+shader = ExtResource("1_h10bl")
+shader_parameter/picture = ExtResource("2_gn15l")
+shader_parameter/roughness = 0.55

@@ -5,10 +5,3 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_q5s14")
-shader_parameter/top = Color(0.33333334, 0.57254905, 0.9490196, 1)
-shader_parameter/middle = Color(0.25490198, 0.49411765, 0.9098039, 1)
-shader_parameter/bottom = Color(0.19607843, 0.41960785, 0.8235294, 1)
-shader_parameter/bevel = Color(0.5254902, 0.7058824, 0.98039216, 1)
-shader_parameter/groove = Color(0.078431375, 0.20784314, 0.5176471, 1)
-shader_parameter/light = Color(0.18431373, 0.8509804, 0.9490196, 1)
-shader_parameter/energy = 1.1

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/shaders/paint.gdshader" id="1_0hqgh"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0hqgh")
+shader_parameter/tinted = true
+shader_parameter/tint = 3
+shader_parameter/roughness = 0.45
+shader_parameter/metallic = 0.0

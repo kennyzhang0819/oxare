@@ -24,20 +24,20 @@ func _build() -> void:
 
 func _draw(m: Model) -> void:
 	var h := height
-	m.put(Surf.tube_side(RADIUS, h, 48), Paint.WHITE, Vector3(0, h / 2, 0))
-	m.put(Surf.disc(RADIUS, 48), Paint.SLATE, Vector3(0, h, 0))
-	m.add(Surf.disc(RADIUS, 48, false), Paint.SLATE)
+	m.put(Surf.tube_side(RADIUS, h, 48), Paint.BODY, Vector3(0, h / 2, 0))
+	m.put(Surf.disc(RADIUS, 48), Paint.PANEL, Vector3(0, h, 0))
+	m.add(Surf.disc(RADIUS, 48, false), Paint.PANEL)
 	for k in 8:
-		m.put(Surf.tube_side(RADIUS + Paint.OFF / 2, h, 2, k * PI / 4, 0.08), Paint.SLATE, Vector3(0, h / 2, 0))
-	_band(m, 0, 0.18, Paint.PALE)
-	_band(m, 0.26, 0.36, Paint.GLOW_CYAN)
-	_band(m, h - 0.18, h, Paint.PALE)
-	_band(m, h - 0.36, h - 0.26, Paint.GLOW_CYAN)
+		m.put(Surf.tube_side(RADIUS + Paint.OFF / 2, h, 2, k * PI / 4, 0.08), Paint.PANEL, Vector3(0, h / 2, 0))
+	_band(m, 0, 0.18, Paint.TRIM)
+	_band(m, 0.26, 0.36, Paint.LIGHT)
+	_band(m, h - 0.18, h, Paint.TRIM)
+	_band(m, h - 0.36, h - 0.26, Paint.LIGHT)
 	var y := 4.0
 	while y <= h - 0.6:
-		_band(m, y - 0.24, y - 0.16, Paint.GLOW_CYAN)
-		_band(m, y - 0.12, y + 0.12, Paint.PALE)
-		_band(m, y + 0.16, y + 0.24, Paint.GLOW_CYAN)
+		_band(m, y - 0.24, y - 0.16, Paint.LIGHT)
+		_band(m, y - 0.12, y + 0.12, Paint.TRIM)
+		_band(m, y + 0.16, y + 0.24, Paint.LIGHT)
 		y += 4
 
 

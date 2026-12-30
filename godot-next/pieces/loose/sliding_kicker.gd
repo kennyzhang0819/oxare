@@ -18,7 +18,7 @@ extends SlidingPiece
 func _wedge() -> Wedge:
 	var w := Wedge.new(size, deck)
 	w.chevrons = true
-	w.paint_strip = Paint.GLOW_GREEN
+	w.paint_strip = Paint.LIGHT_LOOSE
 	return w
 
 

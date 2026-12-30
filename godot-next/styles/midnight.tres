@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="Style" format=3]
+
+[ext_resource type="Script" path="res://styles/style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Midnight"
+deck = Color(0.2392, 0.2745, 0.4, 1)
+rim = Color(0.298, 0.3412, 0.4745, 1)
+recess = Color(0.02745, 0.03137, 0.05098, 1)
+tile_size = 1
+tile_doubles = 0.35
+tile_contrast = 0.2
+tile_bevel = 0.1
+seam_width = 0.012
+seam_glow = 0.14
+deck_roughness = 0.32
+wall_bands = Vector3(0.09, 0.15, 0.15)
+body = Color(0.4157, 0.4588, 0.5922, 1)
+trim = Color(0.4941, 0.5412, 0.6824, 1)
+panel = Color(0.149, 0.1725, 0.251, 1)
+dark = Color(0.04706, 0.0549, 0.08627, 1)
+glass = Color(0.35, 0.6, 1, 0.22)
+light = Color(0.4157, 0.2824, 1, 1)
+loose = Color(0.1216, 0.902, 0.6824, 1)
+launch = Color(1, 0.7843, 0.07843, 1)
+danger = Color(1, 0.1804, 0.5333, 1)
+glow = 3.2
+ball = Color(0.2902, 0.3412, 0.6275, 1)
+ball_groove = Color(0.01961, 0.02353, 0.04706, 1)
+ball_light = Color(0.5608, 0.9647, 1, 1)
+ball_outline = 0.2
+zenith = Color(0.03, 0.045, 0.15, 1)
+horizon = Color(0.13, 0.17, 0.39, 1)
+sunward = Color(0.24, 0.3, 0.55, 1)
+below = Color(0.06, 0.08, 0.2, 1)
+clouds = 0.34
+cloud_lit = Color(0.36, 0.42, 0.66, 1)
+cloud_shade = Color(0.06, 0.075, 0.19, 1)
+cloud_height = 52
+stars = 1
+sun_color = Color(0.68, 0.78, 1, 1)
+sun_energy = 1.15
+sun_height = 40
+sun_side = -34
+sun_softness = 1
+sun_disc = 8
+sun_halo = 0.12
+ambient = 3.4
+ambient_tint = 0.8
+haze = Color(0.1, 0.13, 0.31, 1)
+haze_density = 0.0032
+bloom = 0.03
+sea_deep = Color(0.02, 0.035, 0.1, 1)
+sea_shallow = Color(0.05, 0.08, 0.21, 1)
+sea_roughness = 0.1

@@ -26,6 +26,6 @@ func _ready() -> void:
 static func _draw(m: Model) -> void:
 	var top := HEIGHT - CAP
 	m.put(Surf.tube_side(RADIUS, top, 64), Paint.PILLAR, Vector3(0, top / 2, 0))
-	m.put(Surf.cylinder(COLLAR_R, COLLAR_H, 64), Paint.WHITE, Vector3(0, top + COLLAR_H / 2, 0))
-	m.put(Surf.ball(COLLAR_R, 32, 12, true, (CAP - COLLAR_H) / COLLAR_R), Paint.WHITE, Vector3(0, top + COLLAR_H, 0))
-	m.put(Surf.cylinder(RING_R, RING_H, 64), Paint.GLOW_CYAN, Vector3(0, RING_H / 2, 0))
+	m.put(Surf.cylinder(COLLAR_R, COLLAR_H, 64), Paint.BODY, Vector3(0, top + COLLAR_H / 2, 0))
+	m.put(Surf.ball(COLLAR_R, 32, 12, true, (CAP - COLLAR_H) / COLLAR_R), Paint.BODY, Vector3(0, top + COLLAR_H, 0))
+	m.put(Surf.cylinder(RING_R, RING_H, 64), Paint.LIGHT, Vector3(0, RING_H / 2, 0))

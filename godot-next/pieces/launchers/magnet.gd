@@ -1,7 +1,8 @@
 @tool
 class_name Magnet
 extends AnimatableBody3D
-# A black drum glowing red that pulls the ball toward its axis: full against it, fading to nothing at its reach.
+# A dark drum that pulls the ball toward its axis: full against it, fading to nothing at its reach, which glows on
+# whatever it stands on.
 
 const RADIUS := 1.0
 const HEIGHT := 1.0
@@ -9,9 +10,12 @@ const REACH := 5.0
 const FEEL: Feel = preload("res://ball/feel.tres")
 
 @onready var _zone: Area3D = $Zone
+@onready var _aura: Decal = $Aura
 
 
 func _ready() -> void:
+	add_to_group(&"styled")
+	restyle()
 	Made.mesh(self, Model.shared("magnet", _draw))
 	var bands := _bands()
 	var all := bands[0]
@@ -24,6 +28,12 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	for ball: Ball in _zone.get_overlapping_bodies():
 		ball.apply_central_force(_pull(ball.global_position))
+
+
+# A decal can't read the palette, so it is told of a new style.
+func restyle() -> void:
+	if Style.worn:
+		_aura.modulate = Color(Style.worn.danger, _aura.modulate.a)
 
 
 # The level part is held under the throttle, so the ball can always be driven off.
@@ -63,6 +73,6 @@ static func _bands() -> Array[PackedVector2Array]:
 
 static func _draw(m: Model) -> void:
 	var bands := _bands()
-	var paints: Array[Material] = [Paint.GLOW_RED, Paint.DARK_RED, Paint.BLACK, Paint.BLACK, Paint.GLOW_RED, Paint.WHITE, Paint.BOARD_ROUND]
+	var paints: Array[Material] = [Paint.LIGHT_DANGER, Paint.DANGER_DARK, Paint.DARK, Paint.DARK, Paint.LIGHT_DANGER, Paint.BODY, Paint.BOARD_ROUND]
 	for i in bands.size():
 		m.add(Surf.revolve(bands[i], 48, bands[-1][0].x), paints[i])

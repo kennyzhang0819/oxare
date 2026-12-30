@@ -32,11 +32,11 @@ func _draw(m: Model) -> void:
 		for k in 7:
 			var a := (PI / 2) * (k / 6.0 - (1 if s < 0 else 0))
 			prof.push_back(Vector2(radius - rr + rr * cos(a), s * (h / 2 - rr) + rr * sin(a)))
-	m.add(Surf.revolve(prof, 48), Paint.WHITE)
+	m.add(Surf.revolve(prof, 48), Paint.BODY)
 	for up: bool in [true, false]:
-		m.put(Surf.disc(radius - rr, 48, up), Paint.WHITE, Vector3(0, h / 2 if up else -h / 2, 0))
+		m.put(Surf.disc(radius - rr, 48, up), Paint.BODY, Vector3(0, h / 2 if up else -h / 2, 0))
 	for s: float in [-1.0, 1.0]:
-		m.put(Surf.tube_side(radius + Paint.OFF, 0.08, 48), Paint.GLOW_GREEN, Vector3(0, s * (h / 2 - rr - 0.08), 0))
+		m.put(Surf.tube_side(radius + Paint.OFF, 0.08, 48), Paint.LIGHT_LOOSE, Vector3(0, s * (h / 2 - rr - 0.08), 0))
 	var ph := h - 2 * rr - 0.42
 	var arc := minf(1.1, 0.5 / radius)
 	if ph <= 0.1:

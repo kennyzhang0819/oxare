@@ -25,5 +25,5 @@ static func _draw(m: Model) -> void:
 		var b := Basis(Vector3.UP, q.x) * Basis(Vector3.RIGHT, q.y)
 		if q.y < 0:
 			m.add(Surf.rect(c * 0.8, c * 0.8), Paint.CUBE_TOP, Transform3D(b, b * Vector3(0, 0, c / 2 + Paint.OFF - Paint.LAYER)))
-		m.add(Surf.frame(c * 0.9, c * 0.9, c * 0.05), Paint.PALE, Transform3D(b, b * Vector3(0, 0, c / 2 + Paint.OFF)))
-		m.add(Surf.frame(c * 0.8, c * 0.8, c * 0.02), Paint.GLOW_GREEN, Transform3D(b, b * Vector3(0, 0, c / 2 + Paint.OFF)))
+		m.add(Surf.frame(c * 0.9, c * 0.9, c * 0.05), Paint.TRIM, Transform3D(b, b * Vector3(0, 0, c / 2 + Paint.OFF)))
+		m.add(Surf.frame(c * 0.8, c * 0.8, c * 0.02), Paint.LIGHT_LOOSE, Transform3D(b, b * Vector3(0, 0, c / 2 + Paint.OFF)))

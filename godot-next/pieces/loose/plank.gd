@@ -98,21 +98,21 @@ func _build() -> void:
 # A tall tiled panel with a green rim on both faces, on a barrel through its base.
 func _draw_panel(m: Model) -> void:
 	board(m, Vector3(size.x, size.y, THICKNESS), 0.15, Basis.IDENTITY)
-	m.add(Surf.cylinder(THICKNESS / 2, size.x + 2 * _BARREL, 16), Paint.WHITE, Transform3D(Surf.ALONG_X, Vector3(0, -size.y / 2, 0)))
+	m.add(Surf.cylinder(THICKNESS / 2, size.x + 2 * _BARREL, 16), Paint.BODY, Transform3D(Surf.ALONG_X, Vector3(0, -size.y / 2, 0)))
 
 
 # A tiled board standing up in x and y, `turn`ed as it lies, with a green rim `edge` in on both faces.
 static func board(m: Model, size_of: Vector3, edge: float, turn: Basis) -> void:
-	m.add(Surf.rounded_box((turn * size_of).abs(), size_of.z / 2 - 0.01, 4, 1), Paint.TILES_PALE)
+	m.add(Surf.rounded_box((turn * size_of).abs(), size_of.z / 2 - 0.01, 4, 1), Paint.DECK_LOOSE)
 	for yaw: float in [0.0, PI]:
 		var b := turn * Basis(Vector3.UP, yaw)
-		m.add(Surf.frame(size_of.x - 2 * edge, size_of.y - 2 * edge, 0.1), Paint.GLOW_GREEN, Transform3D(b, b * Vector3(0, 0, size_of.z / 2 + Paint.OFF)))
+		m.add(Surf.frame(size_of.x - 2 * edge, size_of.y - 2 * edge, 0.1), Paint.LIGHT_LOOSE, Transform3D(b, b * Vector3(0, 0, size_of.z / 2 + Paint.OFF)))
 
 
 # A lit yoke at each side, or a bracket on the wall: a green band runs round it near its top, and its foot if it is tall.
 func _draw_mounts(m: Model) -> void:
 	for box in _mounts():
 		var half := box.size.y / 2
-		m.put(Surf.rounded_box(box.size, _MOUNT_ROUND, 2), Paint.WHITE, box.get_center())
+		m.put(Surf.rounded_box(box.size, _MOUNT_ROUND, 2), Paint.BODY, box.get_center())
 		for y: float in ([half - 0.08, 0.08 - half] if on_wall or raised > 0 else [half - 0.06]):
-			m.put(Surf.box(Vector3(box.size.x + 0.008, 0.04, box.size.z + 0.008)), Paint.GLOW_GREEN, box.get_center() + Vector3(0, y, 0))
+			m.put(Surf.box(Vector3(box.size.x + 0.008, 0.04, box.size.z + 0.008)), Paint.LIGHT_LOOSE, box.get_center() + Vector3(0, y, 0))

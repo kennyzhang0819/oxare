@@ -103,6 +103,6 @@ func _draw_ends(m: Model, hinges: PackedVector3Array) -> void:
 
 # A tiled slat with a green light strip round its rim.
 func _draw_plank(m: Model, plank: Vector3, link: float) -> void:
-	m.add(Surf.rounded_box(plank, 0.04, 2, 1), Paint.TILES_PALE)
-	m.add(Surf.frame(plank.x - 0.08, plank.z - 0.08, 0.1), Paint.GLOW_GREEN, Transform3D(Surf.FLAT, Vector3(0, plank.y / 2 + Paint.OFF, 0)))
+	m.add(Surf.rounded_box(plank, 0.04, 2, 1), Paint.DECK_LOOSE)
+	m.add(Surf.frame(plank.x - 0.08, plank.z - 0.08, 0.1), Paint.LIGHT_LOOSE, Transform3D(Surf.FLAT, Vector3(0, plank.y / 2 + Paint.OFF, 0)))
 	m.add(Surf.cylinder(_BARREL_R, size.x - 2 * _BARREL_IN, 24), Paint.METAL, Transform3D(Surf.ALONG_X, Vector3(0, 0, link / 2)))

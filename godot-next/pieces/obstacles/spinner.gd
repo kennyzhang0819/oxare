@@ -30,8 +30,8 @@ func _build() -> void:
 	Made.clear(self)
 	Made.clear(_bar)
 	var h := HEIGHT + 0.05
-	Made.mesh(self, Model.shared("spinner hub", func(m: Model) -> void: m.put(Surf.cylinder(_HUB, h, 48), Paint.TILES_SLATE, Vector3(0, h / 2, 0))))
+	Made.mesh(self, Model.shared("spinner hub", func(m: Model) -> void: m.put(Surf.cylinder(_HUB, h, 48), Paint.DECK_BLOCK, Vector3(0, h / 2, 0))))
 	Made.shape(self, Made.cylinder(_HUB, h), Transform3D(Basis.IDENTITY, Vector3(0, h / 2, 0)))
 	var size := Vector3(length, HEIGHT, _WIDTH)
-	Made.mesh(_bar, Model.shared("spinner %s" % length, func(m: Model) -> void: m.add(Surf.box(size), Paint.SPINNER)))
+	Made.mesh(_bar, Model.shared("spinner %s" % length, func(m: Model) -> void: m.add(Surf.box(size), Paint.LAUNCH)))
 	Made.shape(_bar, Made.box(size))

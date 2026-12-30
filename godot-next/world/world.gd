@@ -1,0 +1,94 @@
+@tool
+class_name Surroundings
+extends Node3D
+# What every level hangs in: the sky and its light, the sun, the sea, the haze between and the weather. wear() dresses it,
+# and the level's pieces, in a Style. In the editor each Level shows itself in one.
+
+const _CLASSIC := preload("res://styles/sky.tres")
+# How deep the cloud deck is.
+const _CLOUD_DEPTH := 38.0
+# How far over the eye the weather is made.
+const _WEATHER_UP := 11.0
+
+@export var style: Style = _CLASSIC:
+	set(v):
+		if style and style.changed.is_connected(wear):
+			style.changed.disconnect(wear)
+		style = v if v else _CLASSIC
+		style.changed.connect(wear)
+		if is_node_ready():
+			wear()
+
+@onready var _environment: Environment = $Environment.environment
+@onready var _sun: DirectionalLight3D = $Sun
+@onready var _sea: MeshInstance3D = $Sea
+@onready var _weathers := {Style.Weather.RAIN: $Rain, Style.Weather.SNOW: $Snow, Style.Weather.EMBERS: $Embers}
+
+
+func _ready() -> void:
+	wear()
+
+
+# The sea and the weather ride along with whatever camera is looking.
+func _process(_delta: float) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or Engine.is_editor_hint():
+		return
+	var eye := camera.get_camera_transform()
+	_sea.global_position = Vector3(eye.origin.x, _sea.global_position.y, eye.origin.z)
+	var ahead := -eye.basis.z * 6
+	for w: GPUParticles3D in _weathers.values():
+		if w.visible:
+			w.global_position = eye.origin + Vector3(ahead.x, -_WEATHER_UP if w == $Embers else _WEATHER_UP, ahead.z)
+
+
+func wear() -> void:
+	style.paint()
+	var s := style
+	_sun.basis = Basis(Vector3.UP, deg_to_rad(180 - s.sun_side)) * Basis(Vector3.RIGHT, -deg_to_rad(s.sun_height))
+	_sun.light_color = s.sun_color
+	_sun.light_energy = s.sun_energy
+	_sun.light_angular_distance = s.sun_softness
+	_sun.shadow_opacity = s.shadow_depth
+	# A sun spread behind cloud leaves no sharp glint.
+	_sun.light_specular = clampf(1 - s.sun_softness / 5, 0.15, 1)
+
+	var e := _environment
+	e.ambient_light_energy = s.ambient
+	e.fog_light_color = s.haze
+	e.fog_density = s.haze_density
+	e.fog_sun_scatter = s.sun_halo * 0.5
+	e.glow_bloom = s.bloom
+	e.adjustment_enabled = s.saturation != 1 or s.contrast != 1
+	e.adjustment_saturation = s.saturation
+	e.adjustment_contrast = s.contrast
+	# Wet decks mirror what stands on them.
+	e.ssr_enabled = s.wetness > 0
+
+	var sky: ShaderMaterial = e.sky.sky_material
+	for key: String in ["zenith", "horizon", "sunward", "haze", "below", "cloud_lit", "cloud_shade", "stars", "sun_disc", "sun_halo"]:
+		sky.set_shader_parameter(key, s.get(key))
+	sky.set_shader_parameter(&"cloud_amount", s.clouds)
+	sky.set_shader_parameter(&"cloud_y", s.cloud_height)
+	sky.set_shader_parameter(&"cloud_deep", _CLOUD_DEPTH)
+	sky.set_shader_parameter(&"tint", s.ambient_tint)
+
+	var sea: ShaderMaterial = _sea.mesh.surface_get_material(0)
+	sea.set_shader_parameter(&"deep", s.sea_deep)
+	sea.set_shader_parameter(&"shallow", s.sea_shallow)
+	sea.set_shader_parameter(&"roughness", s.sea_roughness)
+	sea.set_shader_parameter(&"molten", s.sea_molten)
+	sea.set_shader_parameter(&"heat", s.launch)
+	sea.set_shader_parameter(&"cloud_amount", s.clouds)
+	sea.set_shader_parameter(&"haze", s.haze)
+	sea.set_shader_parameter(&"haze_density", s.haze_density)
+	sea.set_shader_parameter(&"sun_color", s.sun_color)
+	sea.set_shader_parameter(&"to_sun", _sun.basis.z)
+	sea.set_shader_parameter(&"sun_halo", s.sun_halo)
+
+	for kind: int in _weathers:
+		var w: GPUParticles3D = _weathers[kind]
+		w.visible = kind == s.weather and not Engine.is_editor_hint()
+		w.emitting = w.visible
+		w.amount_ratio = s.weather_amount
+	get_tree().call_group(&"styled", &"restyle")

@@ -29,27 +29,27 @@ func _draw(m: Model) -> void:
 	var d := size.z
 	var r := Prop.rounding(size)
 	var off := Paint.OFF
-	m.add(Surf.rounded_box(size, r, 3), Paint.WHITE)
+	m.add(Surf.rounded_box(size, r, 3), Paint.BODY)
 	m.add(Surf.rect(w - 0.2, d - 0.2), Paint.BOARD_SHORT, Transform3D(Surf.FLAT, Vector3(0, h / 2 + off, 0)))
 	for q: Array in [[PI / 2, w, d, true], [-PI / 2, w, d, true], [0.0, d, w, false], [PI, d, w, false]]:
 		var b := Basis(Vector3.UP, q[0])
 		var out: float = q[1] / 2
 		var fw: float = q[2]
-		m.add(Surf.rect(fw - 2 * r, 0.1), Paint.GLOW_GREEN, Transform3D(b, b * Vector3(0, -h / 2 + r + 0.06, out + off)))
+		m.add(Surf.rect(fw - 2 * r, 0.1), Paint.LIGHT_LOOSE, Transform3D(b, b * Vector3(0, -h / 2 + r + 0.06, out + off)))
 		var face := func(x: float, z: float) -> Transform3D: return Transform3D(b, b * Vector3(x, h * 0.06, out + z))
 		if q[3]:
 			var ew := minf(fw * 0.5, 0.6)
 			var eh := minf(h * 0.6, 0.8)
-			m.add(Surf.patch(Poly.round_rect(ew, eh, 0.04)), Paint.SLATE, face.call(0.0, 0.002))
+			m.add(Surf.patch(Poly.round_rect(ew, eh, 0.04)), Paint.PANEL, face.call(0.0, 0.002))
 			_marks(m, face.call(0.0, off) * Transform3D(Basis(Vector3.BACK, PI / 2), Vector3.ZERO), eh * 0.3)
 		else:
 			var sw := minf(fw * 0.36, 0.9)
 			var sh := minf(h * 0.4, 0.6)
-			m.add(Surf.patch(Poly.round_rect(sw, sh, 0.04)), Paint.SLATE, face.call(0.0, 0.002))
+			m.add(Surf.patch(Poly.round_rect(sw, sh, 0.04)), Paint.PANEL, face.call(0.0, 0.002))
 			_marks(m, face.call(0.0, off), sw * 0.36)
 			for x: float in [sw / 2 + 0.16, -(sw / 2 + 0.16)]:
 				m.add(Surf.patch(Poly.round_rect(0.12, sh * 0.85, 0.03)), Paint.METAL, face.call(x, 0.002))
-				m.add(Surf.rect(0.04, sh * 0.5), Paint.SLATE, face.call(x, off))
+				m.add(Surf.rect(0.04, sh * 0.5), Paint.PANEL, face.call(x, off))
 
 
 # Sized from the tips' distance, so a pair always keeps a clear gap and never reads as a diamond.

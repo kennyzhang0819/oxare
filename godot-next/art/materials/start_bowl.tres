@@ -1,8 +1,10 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Texture2D" path="res://art/textures/start_bowl.svg" id="1_pln68"]
+[ext_resource type="Shader" path="res://art/shaders/picture.gdshader" id="1_ikdmc"]
+[ext_resource type="Texture2D" path="res://art/textures/start_bowl.svg" id="2_6qvbd"]
 
 [resource]
-albedo_texture = ExtResource("1_pln68")
-roughness = 0.6
-texture_filter = 5
+render_priority = 0
+shader = ExtResource("1_ikdmc")
+shader_parameter/picture = ExtResource("2_6qvbd")
+shader_parameter/roughness = 0.6

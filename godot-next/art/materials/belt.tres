@@ -7,5 +7,5 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_hn3sw")
-shader_parameter/paint = ExtResource("3_5ff52")
+shader_parameter/picture = ExtResource("3_5ff52")
 shader_parameter/glow = ExtResource("2_o66l2")

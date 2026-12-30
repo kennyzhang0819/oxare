@@ -1,12 +1,14 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Texture2D" path="res://art/textures/cube_top.svg" id="1_wgo68"]
-[ext_resource type="Texture2D" path="res://art/textures/cube_top_glow.svg" id="2_lil0d"]
+[ext_resource type="Shader" path="res://art/shaders/picture.gdshader" id="1_lil0d"]
+[ext_resource type="Texture2D" path="res://art/textures/cube_top_glow.svg" id="2_xe0fa"]
+[ext_resource type="Texture2D" path="res://art/textures/cube_top.svg" id="3_3xp6n"]
 
 [resource]
-albedo_texture = ExtResource("1_wgo68")
-roughness = 0.55
-emission_enabled = true
-emission_energy_multiplier = 0.8
-emission_texture = ExtResource("2_lil0d")
-texture_filter = 5
+render_priority = 0
+shader = ExtResource("1_lil0d")
+shader_parameter/picture = ExtResource("3_3xp6n")
+shader_parameter/glow = ExtResource("2_xe0fa")
+shader_parameter/light = 1
+shader_parameter/energy = 0.8
+shader_parameter/roughness = 0.55

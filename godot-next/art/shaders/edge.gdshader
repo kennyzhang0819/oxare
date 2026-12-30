@@ -1,20 +1,16 @@
 shader_type spatial;
 
-// A platform's side wall, alike either way up: a white lip, a grey line, a cyan light line and the dark recess in the
-// middle. UV.y runs from the wall's foot to its head.
+// A platform's side wall in bands, alike either way up: dark along the middle, a light line, a trim line, and the lip.
+// UV.y runs from the wall's foot to its head.
 #include "bands.gdshaderinc"
-
-uniform vec3 lip : source_color;
-uniform vec3 line : source_color;
-uniform vec3 light : source_color;
-uniform vec3 recess : source_color;
-uniform float energy = 1.0;
+#include "style.gdshaderinc"
 
 void fragment() {
 	float d = abs(UV.y - 0.5);
 	float w = fwidth(UV.y);
-	float glow = band(d, 0.12, 0.17, w);
-	ALBEDO = recess * band(d, -1.0, 0.12, w) + light * glow + line * band(d, 0.17, 0.22, w) + lip * band(d, 0.22, 1.0, w);
-	EMISSION = light * glow * energy;
-	ROUGHNESS = 0.5;
+	float core = band(d, -1.0, style_edge.x, w);
+	float glow = band(d, style_edge.x, style_edge.y, w);
+	ALBEDO = (style_recess.rgb * core + style_light.rgb * glow + style_trim.rgb * band(d, style_edge.y, style_edge.z, w) + style_rim.rgb * band(d, style_edge.z, 1.0, w)) * mix(1.0, 0.8, style_wet * (1.0 - glow));
+	EMISSION = style_light.rgb * (glow + core * style_edge.w) * style_glow;
+	ROUGHNESS = wet(0.5);
 }

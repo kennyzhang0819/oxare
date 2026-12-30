@@ -35,7 +35,7 @@ static func _bands() -> Array[PackedVector2Array]:
 
 static func _draw(m: Model) -> void:
 	var bands := _bands()
-	var paints: Array[Material] = [Paint.WHITE, Paint.RUBBER, Paint.WHITE, Paint.BOARD_ROUND]
+	var paints: Array[Material] = [Paint.BODY, Paint.DANGER, Paint.BODY, Paint.BOARD_ROUND]
 	for i in bands.size():
 		m.add(Surf.revolve(bands[i], 48, bands[-1][0].x), paints[i])
 

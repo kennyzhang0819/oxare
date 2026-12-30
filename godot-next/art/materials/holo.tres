@@ -5,4 +5,4 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_8hltw")
-shader_parameter/tint = Color(0.9411765, 0.76862746, 0.3529412, 0.64)
+shader_parameter/alpha = 0.62

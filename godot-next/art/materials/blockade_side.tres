@@ -1,12 +1,14 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Texture2D" path="res://art/textures/blockade_side.svg" id="1_3lahn"]
-[ext_resource type="Texture2D" path="res://art/textures/blockade_side_glow.svg" id="2_v508n"]
+[ext_resource type="Shader" path="res://art/shaders/picture.gdshader" id="1_v508n"]
+[ext_resource type="Texture2D" path="res://art/textures/blockade_side_glow.svg" id="2_4mwwf"]
+[ext_resource type="Texture2D" path="res://art/textures/blockade_side.svg" id="3_gkldq"]
 
 [resource]
-albedo_texture = ExtResource("1_3lahn")
-roughness = 0.5
-emission_enabled = true
-emission_energy_multiplier = 0.9
-emission_texture = ExtResource("2_v508n")
-texture_filter = 5
+render_priority = 0
+shader = ExtResource("1_v508n")
+shader_parameter/picture = ExtResource("3_gkldq")
+shader_parameter/glow = ExtResource("2_4mwwf")
+shader_parameter/light = 0
+shader_parameter/energy = 1.0
+shader_parameter/roughness = 0.5

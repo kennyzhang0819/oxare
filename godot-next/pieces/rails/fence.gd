@@ -23,10 +23,10 @@ func _make() -> void:
 		if d.length() > 1e-6:
 			Made.shape(body, Made.capsule(Rails.RADIUS, d.length() + 2 * Rails.RADIUS), Transform3D(Geo.upright(d.normalized()), a + d / 2))
 	var m := Model.new()
-	m.add(Surf.smooth(Geo.rail_sweep(rings, 0, Rails.RADIUS, 16, 0)), Paint.WHITE)
+	m.add(Surf.smooth(Geo.rail_sweep(rings, 0, Rails.RADIUS, 16, 0)), Paint.BODY)
 	var top := _trimmed(PathRings.along(curve, corner_radius, up), 0.25)
 	if top.size() > 1:
-		m.add(Surf.smooth(Geo.rail_sweep(top, Rails.RADIUS + Paint.OFF - 0.025, 0.025, 6, 0)), Paint.GLOW_CYAN)
+		m.add(Surf.smooth(Geo.rail_sweep(top, Rails.RADIUS + Paint.OFF - 0.025, 0.025, 6, 0)), Paint.LIGHT)
 	Made.mesh(self, m.mesh())
 
 

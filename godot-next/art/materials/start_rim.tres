@@ -1,12 +1,14 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Texture2D" path="res://art/textures/start_rim.svg" id="1_084y2"]
-[ext_resource type="Texture2D" path="res://art/textures/start_rim_glow.svg" id="2_aaaq7"]
+[ext_resource type="Shader" path="res://art/shaders/picture.gdshader" id="1_aaaq7"]
+[ext_resource type="Texture2D" path="res://art/textures/start_rim_glow.svg" id="2_3wpvm"]
+[ext_resource type="Texture2D" path="res://art/textures/start_rim.svg" id="3_h2a2m"]
 
 [resource]
-albedo_texture = ExtResource("1_084y2")
-roughness = 0.5
-emission_enabled = true
-emission_energy_multiplier = 0.9
-emission_texture = ExtResource("2_aaaq7")
-texture_filter = 5
+render_priority = 0
+shader = ExtResource("1_aaaq7")
+shader_parameter/picture = ExtResource("3_h2a2m")
+shader_parameter/glow = ExtResource("2_3wpvm")
+shader_parameter/light = 0
+shader_parameter/energy = 1.0
+shader_parameter/roughness = 0.5

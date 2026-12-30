@@ -35,7 +35,7 @@ static func _outline() -> PackedVector2Array:
 static func _draw(m: Model) -> void:
 	var line := _outline()
 	var rim := _EDGE_STEPS + 1
-	m.add(Surf.revolve(line.slice(0, rim + 1), 48), Paint.WHITE)
+	m.add(Surf.revolve(line.slice(0, rim + 1), 48), Paint.BODY)
 	m.add(Surf.revolve(line.slice(rim, rim + 2), 48, RADIUS), Paint.START_RIM)
 	m.add(Surf.revolve(line.slice(rim + 1), 48, _BOWL), Paint.START_BOWL)
 

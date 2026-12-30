@@ -13,7 +13,7 @@ var deck: float
 var top: float
 # Narrows toward its left side instead of its right.
 var mirrored: bool
-var paint_strip: Material = Paint.GLOW_ORANGE
+var paint_strip: Material = Paint.LIGHT_LAUNCH
 # Marks it with < > chevrons at its foot, for one that slides.
 var chevrons := false
 
@@ -68,7 +68,7 @@ func hull() -> ConvexPolygonShape3D:
 # A dark tread inset on the slope, pale slats across it and a light strip along each side; the deck carries the same,
 # flat, and the back a circuit board.
 func draw(m: Model) -> void:
-	m.add(Surf.rounded_pairs(_corners(), _round()), Paint.WHITE)
+	m.add(Surf.rounded_pairs(_corners(), _round()), Paint.BODY)
 	var along := Vector2(length, height).length()
 	m.frame = Transform3D(Basis(Vector3.RIGHT, atan2(height, length)), Vector3(0, height / 2, deck / 2))
 	_tread(m, along, func(z: float) -> float: return 0.5 - z / along, chevrons)
@@ -106,7 +106,7 @@ func _tread(m: Model, long: float, share: Callable, marks: bool) -> void:
 		var cut := Vent.corner_at(pl / 2 - absf(z) - pitch / 4, r)
 		var e: Vector2 = edge.call(z, margin + 0.05)
 		if e.y - e.x - 2 * cut >= 0.05:
-			m.add(Surf.rect(e.y - e.x - 2 * cut, pitch / 2), Paint.PALE, Transform3D(Surf.FLAT, Vector3((e.x + e.y) / 2, 2 * Paint.LAYER, z)))
+			m.add(Surf.rect(e.y - e.x - 2 * cut, pitch / 2), Paint.TRIM, Transform3D(Surf.FLAT, Vector3((e.x + e.y) / 2, 2 * Paint.LAYER, z)))
 	if marks:
 		Vent.chevrons(m, Transform3D(Surf.FLAT, Vector3(0, 2 * Paint.LAYER, pl / 2 - ml / 2)), 0.42, 0.16, 0.07, 0.05)
 	# A strip along each side the whole length, slanting with a side kicker's narrowing one.

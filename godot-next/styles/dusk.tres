@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="Style" format=3]
+
+[ext_resource type="Script" path="res://styles/style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Dusk"
+deck = Color(0.9529, 0.8706, 0.851, 1)
+rim = Color(0.9843, 0.9176, 0.8863, 1)
+recess = Color(0.1725, 0.102, 0.2392, 1)
+tile_size = 0.5
+tile_contrast = 0.09
+tile_bevel = 0.05
+deck_roughness = 0.55
+wall_bands = Vector3(0.1, 0.16, 0.2)
+body = Color(0.9686, 0.9059, 0.8784, 1)
+trim = Color(0.8196, 0.6, 0.6706, 1)
+panel = Color(0.4157, 0.2706, 0.4549, 1)
+dark = Color(0.1843, 0.1059, 0.2314, 1)
+glass = Color(1, 0.6, 0.55, 0.3)
+light = Color(1, 0.2471, 0.5725, 1)
+loose = Color(0.2078, 0.851, 0.7412, 1)
+launch = Color(1, 0.6471, 0.1216, 1)
+danger = Color(1, 0.1843, 0.2392, 1)
+glow = 2.4
+ball = Color(0.3529, 0.2275, 0.7216, 1)
+ball_groove = Color(0.07059, 0.03529, 0.149, 1)
+ball_light = Color(1, 0.8196, 0.4, 1)
+zenith = Color(0.16, 0.17, 0.47, 1)
+horizon = Color(0.76, 0.47, 0.6, 1)
+sunward = Color(1, 0.6, 0.3, 1)
+below = Color(0.4, 0.26, 0.48, 1)
+clouds = 0.5
+cloud_lit = Color(1, 0.72, 0.56, 1)
+cloud_shade = Color(0.4, 0.29, 0.53, 1)
+cloud_height = 44
+sun_color = Color(1, 0.66, 0.42, 1)
+sun_energy = 1.25
+sun_height = 23
+sun_side = 62
+sun_softness = 1.2
+sun_disc = 12
+sun_halo = 0.35
+ambient = 0.85
+ambient_tint = 0.75
+haze = Color(0.78, 0.5, 0.56, 1)
+haze_density = 0.0034
+saturation = 1.08
+sea_deep = Color(0.11, 0.09, 0.28, 1)
+sea_shallow = Color(0.3, 0.18, 0.42, 1)
+sea_roughness = 0.12

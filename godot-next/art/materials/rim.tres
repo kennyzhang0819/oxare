@@ -1,6 +1,7 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/shaders/rim.gdshader" id="1_tpyck"]
 
 [resource]
-albedo_color = Color(0.9137255, 0.93333334, 0.9529412, 1)
-metallic = 0.05
-roughness = 0.3
+render_priority = 0
+shader = ExtResource("1_tpyck")

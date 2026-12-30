@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/shaders/deck.gdshader" id="1_8015u"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8015u")
+shader_parameter/tone = -1.0

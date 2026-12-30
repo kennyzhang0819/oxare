@@ -68,7 +68,7 @@ func _draw(m: Model) -> void:
 	var body := _body()
 	for at in _stands():
 		m.frame = at
-		m.add(body, Paint.WHITE)
+		m.add(body, Paint.BODY)
 		PillarParts.draw_trim(m, _stem_foot(), height - Platform.THICKNESS)
 
 
