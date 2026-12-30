@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://level/level.gd" id="1_xbdw8"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/mover.tscn" id="2_s5cew"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/slab.tscn" id="3_tcb6s"]
+[ext_resource type="PackedScene" path="res://pieces/launchers/jump_pad.tscn" id="4_p3dqw"]
+[ext_resource type="PackedScene" path="res://pieces/marks/start.tscn" id="5_uvqg1"]
+[ext_resource type="PackedScene" path="res://pieces/marks/goal.tscn" id="6_6ftka"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/ramp.tscn" id="7_0w8p8"]
+[ext_resource type="PackedScene" path="res://pieces/rails/tube.tscn" id="8_5tfwg"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/hole.tscn" id="9_8kyp2"]
+[ext_resource type="PackedScene" path="res://pieces/obstacles/support.tscn" id="10_f3bes"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/curve.tscn" id="11_yiqhr"]
+[ext_resource type="PackedScene" path="res://pieces/launchers/kicker.tscn" id="12_e35wj"]
+
+[sub_resource type="Curve3D" id="Curve3D_8jkej"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -16),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_p7viy"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, -4, -12, 0, 0, 0, 0, 0, 0, 0, -1, -20),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_1nta8"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -10, 0, 0, 0, 0, 0, 0, 0, 0, -16),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="Curve3D_doo50"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -8, 0, 0, 0, 0, 0, 0, 16, 10, -8, 0, 0, 0, 0, 0, 0, 16, 10, 0),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_el0j8"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, -4, -12, 0, 0, 0, 0, 0, 0, 0, -1, -20),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[node name="AdvancedTubes" type="Node3D" unique_id=325881989]
+script = ExtResource("1_xbdw8")
+
+[node name="Picture" type="Camera3D" parent="." unique_id=1370558950]
+transform = Transform3D(0.87621593, -0.26466447, 0.40273857, 0, 0.8356981, 0.54918903, -0.48191872, -0.48120818, 0.732252, 9.094651, 14.696798, -25.267828)
+fov = 40.0
+
+[node name="Mover" parent="." unique_id=666110101 instance=ExtResource("2_s5cew")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24, 22, -41)
+curve = SubResource("Curve3D_8jkej")
+
+[node name="Slab" parent="Mover" unique_id=760416742 instance=ExtResource("3_tcb6s")]
+size = Vector2(6, 6)
+
+[node name="JumpPad" parent="Mover" unique_id=830022064 instance=ExtResource("4_p3dqw")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+
+[node name="Start" parent="." unique_id=1474283726 instance=ExtResource("5_uvqg1")]
+
+[node name="Goal" parent="." unique_id=1916905276 instance=ExtResource("6_6ftka")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 23, -30)
+
+[node name="Ramp" parent="." unique_id=1732334610 instance=ExtResource("7_0w8p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="JumpPad" parent="." unique_id=469843284 instance=ExtResource("4_p3dqw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -16)
+
+[node name="Slab" parent="." unique_id=1915055125 instance=ExtResource("3_tcb6s")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -60)
+
+[node name="Tube" parent="." unique_id=28734967 instance=ExtResource("8_5tfwg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -32)
+curve = SubResource("Curve3D_p7viy")
+
+[node name="Slab2" parent="." unique_id=1705231720 instance=ExtResource("3_tcb6s")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 3.5, -51)
+
+[node name="Hole" parent="Slab2" unique_id=1497035520 instance=ExtResource("9_8kyp2")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+size = Vector2(2, 2)
+
+[node name="Support" parent="." unique_id=1843193944 instance=ExtResource("10_f3bes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, -52)
+height = 4.5
+hanging = true
+
+[node name="Slab3" parent="." unique_id=421882293 instance=ExtResource("3_tcb6s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, -60)
+twist = -30.0
+
+[node name="Tube2" parent="." unique_id=1250400048 instance=ExtResource("8_5tfwg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -68)
+curve = SubResource("Curve3D_1nta8")
+
+[node name="Curve" parent="." unique_id=558369500 instance=ExtResource("11_yiqhr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -84)
+sweep = 180
+bank = -30.0
+
+[node name="Slab4" parent="." unique_id=877236266 instance=ExtResource("3_tcb6s")]
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, -17, 10, -76)
+
+[node name="JumpPad2" parent="." unique_id=1487559083 instance=ExtResource("4_p3dqw")]
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, -17, 10, -72)
+
+[node name="Slab5" parent="." unique_id=1429796588 instance=ExtResource("3_tcb6s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 22, -60)
+
+[node name="Tube3" parent="." unique_id=473074434 instance=ExtResource("8_5tfwg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, -68)
+curve = SubResource("Curve3D_doo50")
+
+[node name="Kicker" parent="." unique_id=309639295 instance=ExtResource("12_e35wj")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 16, 22, -54)
+
+[node name="Tube4" parent="." unique_id=408467208 instance=ExtResource("8_5tfwg")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 24, 22, -26)
+curve = SubResource("Curve3D_el0j8")
+
+[node name="Slab6" parent="." unique_id=1501693344 instance=ExtResource("3_tcb6s")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, 24, 22, -6)
+
+[node name="Hole" parent="Slab6" unique_id=1095590564 instance=ExtResource("9_8kyp2")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.5, 0, 0)
+size = Vector2(2, 2)
+
+[node name="Slab7" parent="." unique_id=1943081527 instance=ExtResource("3_tcb6s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 19, 2)
+
+[node name="Slab8" parent="." unique_id=740419347 instance=ExtResource("3_tcb6s")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 22, -6)
+size = Vector2(8, 32)
+twist = 90.0
+
+[node name="JumpPad3" parent="." unique_id=464066814 instance=ExtResource("4_p3dqw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 19, 6)
+rise = 10.0
+
+[node name="Curve2" parent="." unique_id=1077308419 instance=ExtResource("11_yiqhr")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -16, 23, -18)
+
+[node name="Slab9" parent="." unique_id=1462913488 instance=ExtResource("3_tcb6s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 23, -26)

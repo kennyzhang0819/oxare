@@ -3,3 +3,5 @@ dist
 .DS_Store
 godot/.godot
 godot/build
+godot-next/.godot
+godot-next/build

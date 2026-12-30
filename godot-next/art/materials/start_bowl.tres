@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/start_bowl.svg" id="1_pln68"]
+
+[resource]
+albedo_texture = ExtResource("1_pln68")
+roughness = 0.6
+texture_filter = 5

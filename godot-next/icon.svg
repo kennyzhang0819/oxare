@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa8ff"/><stop offset="1" stop-color="#dff1ff"/></linearGradient>
+<radialGradient id="ball" cx="0.4" cy="0.3" r="0.75"><stop offset="0" stop-color="#6ea6ff"/><stop offset="0.55" stop-color="#2f66e6"/><stop offset="1" stop-color="#173f9c"/></radialGradient>
+</defs>
+<rect width="256" height="256" rx="56" fill="url(#sky)"/>
+<ellipse cx="128" cy="214" rx="66" ry="12" fill="#10233a" opacity="0.22"/>
+<circle cx="128" cy="124" r="86" fill="url(#ball)"/>
+<g fill="none" stroke-linecap="round">
+<g stroke="#8db9ff" stroke-width="17"><path d="M62 70Q122 104 182 191"/><path d="M194 70Q134 104 74 191"/><path d="M44 142Q128 188 212 142"/></g>
+<g stroke="#143584" stroke-width="11"><path d="M62 70Q122 104 182 191"/><path d="M194 70Q134 104 74 191"/><path d="M44 142Q128 188 212 142"/></g>
+<g stroke="#2fe6ff" stroke-width="5"><path d="M78 80Q100 95 116 112"/><path d="M178 80Q156 95 140 112"/><path d="M104 163Q128 167 152 163"/></g>
+</g>
+<ellipse cx="100" cy="72" rx="24" ry="13" fill="#fff" opacity="0.55" transform="rotate(-28 100 72)"/>
+</svg>

@@ -1,0 +1,47 @@
+class_name Paint
+# The materials pieces are painted with. A level wears these few colours and nothing else (docs/colors.md).
+
+const BALL := preload("res://art/materials/ball.tres")
+const BEAM := preload("res://art/materials/beam.tres")
+const BEAN := preload("res://art/materials/bean.tres")
+const BELT := preload("res://art/materials/belt.tres")
+const BELT_BED := preload("res://art/materials/belt_bed.tres")
+const BLACK := preload("res://art/materials/black.tres")
+const BLOCKADE_SIDE := preload("res://art/materials/blockade_side.tres")
+const BOARD_ROUND := preload("res://art/materials/board_round.tres")
+const BOARD_SHORT := preload("res://art/materials/board_short.tres")
+const BOARD_TALL := preload("res://art/materials/board_tall.tres")
+const BOARD_WIDE := preload("res://art/materials/board_wide.tres")
+const CRATE := preload("res://art/materials/crate.tres")
+const CUBE_SIDE := preload("res://art/materials/cube_side.tres")
+const CUBE_TOP := preload("res://art/materials/cube_top.tres")
+const DARK_RED := preload("res://art/materials/dark_red.tres")
+const EDGE := preload("res://art/materials/edge.tres")
+const GLASS := preload("res://art/materials/glass.tres")
+const GLOW_CYAN := preload("res://art/materials/glow_cyan.tres")
+const GLOW_GREEN := preload("res://art/materials/glow_green.tres")
+const GLOW_ORANGE := preload("res://art/materials/glow_orange.tres")
+const GLOW_RED := preload("res://art/materials/glow_red.tres")
+const GOAL_DISC := preload("res://art/materials/goal_disc.tres")
+const GRILLE := preload("res://art/materials/grille.tres")
+const HOLO := preload("res://art/materials/holo.tres")
+const HOLO_FILL := preload("res://art/materials/holo_fill.tres")
+const METAL := preload("res://art/materials/metal.tres")
+const PALE := preload("res://art/materials/pale.tres")
+const PILLAR := preload("res://art/materials/pillar.tres")
+const RIM := preload("res://art/materials/rim.tres")
+const RUBBER := preload("res://art/materials/rubber.tres")
+const SLATE := preload("res://art/materials/slate.tres")
+const SPINNER := preload("res://art/materials/spinner.tres")
+const START_BOWL := preload("res://art/materials/start_bowl.tres")
+const START_RIM := preload("res://art/materials/start_rim.tres")
+const TILES := preload("res://art/materials/tiles.tres")
+const TILES_PALE := preload("res://art/materials/tiles_pale.tres")
+const TILES_SLATE := preload("res://art/materials/tiles_slate.tres")
+const TUBE_GLASS := preload("res://art/materials/tube_glass.tres")
+const WHITE := preload("res://art/materials/white.tres")
+
+# Paint stands off a face in layers, three of them fitting in OFF, so nothing drawn on a prop reads as a ledge the ball
+# would not feel.
+const OFF := 0.005
+const LAYER := OFF / 3.5

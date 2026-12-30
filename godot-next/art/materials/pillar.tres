@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/pillar.svg" id="1_at1o8"]
+
+[resource]
+albedo_texture = ExtResource("1_at1o8")
+metallic = 0.05
+roughness = 0.5
+texture_filter = 5

@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vll5d"]
+render_priority = 1
+transparency = 1
+albedo_color = Color(0.3529412, 0.8235294, 0.9019608, 0.5)
+roughness = 0.12
+clearcoat_enabled = true
+clearcoat_roughness = 0.08
+
+[resource]
+next_pass = SubResource("StandardMaterial3D_vll5d")
+transparency = 1
+cull_mode = 1
+albedo_color = Color(0.3529412, 0.8235294, 0.9019608, 0.5)
+roughness = 0.12
+clearcoat_enabled = true
+clearcoat_roughness = 0.08

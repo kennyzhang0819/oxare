@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://pieces/launchers/bumper.gd" id="1"]
+[ext_resource type="Material" path="res://art/materials/bit_red.tres" id="2"]
+
+[sub_resource type="Curve" id="sparks_shrink_curve"]
+_limits = [0.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5, 0.8), -0.8, -0.8, 0, 0, Vector2(1, 0), -2.2, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="sparks_shrink"]
+curve = SubResource("sparks_shrink_curve")
+
+[sub_resource type="ParticleProcessMaterial" id="sparks"]
+scale_curve = SubResource("sparks_shrink")
+emission_shape = 1
+emission_sphere_radius = 0.12
+direction = Vector3(0, 0, -1)
+spread = 55.0
+initial_velocity_min = 1.5
+initial_velocity_max = 5.0
+gravity = Vector3(0, -5, 0)
+damping_min = 1.0
+damping_max = 2.0
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+angle_max = 90.0
+
+[sub_resource type="QuadMesh" id="sparks_bit"]
+material = ExtResource("2")
+size = Vector2(0.08, 0.08)
+
+[node name="Bumper" type="AnimatableBody3D"]
+collision_layer = 4
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("1")
+
+[node name="Sparks" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 26
+lifetime = 0.55
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("sparks")
+draw_pass_1 = SubResource("sparks_bit")

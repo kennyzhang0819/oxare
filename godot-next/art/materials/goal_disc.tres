@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/goal_disc.svg" id="1_kten0"]
+
+[resource]
+albedo_texture = ExtResource("1_kten0")
+roughness = 0.7
+texture_filter = 5

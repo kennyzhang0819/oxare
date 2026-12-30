@@ -1,0 +1,137 @@
+[gd_resource type="Resource" script_class="LevelCatalog" format=3]
+
+[ext_resource type="Script" path="res://level/level_catalog.gd" id="1_gufqt"]
+[ext_resource type="Script" path="res://level/level_world.gd" id="2_3v4in"]
+[ext_resource type="Script" path="res://level/level_entry.gd" id="3_sd0ii"]
+
+[sub_resource type="Resource" id="Resource_geb4y"]
+script = ExtResource("3_sd0ii")
+title = "Blockades"
+scene = "res://levels/classic/01_blockades.tscn"
+
+[sub_resource type="Resource" id="Resource_5yo15"]
+script = ExtResource("3_sd0ii")
+title = "Planks"
+scene = "res://levels/classic/02_planks.tscn"
+
+[sub_resource type="Resource" id="Resource_oldtb"]
+script = ExtResource("3_sd0ii")
+title = "Ramps"
+scene = "res://levels/classic/03_ramps.tscn"
+
+[sub_resource type="Resource" id="Resource_fr6em"]
+script = ExtResource("3_sd0ii")
+title = "Tubes"
+scene = "res://levels/classic/04_tubes.tscn"
+
+[sub_resource type="Resource" id="Resource_lan41"]
+script = ExtResource("3_sd0ii")
+title = "Rails"
+scene = "res://levels/classic/05_rails.tscn"
+
+[sub_resource type="Resource" id="Resource_k351y"]
+script = ExtResource("3_sd0ii")
+title = "Jumps"
+scene = "res://levels/classic/06_jumps.tscn"
+
+[sub_resource type="Resource" id="Resource_4did0"]
+script = ExtResource("3_sd0ii")
+title = "Flipped"
+scene = "res://levels/classic/07_flipped.tscn"
+
+[sub_resource type="Resource" id="Resource_v2tab"]
+script = ExtResource("3_sd0ii")
+title = "Rings"
+scene = "res://levels/classic/08_rings.tscn"
+
+[sub_resource type="Resource" id="Resource_fows2"]
+script = ExtResource("3_sd0ii")
+title = "Bumpers"
+scene = "res://levels/classic/09_bumpers.tscn"
+
+[sub_resource type="Resource" id="Resource_pevof"]
+script = ExtResource("3_sd0ii")
+title = "Basics combined"
+scene = "res://levels/classic/10_basics_combined.tscn"
+
+[sub_resource type="Resource" id="Resource_cvvmo"]
+script = ExtResource("3_sd0ii")
+title = "Wrecking cube"
+scene = "res://levels/classic/11_wrecking_cube.tscn"
+
+[sub_resource type="Resource" id="Resource_yv41n"]
+script = ExtResource("3_sd0ii")
+title = "Tubes 2"
+scene = "res://levels/classic/12_tubes_2.tscn"
+
+[sub_resource type="Resource" id="Resource_llccs"]
+script = ExtResource("3_sd0ii")
+title = "Wall jumps"
+scene = "res://levels/classic/13_wall_jumps.tscn"
+
+[sub_resource type="Resource" id="Resource_guvw7"]
+script = ExtResource("3_sd0ii")
+title = "Magnets"
+scene = "res://levels/classic/14_magnets.tscn"
+
+[sub_resource type="Resource" id="Resource_y3mos"]
+script = ExtResource("3_sd0ii")
+title = "Beans"
+scene = "res://levels/classic/15_beans.tscn"
+
+[sub_resource type="Resource" id="Resource_a4jkj"]
+script = ExtResource("3_sd0ii")
+title = "Jumps 2"
+scene = "res://levels/classic/16_jumps_2.tscn"
+
+[sub_resource type="Resource" id="Resource_8pxgs"]
+script = ExtResource("3_sd0ii")
+title = "Big C"
+scene = "res://levels/classic/17_big_c.tscn"
+
+[sub_resource type="Resource" id="Resource_oqo7p"]
+script = ExtResource("3_sd0ii")
+title = "Gated"
+scene = "res://levels/classic/18_gated.tscn"
+
+[sub_resource type="Resource" id="Resource_iq46f"]
+script = ExtResource("3_sd0ii")
+title = "Double magnets"
+scene = "res://levels/classic/19_double_magnets.tscn"
+
+[sub_resource type="Resource" id="Resource_5rc53"]
+script = ExtResource("3_sd0ii")
+title = "8 squares"
+scene = "res://levels/classic/20_8_squares.tscn"
+
+[sub_resource type="Resource" id="Resource_wc6jh"]
+script = ExtResource("3_sd0ii")
+title = "Zigzag rails"
+scene = "res://levels/classic/21_zigzag_rails.tscn"
+hidden = true
+
+[sub_resource type="Resource" id="Resource_vcokp"]
+script = ExtResource("2_3v4in")
+title = "Classic"
+tag = "C"
+levels = Array[ExtResource("3_sd0ii")]([SubResource("Resource_geb4y"), SubResource("Resource_5yo15"), SubResource("Resource_oldtb"), SubResource("Resource_fr6em"), SubResource("Resource_lan41"), SubResource("Resource_k351y"), SubResource("Resource_4did0"), SubResource("Resource_v2tab"), SubResource("Resource_fows2"), SubResource("Resource_pevof"), SubResource("Resource_cvvmo"), SubResource("Resource_yv41n"), SubResource("Resource_llccs"), SubResource("Resource_guvw7"), SubResource("Resource_y3mos"), SubResource("Resource_a4jkj"), SubResource("Resource_8pxgs"), SubResource("Resource_oqo7p"), SubResource("Resource_iq46f"), SubResource("Resource_5rc53"), SubResource("Resource_wc6jh")])
+
+[sub_resource type="Resource" id="Resource_glmr2"]
+script = ExtResource("3_sd0ii")
+title = "Advanced tubes"
+scene = "res://levels/neo/01_advanced_tubes.tscn"
+
+[sub_resource type="Resource" id="Resource_3qhon"]
+script = ExtResource("2_3v4in")
+title = "Neo"
+tag = "N"
+levels = Array[ExtResource("3_sd0ii")]([SubResource("Resource_glmr2")])
+
+[sub_resource type="Resource" id="Resource_rnsaj"]
+script = ExtResource("2_3v4in")
+title = "Workshop"
+tag = "W"
+
+[resource]
+script = ExtResource("1_gufqt")
+worlds = Array[ExtResource("2_3v4in")]([SubResource("Resource_vcokp"), SubResource("Resource_3qhon"), SubResource("Resource_rnsaj")])

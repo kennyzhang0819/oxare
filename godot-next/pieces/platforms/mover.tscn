@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://pieces/platforms/mover.gd" id="1"]
+
+[sub_resource type="Curve3D" id="curve"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -12),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="Mover" type="Path3D"]
+curve = SubResource("curve")
+script = ExtResource("1")

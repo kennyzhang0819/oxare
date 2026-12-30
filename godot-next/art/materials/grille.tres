@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/grille.svg" id="1_isqhr"]
+
+[resource]
+albedo_texture = ExtResource("1_isqhr")
+roughness = 0.7
+texture_filter = 5

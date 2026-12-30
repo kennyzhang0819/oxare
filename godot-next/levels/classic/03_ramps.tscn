@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://level/level.gd" id="1_hxb6h"]
+[ext_resource type="PackedScene" path="res://pieces/marks/start.tscn" id="2_kam6g"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/slab.tscn" id="3_wc4ei"]
+[ext_resource type="PackedScene" path="res://pieces/marks/goal.tscn" id="4_b3hu7"]
+[ext_resource type="PackedScene" path="res://pieces/obstacles/support.tscn" id="5_w4jst"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/hole.tscn" id="6_pg74g"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/ramp.tscn" id="7_8ej17"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/curve.tscn" id="8_j3rik"]
+[ext_resource type="PackedScene" path="res://pieces/launchers/kicker.tscn" id="9_15mwp"]
+[ext_resource type="PackedScene" path="res://pieces/loose/plank.tscn" id="10_b41hr"]
+
+[node name="Ramps" type="Node3D" unique_id=1526588946]
+script = ExtResource("1_hxb6h")
+
+[node name="Picture" type="Camera3D" parent="." unique_id=529002860]
+transform = Transform3D(0.87621593, -0.26466453, 0.4027386, 0, 0.8356981, 0.5491891, -0.48191875, -0.48120824, 0.732252, 10.904942, 16.370377, -28.172834)
+fov = 40.0
+
+[node name="Start" parent="." unique_id=1279137541 instance=ExtResource("2_kam6g")]
+
+[node name="Slab" parent="." unique_id=2086006975 instance=ExtResource("3_wc4ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Goal" parent="." unique_id=620670749 instance=ExtResource("4_b3hu7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4, 0)
+
+[node name="Support" parent="." unique_id=1141400814 instance=ExtResource("5_w4jst")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 0, 0)
+
+[node name="Support2" parent="." unique_id=1179149485 instance=ExtResource("5_w4jst")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4, 0, 0)
+
+[node name="Slab2" parent="." unique_id=319522777 instance=ExtResource("3_wc4ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
+size = Vector2(8, 8)
+
+[node name="Hole" parent="Slab2" unique_id=2082601245 instance=ExtResource("6_pg74g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+size = Vector2(3, 3)
+
+[node name="Hole2" parent="Slab2" unique_id=580125481 instance=ExtResource("6_pg74g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+size = Vector2(3, 3)
+
+[node name="Slab3" parent="." unique_id=1118642516 instance=ExtResource("3_wc4ei")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 4, 0)
+
+[node name="Slab4" parent="." unique_id=326555102 instance=ExtResource("3_wc4ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28)
+
+[node name="Ramp" parent="." unique_id=1073829278 instance=ExtResource("7_8ej17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48)
+
+[node name="Support3" parent="." unique_id=803253089 instance=ExtResource("5_w4jst")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 0, -40)
+
+[node name="Support4" parent="." unique_id=1470789642 instance=ExtResource("5_w4jst")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4, 0, -40)
+
+[node name="Slab5" parent="." unique_id=755548591 instance=ExtResource("3_wc4ei")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12, 4, -40)
+
+[node name="Slab6" parent="." unique_id=1121229942 instance=ExtResource("3_wc4ei")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 4, -40)
+
+[node name="Slab7" parent="." unique_id=644083027 instance=ExtResource("3_wc4ei")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12, 4, 0)
+
+[node name="Curve" parent="." unique_id=1735880873 instance=ExtResource("8_j3rik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4, -60)
+
+[node name="Slab8" parent="." unique_id=1260298317 instance=ExtResource("3_wc4ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4, -72)
+size = Vector2(8, 8)
+
+[node name="Hole" parent="Slab8" unique_id=1948485659 instance=ExtResource("6_pg74g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+size = Vector2(3, 3)
+
+[node name="Hole2" parent="Slab8" unique_id=678331449 instance=ExtResource("6_pg74g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+size = Vector2(3, 3)
+
+[node name="Curve2" parent="." unique_id=1811915406 instance=ExtResource("8_j3rik")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 4, -60)
+
+[node name="Curve3" parent="." unique_id=1105405008 instance=ExtResource("8_j3rik")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -20, 4, -52)
+
+[node name="Slab9" parent="." unique_id=1534550673 instance=ExtResource("3_wc4ei")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -32, 4, -56)
+size = Vector2(8, 4)
+
+[node name="Kicker" parent="." unique_id=397335645 instance=ExtResource("9_15mwp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 4, -40)
+
+[node name="Curve4" parent="." unique_id=213988702 instance=ExtResource("8_j3rik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4, -28)
+
+[node name="Plank" parent="." unique_id=1519510488 instance=ExtResource("10_b41hr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 4, -28.5)
+waits = true
+
+[node name="Slab10" parent="." unique_id=1537552742 instance=ExtResource("3_wc4ei")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 32, 4, -17)
+size = Vector2(4, 10)
+
+[node name="Curve5" parent="." unique_id=698343562 instance=ExtResource("8_j3rik")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20, 4, -12)
+
+[node name="Kicker2" parent="." unique_id=1448457307 instance=ExtResource("9_15mwp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 4, 0)

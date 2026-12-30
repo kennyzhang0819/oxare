@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/shaders/holo.gdshader" id="1_8hltw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8hltw")
+shader_parameter/tint = Color(0.9411765, 0.76862746, 0.3529412, 0.64)

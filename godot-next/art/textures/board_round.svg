@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+<rect x="0" y="0" width="256" height="256" fill="#5f6975"/>
+<g transform="translate(11 11) scale(2.6)">
+<circle cx="45" cy="45" r="49" fill="#5f6975"/>
+<circle cx="45" cy="45" r="45" fill="#5f6975"/>
+<rect x="26.5" y="26.5" width="37" height="37" fill="none" stroke="#e9eef3" stroke-width="0.8"/>
+<rect x="37.8" y="28" width="2.4" height="4" fill="#e9eef3"/>
+<rect x="43.8" y="28" width="2.4" height="4" fill="#e9eef3"/>
+<rect x="49.8" y="28" width="2.4" height="4" fill="#e9eef3"/>
+<rect x="49.8" y="58" width="2.4" height="4" fill="#e9eef3"/>
+<rect x="43.8" y="58" width="2.4" height="4" fill="#e9eef3"/>
+<rect x="37.8" y="58" width="2.4" height="4" fill="#e9eef3"/>
+<rect x="28" y="49.8" width="4" height="2.4" fill="#e9eef3"/>
+<rect x="28" y="43.8" width="4" height="2.4" fill="#e9eef3"/>
+<rect x="28" y="37.8" width="4" height="2.4" fill="#e9eef3"/>
+<rect x="58" y="37.8" width="4" height="2.4" fill="#e9eef3"/>
+<rect x="58" y="43.8" width="4" height="2.4" fill="#e9eef3"/>
+<rect x="58" y="49.8" width="4" height="2.4" fill="#e9eef3"/>
+<rect x="32" y="32" width="26" height="26" fill="#b4bdc5"/>
+<rect x="33.5" y="33.5" width="23" height="23" fill="#b4bdc5"/>
+<circle cx="36.5" cy="36.5" r="1.6" fill="#5f6975"/>
+<polyline points="39,28 39,9.361" fill="none" stroke="#b4bdc5" stroke-width="2.2" stroke-miterlimit="10" stroke-linecap="round"/>
+<circle cx="39" cy="9.361" r="2.8" fill="#e9eef3"/>
+<circle cx="39" cy="9.361" r="1.2" fill="#5f6975"/>
+<polyline points="45,28 45,14.846" fill="none" stroke="#b4bdc5" stroke-width="2.2" stroke-miterlimit="10" stroke-linecap="round"/>
+<circle cx="45" cy="14.846" r="2.8" fill="#e9eef3"/>
+<circle cx="45" cy="14.846" r="1.2" fill="#5f6975"/>
+<polyline points="51,28 51,12.332 53.121,10.21" fill="none" stroke="#b4bdc5" stroke-width="2.2" stroke-miterlimit="10" stroke-linecap="round"/>
+<circle cx="53.121" cy="10.21" r="2.8" fill="#e9eef3"/>
+<circle cx="53.121" cy="10.21" r="1.2" fill="#5f6975"/>
+<polyline points="51,62 51,72.294 57.364,78.658" fill="none" stroke="#b4bdc5" stroke-width="2.2" stroke-miterlimit="10" stroke-linecap="round"/>
+<circle cx="57.364" cy="78.658" r="2.8" fill="#e9eef3"/>
+<circle cx="57.364" cy="78.658" r="1.2" fill="#5f6975"/>
+<polyline points="45,62 45,74.779 45.707,75.487" fill="none" stroke="#b4bdc5" stroke-width="2.2" stroke-miterlimit="10" stroke-linecap="round"/>
+<circle cx="45.707" cy="75.487" r="2.8" fill="#e9eef3"/>
+<circle cx="45.707" cy="75.487" r="1.2" fill="#5f6975"/>
+<polyline points="39,62 39,77.265 43.243,81.507" fill="none" stroke="#b4bdc5" stroke-width="2.2" stroke-miterlimit="10" stroke-linecap="round"/>
+<circle cx="43.243" cy="81.507" r="2.8" fill="#e9eef3"/>
+<circle cx="43.243" cy="81.507" r="1.2" fill="#5f6975"/>
+<polyline points="28,51 16.571,51 10.914,56.657" fill="none" stroke="#b4bdc5" stroke-width="2.2" stroke-miterlimit="10" stroke-linecap="round"/>
+<circle cx="10.914" cy="56.657" r="2.8" fill="#e9eef3"/>
+<circle cx="10.914" cy="56.657" r="1.2" fill="#5f6975"/>
+<polyline points="28,45 14.085,45" fill="none" stroke="#b4bdc5" stroke-width="2.2" stroke-miterlimit="10" stroke-linecap="round"/>
+<circle cx="14.085" cy="45" r="2.8" fill="#e9eef3"/>
+<circle cx="14.085" cy="45" r="1.2" fill="#5f6975"/>
+<polyline points="28,39 11.6,39 8.772,41.828" fill="none" stroke="#b4bdc5" stroke-width="2.2" stroke-miterlimit="10" stroke-linecap="round"/>
+<circle cx="8.772" cy="41.828" r="2.8" fill="#e9eef3"/>
+<circle cx="8.772" cy="41.828" r="1.2" fill="#5f6975"/>
+<polyline points="62,39 71.29,39 78.361,31.929" fill="none" stroke="#b4bdc5" stroke-width="2.2" stroke-miterlimit="10" stroke-linecap="round"/>
+<circle cx="78.361" cy="31.929" r="2.8" fill="#e9eef3"/>
+<circle cx="78.361" cy="31.929" r="1.2" fill="#5f6975"/>
+<polyline points="62,45 73.775,45 75.189,43.586" fill="none" stroke="#b4bdc5" stroke-width="2.2" stroke-miterlimit="10" stroke-linecap="round"/>
+<circle cx="75.189" cy="43.586" r="2.8" fill="#e9eef3"/>
+<circle cx="75.189" cy="43.586" r="1.2" fill="#5f6975"/>
+<polyline points="62,51 76.261,51 81.21,46.05" fill="none" stroke="#b4bdc5" stroke-width="2.2" stroke-miterlimit="10" stroke-linecap="round"/>
+<circle cx="81.21" cy="46.05" r="2.8" fill="#e9eef3"/>
+<circle cx="81.21" cy="46.05" r="1.2" fill="#5f6975"/>
+<rect x="67.49" y="24.215" width="4.5" height="2.6" fill="#b4bdc5"/>
+<rect x="18.951" y="30.165" width="4.5" height="2.6" fill="#b4bdc5"/>
+</g>
+</svg>
