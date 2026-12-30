@@ -28,6 +28,7 @@ func _ready() -> void:
 		_shown = load("res://world/world.tscn").instantiate()
 		_shown.style = style
 		add_child(_shown, false, INTERNAL_MODE_FRONT)
+		child_order_changed.connect(update_configuration_warnings)
 		return
 	if get_tree().current_scene == self:
 		get_node(^"/root/Game").play.call_deferred(scene_file_path)

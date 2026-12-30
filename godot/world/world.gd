@@ -122,3 +122,5 @@ func _set_weather() -> void:
 		w.emitting = w.visible
 		if w.visible:
 			w.amount_ratio = style.weather_amount * Quality.particles(Settings.quality)
+			# What rain lands on is drawn afresh from above as it moves along.
+			$Rain/Roof.visible = Settings.quality > Quality.LOW
