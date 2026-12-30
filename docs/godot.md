@@ -1,6 +1,6 @@
 # The Godot version
 
-`godot/` is the game on Godot 4.8, built the way Godot wants it: levels, pieces and screens are scenes, looks are resources, and levels are made in Godot's own editor. The web version in `src/` is where it came from and still works by itself.
+`godot/` is the game on Godot 4.8, built the way Godot wants it: levels, pieces and screens are scenes, the look is a resource, and levels are made in Godot's own editor. The web version in `src/` is where it came from and still works by itself.
 
 ## Run it
 
@@ -15,23 +15,39 @@ The very first import complains that the theme's fonts and icons can't be loaded
 
 WASD or the arrow keys, a gamepad, or a finger on the joystick roll the ball; the mouse or a drag turns the view. R goes back to the start, Esc pauses, F11 is fullscreen.
 
-Run from the project (not from an exported build) there are two more keys while playing: **Tab** steps through the styles, Shift+Tab back, and **T** opens the feel dials. Save there writes them to `ball/feel.tres`.
+Run from the project (not from an exported build), **T** opens the feel dials while playing. Save there writes them to `ball/feel.tres`.
 
 ## Making levels
 
-Open a scene in `levels/`, or make one with Project > Tools > New Level, which also adds it to the catalog. The level is shown in its style as you work, and F6 (Cmd+R on a Mac) plays it.
+Open a scene in `levels/`, or make one with Project > Tools > New Level, which also adds it to the catalog. The level is shown in its rain and light as you work, and F6 (Cmd+R on a Mac) plays it.
 
 - **Pieces** are the scenes in `pieces/`. Drag one in and set it up in the inspector; every setting has a tooltip or says what it is.
 - **Sizes**: drag the dots on a selected piece's sides. They move in half units, which keeps platforms on the grid their floors are welded on; for the same when moving pieces, turn on snapping (Y) and set it to 0.5 or 1. Hold Alt to size both sides at once.
 - **Moving platforms**: put a `mover` in and whatever should ride it under it, then draw its curve. Beans, tubes, rails and fences are drawn as curves too.
 - **Holes**: put a `hole` under the slab it goes through.
-- **Style**: the level's root has it ([styles.md](styles.md)).
-- **Its card**: the level select's picture is what the camera named `Picture` sees. Project > Tools > Take Level Pictures takes them all again; do it after changing a style.
+- **Its card**: the level select's picture is what the camera named `Picture` sees. Project > Tools > Take Level Pictures takes them all again; do it after changing the look.
 - `levels/catalog.tres` holds the names, the order and which levels are hidden.
 
 Units are the web version's ([levels.md](levels.md) "Units"): 1 along the ground is one grid cell, 1 up is one platform's thickness.
 
-To bring over a level made in the web version's editor, from the repo root: `godot --headless --path godot --script res://tools/import_web_levels.gd -- 05 n01`, with the names of its files in `src/levels/`. It replaces the scene of that name, changes made in Godot included, but keeps its style.
+To bring over a level made in the web version's editor, from the repo root: `godot --headless --path godot --script res://tools/import_web_levels.gd -- 05 n01`, with the names of its files in `src/levels/`. It replaces the scene of that name, changes made in Godot included.
+
+## Pieces the web version doesn't have
+
+All of them are in `levels/workshop/01_steelyard.tscn`, one after another.
+
+| Piece | |
+| --- | --- |
+| `obstacles/piston` | a plate that comes up out of the platform on a ram and sinks back flush. Several with different head starts make a wave |
+| `obstacles/pendulum` | a wheel swinging across the lane, which knocks the ball away |
+| `obstacles/turnstile` | gates round a post that the ball shoves its way through |
+| `obstacles/posts` | a field of slim posts to weave through |
+| `platforms/turntable` | a round platform that turns; what is put under it as a child turns with it |
+| `platforms/roller` | a drum turning under the ball, to steer against |
+| `platforms/balance_plate` | a round plate that leans whichever way the ball goes |
+| `platforms/drop_plate` | tiles that fall apart a moment after the ball is on them, and come back |
+| `rails/chute` | a half-pipe along a curve |
+| `platforms/slab`, Surface | Grating or Slats, instead of plates or glass |
 
 ## Where things are
 
@@ -44,20 +60,20 @@ To bring over a level made in the web version's editor, from the repo root: `god
 | `play/`, `menu/` | playing a level; the title and level select |
 | `ui/` | the theme, the smoked glass, the options |
 | `globals/` | `Game` goes from screen to screen, `Settings` remembers choices and best times (`user://oxare.cfg`) |
-| `styles/`, `world/` | how levels look: the styles, and the sky, sea, sun and weather they dress |
-| `art/` | materials, shaders, the SVG pictures on pieces |
+| `styles/`, `world/` | the look ([styles.md](styles.md)), and the sky, sea, sun and rain it dresses |
+| `art/` | materials and shaders |
 | `geometry/` | outlines, sweeps and meshes in code, nothing in it knows about the game |
 | `addons/level_tools/` | the size handles and the Tools menu entries |
 | `tools/`, `tests/` | the importer and the picture taker; the checks. Neither goes into a build |
 
-**A new piece** is a scene with a `@tool` script. It draws and collides from its settings in `_build()`, calls `Made.again(self)` from each setter, and hands everything it makes to `Made`, so none of it is saved into levels. `Model.shared()` keeps one mesh for all pieces set up alike. Paint it with `Paint`'s materials only, so that every style colours it.
+**A new piece** is a scene with a `@tool` script. It draws and collides from its settings in `_build()`, calls `Made.again(self)` from each setter, and hands everything it makes to `Made`, so none of it is saved into levels. `Model.shared()` keeps one mesh for all pieces set up alike. Paint it with `Paint`'s materials only, and build it so its shape says what it does ([styles.md](styles.md)).
 
 ## Physics
 
 Jolt at 120 steps a second, drawn in between by Godot's physics interpolation. Given the same 5 seconds of input the ball ends within 0.01 to 0.13 units of where the web version puts it, on every level.
 
 - **Friction and bounce**: the web version's engine averages a pair's values; Godot takes the lower friction and adds the bounces. The ball has friction 1, so every other body is given `(1 + friction) / 2`, and half its bounce.
-- **The floor is one body.** A level welds its still, level platforms into one mesh as it opens (`FloorMesh`), because separate ones make the ball hop at every seam. Edges only weld where their corners meet, hence the half-unit grid. [platforms.md](platforms.md) has the shape of edges and seams.
+- **The floor is one body.** A level welds its still, level platforms into one mesh as it opens (`FloorMesh`), because separate ones make the ball hop at every seam. Edges only weld where their corners meet, hence the half-unit grid. [platforms.md](platforms.md) has how floors and seams work. An open edge is finer here than in the web version: rounded over 0.16, dropping 0.12 (`Platform.LIP`, `LIP_DROP`), while a seam stays 0.45 wide, or the ball would hop on it.
 - **The ball steps last** (`process_physics_priority`), so what pieces did to it this step counts at once.
 - **What rides a mover** is its child, and the mover carries it with a tween in the physics step.
 - **Layers** are named in the project settings and in `Layers`.
@@ -72,7 +88,7 @@ Forward+, with four levels of quality in the options (`world/quality.gd`): resol
 godot --headless --path godot --fixed-fps 120 --script res://tests/run.gd
 ```
 
-They play every level's start, run each piece's physics, measure that every style can be read, and go through the screens from title to finish. After `--`, `part=1/4` runs a quarter, so four can run at once, and `only=tube` the cases whose name contains "tube". A fresh clone or a new `class_name` needs the import above first.
+They play every level's start, run each piece's physics, measure that the ball stands out, and go through the screens from title to finish. A script error anywhere fails them too. After `--`, `part=1/4` runs a quarter, so four can run at once, and `only=tube` the cases whose name contains "tube". A fresh clone or a new `class_name` needs the import above first.
 
 ## Export
 

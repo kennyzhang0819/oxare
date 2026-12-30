@@ -6,8 +6,9 @@ extends AnimatableBody3D
 enum Dips { BOTH_ENDS, NEAR_END, FAR_END }
 
 const _THICKNESS := 0.1
-const _POST := Vector3(0.36, 0.3, 0.8)
-const _POST_ROUND := 0.16
+const _POST := Vector3(0.22, 0.24, 1.2)
+# How wide a post is at its top, along the board.
+const _POST_TOP := 0.4
 const _STUB_R := 0.09
 const _STUB_LONG := _POST.x + 0.2
 const _STUB_IN := 0.03
@@ -71,13 +72,12 @@ func _build() -> void:
 	var axle := Vector3(0, height, 0)
 	Made.mesh(self, Model.shared("seesaw posts %s %s" % [size.x, height], _draw_posts))
 	for side: float in [1.0, -1.0]:
-		var post := _post(side)
-		Made.shape(self, Made.box(post.size, _POST_ROUND), Transform3D(Basis.IDENTITY, post.get_center()))
+		Made.shape(self, Made.hull(_post(side)))
 		Made.shape(self, Made.cylinder(_STUB_R, _STUB_LONG), Transform3D(Surf.ALONG_X, axle + _stub(side)))
 	board.top_level = false
 	board.transform = Transform3D(Basis(Vector3.RIGHT, clampf(deg_to_rad(tilt), turns.x, turns.y)), axle)
 	var solid := Vector3(size.x, _THICKNESS, size.y)
-	Made.mesh(board, Model.shared("seesaw %s" % size, func(m: Model) -> void: Plank.board(m, Vector3(size.x, size.y, _THICKNESS), Basis(Vector3.RIGHT, PI / 2))))
+	Made.mesh(board, Model.shared("seesaw %s" % size, Machined.slats.bind(Vector3(size.x, size.y, _THICKNESS), Basis(Vector3.RIGHT, PI / 2))))
 	Made.shape(board, Made.box(solid, _THICKNESS / 2 - 0.01))
 	_joint.position = axle
 	_joint.set_flag(HingeJoint3D.FLAG_USE_LIMIT, dips != Dips.BOTH_ENDS)
@@ -86,22 +86,32 @@ func _build() -> void:
 	_joint.set_param(HingeJoint3D.PARAM_LIMIT_UPPER, -turns.x)
 
 
-func _post(side: float) -> AABB:
-	var box := Vector3(_POST.x, height + _POST.y, _POST.z)
-	return AABB(Vector3(side * (size.x / 2 + box.x / 2 + 0.05), box.y / 2, 0) - box / 2, box)
+# A post from the side, z as x: a tall wedge standing on its wide end.
+func _post_outline() -> PackedVector2Array:
+	var h := height + _POST.y
+	return PackedVector2Array([Vector2(_POST.z / 2, 0), Vector2(_POST_TOP / 2, h), Vector2(-_POST_TOP / 2, h), Vector2(-_POST.z / 2, 0)])
+
+
+func _post_x(side: float) -> float:
+	return side * (size.x / 2 + _POST.x / 2 + 0.05)
+
+
+func _post(side: float) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for v in _post_outline():
+		for x: float in [-1.0, 1.0]:
+			out.push_back(Vector3(_post_x(side) + x * _POST.x / 2, v.y, v.x))
+	return out
 
 
 func _stub(side: float) -> Vector3:
 	return Vector3(side * (size.x / 2 + _STUB_LONG / 2 - _STUB_IN), 0, 0)
 
 
-# Rounded iron posts, a channel of light down the outside of each. The board is thinner than the axle, so the axle shows only
-# as a stub from each post into the board's edge.
+# A thin iron wedge at each side for the axle to turn in. The board is thinner than the axle, so the axle shows only as a
+# stub from each into the board's edge.
 func _draw_posts(m: Model) -> void:
 	for side: float in [1.0, -1.0]:
-		m.add(Surf.cylinder(_STUB_R, _STUB_LONG, 24), Paint.STEEL, Transform3D(Surf.ALONG_X, Vector3(0, height, 0) + _stub(side)))
-		var post := _post(side)
-		var at := post.get_center()
-		m.put(Surf.rounded_box(post.size, _POST_ROUND), Paint.IRON, at)
-		if post.size.y > 0.7:
-			Machined.channel(m, 0.16, post.size.y - 0.4, Transform3D(Basis(Vector3.UP, side * PI / 2), at + Vector3(side * (post.size.x / 2 + Paint.OFF / 2), 0, 0)))
+		m.add(Machined.blade(_post_outline(), _POST.x), Paint.IRON, Transform3D(Basis(Vector3.BACK, Vector3.UP, Vector3.LEFT), Vector3(_post_x(side), 0, 0)))
+		m.add(Surf.cylinder(_STUB_R, _STUB_LONG, 24), Paint.WHITE, Transform3D(Surf.ALONG_X, Vector3(0, height, 0) + _stub(side)))
+		m.add(Surf.band(_STUB_R + 0.05, _STUB_R + 0.02, _POST.x + 0.02, 32), Paint.LIGHT, Transform3D(Surf.ALONG_X, Vector3(_post_x(side), height, 0)))

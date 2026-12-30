@@ -2,7 +2,7 @@
 @abstract
 class_name SlidingPiece
 extends AnimatableBody3D
-# Something on a hidden track along its own x: the ball shoves it along and it slows by itself once let go. Its origin is
+# Something on a track along its own x, a slot in the deck with light in it: the ball shoves it along and it slows by itself once let go. Its origin is
 # the middle of the track, on the surface.
 
 const FEEL: Feel = preload("res://ball/feel.tres")
@@ -53,13 +53,14 @@ func _build() -> void:
 	block.top_level = false
 	block.transform = Transform3D(Basis.IDENTITY, Vector3(clampf(offset, -play(), play()), _lift(), 0))
 	_dress(block)
+	Made.mesh(self, Model.shared("track %s" % track, _draw_track), Transform3D.IDENTITY, false)
 	if Engine.is_editor_hint():
-		_draw_track()
+		_draw_ends()
 		return
 	block.mass = FEEL.slide_mass
 	# On a track along a world axis the other five ways are locked outright, which no push can bend.
 	var way := global_basis.x.abs()
-	if not get_parent() is Mover:
+	if not Mover.carries(self):
 		for axis: int in [0, 2]:
 			if way[axis] > 0.99999:
 				block.axis_lock_linear_x = axis != 0
@@ -77,12 +78,17 @@ func _build() -> void:
 	_slider.node_b = ^"../Block"
 
 
-# In the editor: the block's outline at both ends of its track, and the line between them.
-func _draw_track() -> void:
+func _draw_track(m: Model) -> void:
+	var flat := func(layer: int) -> Transform3D: return Transform3D(Surf.FLAT, Vector3(0, Paint.OFF + layer * Paint.LAYER, 0))
+	m.add(Surf.patch(Poly.round_rect(track, 0.2, 0.1)), Paint.BLACK, flat.call(0))
+	m.add(Surf.rect(track - 0.2, 0.03), Paint.LIGHT, flat.call(1))
+
+
+# In the editor: the block's outline at both ends of its track.
+func _draw_ends() -> void:
 	var size := _block_size()
 	for x: float in [-play(), play()]:
 		Made.mesh(self, Guide.box(size), Transform3D(Basis.IDENTITY, Vector3(x, size.y / 2 + 0.02, 0)), false)
-	Made.mesh(self, Guide.line(PackedVector3Array([Vector3(-play(), 0.05, 0), Vector3(play(), 0.05, 0)])), Transform3D.IDENTITY, false)
 
 
 @abstract func _block_size() -> Vector3

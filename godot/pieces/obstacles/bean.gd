@@ -1,8 +1,8 @@
 @tool
 class_name Bean
 extends Path3D
-# A steel capsule, striped round its middle, running along its curve: out and back, easing to rest at each end, or with the curve closed, round and
-# round. It knocks the ball away.
+# A capsule of black rubber ribs, lit in its gaps, running along its curve: out and back, easing to rest at each end, or
+# with the curve closed, round and round. It knocks the ball away.
 
 const RADIUS := 0.5
 # How far its underside floats over the curve.
@@ -97,26 +97,29 @@ func _build() -> void:
 
 
 func _draw(m: Model) -> void:
-	var belt := maxf(length / 2 - RADIUS - 0.05, 0.2)
-	m.add(_slice(-belt, belt), Paint.STRIPES_ROUND)
-	for side: float in [1.0, -1.0]:
-		m.add(_slice(minf(side * belt, side * (belt + 0.05)), maxf(side * belt, side * (belt + 0.05))), Paint.BLACK)
-	m.add(_slice(belt + 0.05, length / 2), Paint.STEEL)
-	m.add(_slice(-length / 2, -belt - 0.05), Paint.STEEL)
+	var gap := 0.075
+	m.add(_skin(-length / 2 + 0.05, length / 2 - 0.05, 0.05), Paint.WHITE)
+	# An even number of gaps, or one would be the middle rib's own.
+	var n := maxi(3, roundi((length - 0.1) / 0.27) | 1)
+	var pitch := (length + gap) / n
+	for k in n:
+		var y := -length / 2 + k * pitch
+		m.add(_skin(y, y + pitch - gap, 0), Paint.RUBBER)
+	for side: float in [-1.0, 1.0]:
+		m.put(Surf.tube_side(RADIUS - 0.035, 0.03, 48), Paint.LIGHT, Vector3(0, side * pitch / 2, 0))
 
 
-# Its skin between two heights.
-func _slice(y0: float, y1: float) -> Surf:
+# Its skin between two heights, `under` it by so much.
+func _skin(y0: float, y1: float, under: float) -> Surf:
 	var prof := PackedVector2Array()
 	for k in 17:
+		# Closer together toward the tips, where it turns fastest.
 		var y := lerpf(y0, y1, k / 16.0)
-		# Closer together toward a tip, where it turns fastest.
-		if absf(y0) > absf(y1) and is_equal_approx(absf(y0), length / 2):
-			y = lerpf(y0, y1, 1 - cos(k / 16.0 * PI / 2))
-		elif is_equal_approx(absf(y1), length / 2):
-			y = lerpf(y0, y1, sin(k / 16.0 * PI / 2))
+		if y0 <= -length / 2 + 0.06 or y1 >= length / 2 - 0.06:
+			y = lerpf(y0, y1, (1 - cos(k / 16.0 * PI)) / 2)
 		var past := maxf(0, absf(y) - (length / 2 - RADIUS))
-		prof.push_back(Vector2(sqrt(maxf(0, RADIUS * RADIUS - past * past)), y))
+		var r := RADIUS - under
+		prof.push_back(Vector2(sqrt(maxf(0, r * r - past * past)), y))
 	return Surf.revolve(prof, 48)
 
 

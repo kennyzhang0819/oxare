@@ -34,10 +34,19 @@ static func _sides(node: Node3D) -> Array[Dictionary]:
 			out.append({"of": &"size", "part": 0 if way.x else 1 if flat else 2, "way": way, "at": way * half + Vector3(0, top, 0), "paired": true})
 		if not flat:
 			out.append({"of": &"size", "part": 1, "way": Vector3.UP, "at": Vector3(0, node.size.y, 0), "paired": false})
-	if "height" in node:
-		out.append({"of": &"height", "part": -1, "way": Vector3.UP, "at": Vector3(0, node.height, 0), "paired": false})
-	if "rise" in node and node is Ramp:
-		out.append({"of": &"rise", "part": -1, "way": Vector3.UP, "at": Vector3(0, node.rise, -node.size.y / 2), "paired": false})
+	for key: StringName in [&"height", &"rise"]:
+		# A jump pad's rise is how far it throws, not a side of it.
+		if key in node and not node is JumpPad:
+			out.append({"of": key, "part": -1, "way": Vector3.UP, "at": Vector3(0, node.get(key), -node.size.y / 2 if node is Ramp else 0.0), "paired": false})
+	for key: StringName in [&"radius", &"reach", &"outer"]:
+		if key in node and node.get(key) is float and not node is Support:
+			out.append({"of": key, "part": -1, "way": Vector3.RIGHT, "at": Vector3(node.get(key), 0, 0), "paired": false})
+	if "length" in node:
+		var way := Vector3.BACK if node is Roller else Vector3.RIGHT
+		if node is Roller or node is Spinner:
+			out.append({"of": &"length", "part": -1, "way": way, "at": way * node.length / 2, "paired": false, "half": true})
+	if node is Pendulum:
+		out.append({"of": &"width", "part": -1, "way": Vector3.RIGHT, "at": Vector3(node.width / 2, 0, 0), "paired": false, "half": true})
 	return out
 
 
@@ -81,7 +90,7 @@ func _set_handle(gizmo: EditorNode3DGizmo, _id: int, _secondary: bool, camera: C
 	var both: bool = _side.paired and Input.is_key_pressed(KEY_ALT)
 	var was: Variant = _from[0]
 	var old: float = was if _side.part < 0 else was[_side.part]
-	var now := snappedf(old + pulled * (2 if both else 1), _STEP)
+	var now := snappedf(old + pulled * (2 if both or _side.get("half", false) else 1), _STEP)
 	if _side.of != &"rise":
 		now = maxf(now, _STEP)
 	if _side.part < 0:

@@ -1,7 +1,7 @@
 @tool
 class_name SlidingKicker
 extends SlidingPiece
-# A kicker on a track across the lane: shove it where it is needed. Its edges are white, with < > at its foot.
+# A kicker on a track across the lane: shove it where it is needed.
 
 ## Width, height and length of the slope.
 @export var size := Vector3(2.5, 1, 3):
@@ -16,9 +16,7 @@ extends SlidingPiece
 
 
 func _wedge() -> Wedge:
-	var w := Wedge.new(size, deck)
-	w.slides = true
-	return w
+	return Wedge.new(size, deck)
 
 
 func _block_size() -> Vector3:

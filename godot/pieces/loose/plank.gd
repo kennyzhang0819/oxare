@@ -95,22 +95,16 @@ func _build() -> void:
 	Made.shape(panel, Made.cylinder(THICKNESS / 2, size.x + 2 * _BARREL), Transform3D(Surf.ALONG_X, Vector3(0, -size.y / 2, 0)))
 
 
-# A tall steel panel with white corners, on a barrel through its base.
+# Steel slats between two black rails, on a barrel through its base.
 func _draw_panel(m: Model) -> void:
-	board(m, Vector3(size.x, size.y, THICKNESS), Basis.IDENTITY)
+	Machined.slats(m, Vector3(size.x, size.y, THICKNESS))
 	m.add(Surf.cylinder(THICKNESS / 2, size.x + 2 * _BARREL, 16), Paint.BLACK, Transform3D(Surf.ALONG_X, Vector3(0, -size.y / 2, 0)))
 
 
-# A steel board standing up in x and y, `turn`ed as it lies, with white corners on both faces.
-static func board(m: Model, size_of: Vector3, turn: Basis) -> void:
-	m.add(Surf.rounded_box((turn * size_of).abs(), size_of.z / 2 - 0.01, 4, 1), Paint.DECK_STEEL)
-	for yaw: float in [0.0, PI]:
-		var b := turn * Basis(Vector3.UP, yaw)
-		Machined.brackets(m, size_of.x, size_of.y, Transform3D(b, b * Vector3(0, 0, size_of.z / 2 + Paint.OFF)), 0.7)
-
-
-# An iron yoke at each side, or a bracket on the wall, cut through by a line of light near its top.
+# A slim iron fork at each side, or a bracket on the wall, with light in its slot.
 func _draw_mounts(m: Model) -> void:
 	for box in _mounts():
-		m.put(Surf.rounded_box(box.size, _MOUNT_ROUND, 2), Paint.IRON, box.get_center())
-		m.put(Surf.box(Vector3(box.size.x + 0.008, 0.028, box.size.z + 0.008)), Paint.LIGHT, box.get_center() + Vector3(0, box.size.y / 2 - 0.1, 0))
+		var one := Vector3(box.size.x * 0.36, box.size.y, box.size.z)
+		for x: float in [-1.0, 1.0]:
+			m.put(Surf.rounded_box(one, 0.03, 1), Paint.IRON, box.get_center() + Vector3(x * (box.size.x - one.x) / 2, 0, 0))
+		m.put(Surf.box(Vector3(0.03, box.size.y - 0.1, box.size.z - 0.1)), Paint.LIGHT, box.get_center())

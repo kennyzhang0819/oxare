@@ -89,7 +89,7 @@ hanging = true
 
 [node name="Slab9" parent="." unique_id=594677658 instance=ExtResource("4_xjahr")]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 4, 20, -16)
-glass = true
+surface = 1
 
 [node name="Hole" parent="Slab9" unique_id=130342272 instance=ExtResource("9_og0l3")]
 size = Vector2(3, 3)

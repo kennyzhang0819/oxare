@@ -1,7 +1,7 @@
 @tool
 class_name Barrel
 extends Prop
-# An iron drum, steel at both ends, with a white ring inside each.
+# Steel discs stacked on a thinner dark core.
 
 @export_range(0.2, 5, 0.05, "or_greater") var radius := 0.4:
 	set(v):
@@ -25,11 +25,13 @@ func _round() -> float:
 
 
 func _draw(m: Model) -> void:
-	var rr := _round()
-	var h := height
-	var end := minf(0.2, h * 0.2)
-	m.add(Surf.drum(radius, -h / 2, h / 2, rr), Paint.IRON)
+	var gap := 0.08
+	var n := maxi(2, roundi(height / 0.24))
+	var thick := (height + gap) / n - gap
+	for k in n:
+		var y := k * (thick + gap) - height / 2
+		m.add(Surf.drum(radius, y, y + thick, minf(0.03, thick / 3)), Paint.WHITE)
+	m.put(Surf.tube_side(radius * 0.7, height - thick, 32), Paint.BLACK, Vector3.ZERO)
 	for s: float in [-1.0, 1.0]:
-		m.put(Surf.disc(radius - rr, 48, s > 0), Paint.STEEL, Vector3(0, s * (h / 2 + Paint.OFF / 2), 0))
-		m.put(Surf.tube_side(radius + Paint.OFF, end - rr, 48), Paint.STEEL, Vector3(0, s * (h / 2 - (end + rr) / 2), 0))
-		m.put(Surf.tube_side(radius + Paint.OFF, 0.06, 48), Paint.WHITE, Vector3(0, s * (h / 2 - end - 0.09), 0))
+		var ring := Surf.ring(radius * 0.5, radius * 0.5 - 0.035, 48)
+		m.add(ring if s > 0 else ring.turned(), Paint.LIGHT, Transform3D(Surf.FLAT, Vector3(0, s * (height / 2 + Paint.OFF), 0)))

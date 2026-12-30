@@ -1,8 +1,9 @@
 @tool
 class_name Magnet
 extends AnimatableBody3D
-# A stack of steel fins on a black core, light burning between them, that pulls the ball toward its axis: full against it,
-# fading to nothing at its reach, which glows on whatever it stands on.
+# A drum split in two poles, one light and one dark, with light in the split and hoops of wire leaping from one to the
+# other. It pulls the ball toward its axis: full against it, fading to nothing at its reach, which glows on whatever it
+# stands on.
 
 const RADIUS := 1.0
 const HEIGHT := 1.0
@@ -48,11 +49,18 @@ static func _outline() -> PackedVector2Array:
 
 
 static func _draw(m: Model) -> void:
-	var fin := 0.09
-	var pitch := 0.19
-	m.put(Surf.tube_side(RADIUS - 0.14, HEIGHT - 0.1, 48), Paint.BLACK, Vector3(0, HEIGHT / 2, 0))
-	for k in 4:
-		m.add(Surf.drum(RADIUS, k * pitch, k * pitch + fin, 0.03), Paint.STEEL if k else Paint.BLACK)
-		m.put(Surf.cylinder(RADIUS - 0.12, 0.03, 48), Paint.LIGHT, Vector3(0, k * pitch + (pitch + fin) / 2, 0))
-	m.add(Surf.drum(RADIUS, 4 * pitch, HEIGHT, _HEAD), Paint.STEEL)
-	m.add(Surf.ring(0.62, 0.57), Paint.BLACK, Transform3D(Surf.FLAT, Vector3(0, HEIGHT + Paint.OFF, 0)))
+	var gap := 0.045
+	var bevel := 0.04
+	var half := PackedVector2Array()
+	for k in 41:
+		var v := Vector2.from_angle(lerpf(-PI / 2, PI / 2, k / 40.0)) * (RADIUS - bevel)
+		half.push_back(Vector2(maxf(v.x, gap + bevel), v.y))
+	for side in 2:
+		m.add(Surf.bar(half, HEIGHT - 2 * bevel, bevel, 2), Paint.IRON if side else Paint.WHITE, Transform3D(Basis(Vector3.UP, side * PI) * Surf.FLAT, Vector3(0, HEIGHT / 2, 0)))
+	m.put(Surf.box(Vector3(0.03, HEIGHT - 0.1, 2 * RADIUS - 0.26)), Paint.LIGHT, Vector3(0, HEIGHT / 2 - 0.02, 0))
+	for r: float in [0.26, 0.45, 0.64]:
+		var hoop: Array[Geo.Ring] = []
+		for k in 25:
+			var a := PI * k / 24
+			hoop.append(Geo.Ring.new(Vector3(-cos(a) * r, HEIGHT - 0.01 + sin(a) * r, 0), Vector3(sin(a), cos(a), 0)))
+		m.add(Surf.smooth(Geo.sweep_tube(hoop, 0.018, false, 8)), Paint.WHITE)

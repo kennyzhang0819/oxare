@@ -40,6 +40,58 @@ func _build() -> void:
 @abstract func _make() -> void
 
 
+# `rings` with so much of their length taken off each end.
+static func trimmed(rings: Array[Geo.Ring], first: float, last: float) -> Array[Geo.Ring]:
+	var at := _along(rings)
+	var out: Array[Geo.Ring] = []
+	if at[-1] <= first + last:
+		return out
+	out.append(_ring_at(rings, at, first))
+	for i in rings.size():
+		if at[i] > first and at[i] < at[-1] - last:
+			out.append(rings[i])
+	out.append(_ring_at(rings, at, at[-1] - last))
+	return out
+
+
+# Rings evenly spaced along the way, about `pitch` apart, the first and last `inset` from its ends.
+static func spots(rings: Array[Geo.Ring], pitch: float, inset := 0.0) -> Array[Geo.Ring]:
+	var at := _along(rings)
+	var long := at[-1] - 2 * inset
+	var out: Array[Geo.Ring] = []
+	if long <= 0:
+		return out
+	var n := maxi(1, roundi(long / pitch))
+	for k in n + 1:
+		out.append(_ring_at(rings, at, inset + long * k / n))
+	return out
+
+
+# The line running so far to the side of `rings` and so far over them.
+static func beside(rings: Array[Geo.Ring], side: float, over: float) -> Array[Geo.Ring]:
+	var sides := Geo.rail_sides(rings)
+	var out: Array[Geo.Ring] = []
+	for i in rings.size():
+		var q := rings[i]
+		var off := sides[i] * side + sides[i].cross(q.d) * over
+		out.append(Geo.Ring.new(q.c + off - q.d * (q.m.dot(off) / q.m.dot(q.d)), q.d, q.m))
+	return out
+
+
+# How far along the way each ring is.
+static func _along(rings: Array[Geo.Ring]) -> PackedFloat64Array:
+	var at := PackedFloat64Array([0.0])
+	for i in range(1, rings.size()):
+		at.push_back(at[i - 1] + rings[i].c.distance_to(rings[i - 1].c))
+	return at
+
+
+static func _ring_at(rings: Array[Geo.Ring], at: PackedFloat64Array, t: float) -> Geo.Ring:
+	var i := clampi(at.bsearch(t), 1, at.size() - 1)
+	var u := inverse_lerp(at[i - 1], at[i], t) if at[i] > at[i - 1] else 0.0
+	return Geo.Ring.new(rings[i - 1].c.lerp(rings[i].c, u), rings[i - 1].d.slerp(rings[i].d, u).normalized())
+
+
 # The curve with its start, its end or both turned straight down round a bend of radius `r` and `drop` deep.
 static func with_feet(of: Curve3D, start: bool, end: bool, drop: float, r: float, up := Vector3.ZERO) -> Curve3D:
 	var out := Curve3D.new()

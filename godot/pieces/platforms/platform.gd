@@ -3,12 +3,14 @@
 class_name Platform
 extends Node3D
 # A piece the ball rolls on. Its origin is on its top surface. Level and at rest, it is welded into the level's one floor
-# (FloorMesh); leaning or riding a Mover, it is a body of its own.
+# (FloorMesh); leaning or carried by something, it is a body of its own.
 
 const THICKNESS := 1.0
 # The rounded edge all round: how far in it starts, and how far it drops.
-const LIP := 0.45
-const LIP_DROP := 0.28
+const LIP := 0.16
+const LIP_DROP := 0.12
+# The steel frame round the deck, edge and all.
+const FRAME := 0.42
 
 # Its own body, when it has one: the ball can cling to the face it turns up.
 var body: AnimatableBody3D
@@ -20,7 +22,7 @@ func _ready() -> void:
 
 # Whether the level's floor carries the ball over it.
 func is_welded() -> bool:
-	return not get_parent() is Mover and is_level()
+	return is_level() and not Mover.carries(self)
 
 
 func is_level() -> bool:

@@ -267,7 +267,7 @@ func _make(p: Dictionary) -> Node3D:
 
 
 func _shape_slab(n: Slab, p: Dictionary) -> void:
-	n.glass = p.get("glass", false)
+	n.surface = Slab.Surface.GLASS if p.get("glass", false) else Slab.Surface.PLATES
 	n.twist = p.get("twist", 0.0)
 	n.curl = p.get("curl", 0.0)
 	var by := func(side: String, key: String) -> float: return p.get("shape", {}).get(side, {}).get(key, 0.0)

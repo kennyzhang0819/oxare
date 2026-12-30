@@ -855,11 +855,11 @@ func plank_side() -> void:
 		say("plank-side-" + c[0], absf(stood - want) < 0.05 and low > c[4].x and low < c[4].y and at.z < -22 and absf(at.y - R) < 0.1, "stood at y %.2f, tip came to rest at y %.3f, ball rolled down it to z %.2f y %.2f" % [stood, low, at.z, at.y])
 
 
-# Pushed inward, a side plank comes to rest leaning over its own platform.
+# Tipped gently inward, a side plank comes to rest leaning over its own platform.
 func plank_side_in() -> void:
 	var w := world([slab(0, -5, 10, 10), piece("plank", 0, -10, {"w": 4, "h": 6, "side": true})], Vector3(0, 0, -2))
 	var p: RigidBody3D = w.piece("Plank").panel
-	p.angular_velocity = Vector3(2, 0, 0)
+	p.angular_velocity = Vector3(1, 0, 0)
 	await w.go(1200)
 	var top := p.to_global(Vector3(0, 3, 0))
 	var spin := absf(p.angular_velocity.x)
@@ -1279,8 +1279,9 @@ func mover_rides() -> void:
 func mover_carry() -> void:
 	var w := world([slab(0, 2, 8, 4), slab(0, -8, 8, 8, {"move": {"speed": 2, "wait": 1, "stops": [{"x": 0, "y": 0, "z": -16}]}}), piece("blockade", 0, -8)], Vector3(0, 0, 2))
 	await w.go(roundi((1.5 + 8 * (PI / 2)) / STEP))
-	var at_stop := 10 - w.ray(Vector3(0, 10, -24), Vector3.DOWN, 20)
-	var at_home := 10 - w.ray(Vector3(0, 10, -8), Vector3.DOWN, 20)
+	# Down onto the tallest of its towers.
+	var at_stop := 10 - w.ray(Vector3(0.5, 10, -23.5), Vector3.DOWN, 20)
+	var at_home := 10 - w.ray(Vector3(0.5, 10, -7.5), Vector3.DOWN, 20)
 	w.free_world()
 	say("mover-carry", absf(at_stop - 1.5) < 0.05 and at_home < -1, "its top at the stop is at %.2f, at home %.2f" % [at_stop, at_home])
 

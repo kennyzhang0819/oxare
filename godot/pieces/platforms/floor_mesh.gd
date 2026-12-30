@@ -6,6 +6,8 @@ class_name FloorMesh
 const EPS := 1e-3
 # Where two platforms meet, the lip is only this deep; an open edge has the whole of it.
 const SEAM_DROP := 0.015
+# And this wide, or the ball would hop on it.
+const _SEAM := 0.45
 const _LIP := Platform.LIP
 const _DROP := Platform.LIP_DROP
 const _STEPS := 4
@@ -277,7 +279,8 @@ func _emit_rim(q: Patch, k: int, gaps: PackedFloat64Array, top_v: Callable, unde
 		rim.push_back(on)
 		seam.push_back(on and _shared(a, b))
 		var gap := gaps[i] if not gaps.is_empty() else INF
-		off.push_back(_LIP * clampf((gap - 0.02) / (2 * _LIP), 0.05, 1) if on else 0.0)
+		var lip := _SEAM if seam[i] else _LIP
+		off.push_back(lip * clampf((gap - 0.02) / (2 * lip), 0.05, 1) if on else 0.0)
 		dir.push_back(Vector2(b.x - a.x, b.z - a.z).normalized())
 	var inner := PackedVector3Array()
 	for i in n:

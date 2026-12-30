@@ -1,16 +1,16 @@
 shader_type spatial;
 
-// A platform's side wall in bands, alike either way up: black along the middle, a line of light either side of it, and the
-// lip. UV.y runs from the wall's foot to its head.
+// Between a platform's two plates: a black core with a line of light along its middle, and that light fading out along
+// the undersides of the plates. UV.y runs up the core from 0 to 1, and from there out from 2 to 1 under a plate.
 #include "bands.gdshaderinc"
 #include "style.gdshaderinc"
 
 void fragment() {
+	float under = step(1.0, UV.y) * (UV.y - 1.0);
 	float d = abs(UV.y - 0.5);
-	float w = fwidth(UV.y);
-	float core = band(d, -1.0, style_edge.x, w);
-	float glow = band(d, style_edge.x, style_edge.y, w);
-	ALBEDO = (style_recess.rgb * core + style_light.rgb * glow + style_grey.rgb * band(d, style_edge.y, style_edge.z, w) + style_rim.rgb * band(d, style_edge.z, 1.0, w)) * mix(1.0, 0.8, style_wet * (1.0 - glow));
-	EMISSION = style_light.rgb * (glow + core * style_edge.w) * style_glow;
-	ROUGHNESS = wet(0.5);
+	float line = band(d, -1.0, style_edge.x, fwidth(UV.y)) * (1.0 - step(1.0, UV.y));
+	float spill = UV.y > 1.0 ? under * under * under * 0.35 : 0.35 * exp(-d * 9.0);
+	ALBEDO = style_recess.rgb + style_light.rgb * line;
+	EMISSION = style_light.rgb * (line * style_glow + spill * style_edge.y);
+	ROUGHNESS = 0.6;
 }

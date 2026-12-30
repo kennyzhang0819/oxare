@@ -8,9 +8,9 @@ extends Resource
 @export_group("Platforms")
 ## The tiled top and underside.
 @export var deck := Color("7d828f")
-## The rounded lip round it.
-@export var rim := Color("5c616e")
-## The dark band along the side walls.
+## The steel frame round it.
+@export var rim := Color("8b909e")
+## The core between its plates.
 @export var recess := Color("111318")
 @export_range(0.1, 4, 0.05) var tile_size := 1.0
 ## Share of the tiles that are double width.
@@ -25,17 +25,16 @@ extends Resource
 ## Lights up the gaps.
 @export_range(0, 2, 0.05) var seam_glow := 0.0
 @export_range(0, 1, 0.05) var deck_roughness := 0.6
-## Up a side wall from its middle: where the dark band ends, where the light line ends, where the trim line ends.
-@export var wall_bands := Vector3(0.15, 0.18, 0.18)
-## Lights up the dark band itself.
-@export_range(0, 2, 0.05) var wall_glow := 0.0
+## Half the height of the line of light between a platform's plates.
+@export_range(0, 0.2, 0.005) var edge_line := 0.022
+## How far that light spills over what is round it.
+@export_range(0, 2, 0.05) var edge_spill := 0.5
 
 @export_group("Metals")
 ## The five everything standing on a platform is made of, from dark to light.
 @export var black := Color("121317")
 @export var iron := Color("33363f")
 @export var grey := Color("646a78")
-@export var steel := Color("a9afbd")
 @export var white := Color("e6e9f0")
 @export var glass := Color(0.62, 0.66, 0.8, 0.28)
 
@@ -111,11 +110,11 @@ func fingerprint() -> int:
 
 # Paints every piece. Surroundings.wear() does the sky and the rest.
 func paint() -> void:
-	for key: String in ["deck", "rim", "recess", "black", "iron", "grey", "steel", "white", "glass", "light", "ball", "ball_groove", "ball_light"]:
+	for key: String in ["deck", "rim", "recess", "black", "iron", "grey", "white", "glass", "light", "ball", "ball_groove", "ball_light"]:
 		RenderingServer.global_shader_parameter_set("style_" + key, (get(key) as Color).srgb_to_linear())
 	RenderingServer.global_shader_parameter_set(&"style_glow", glow)
 	RenderingServer.global_shader_parameter_set(&"style_ball_outline", ball_outline)
 	RenderingServer.global_shader_parameter_set(&"style_wet", wetness)
 	RenderingServer.global_shader_parameter_set(&"style_tile", Vector4(tile_size, tile_doubles, tile_contrast, tile_bevel))
 	RenderingServer.global_shader_parameter_set(&"style_seam", Vector4(seam_width, seam_darkness, seam_glow, deck_roughness))
-	RenderingServer.global_shader_parameter_set(&"style_edge", Vector4(wall_bands.x, wall_bands.y, wall_bands.z, wall_glow))
+	RenderingServer.global_shader_parameter_set(&"style_edge", Vector2(edge_line, edge_spill))

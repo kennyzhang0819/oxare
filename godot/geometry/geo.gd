@@ -194,6 +194,27 @@ static func sweep_tube(rings: Array[Ring], r: float, inward: bool, sides := 20) 
 	return out
 
 
+# A line of points, each so far to the side and so far up from a ring's centre, swept through `rings` as a strip. Its front
+# is on the left of the line as it is listed, looking along the sweep. The strip stays upright: its sides are level.
+static func sweep_strip(rings: Array[Ring], line: PackedVector2Array) -> Tris:
+	var out := Tris.new()
+	var side := rail_sides(rings)
+	var n := line.size()
+	for i in rings.size():
+		var ring := rings[i]
+		var up := side[i].cross(ring.d)
+		var md := ring.m.dot(ring.d)
+		for v in line:
+			var off := side[i] * v.x + up * v.y
+			out.pos.push_back(ring.c + off - ring.d * (ring.m.dot(off) / md))
+	for i in rings.size() - 1:
+		for j in n - 1:
+			var a := i * n + j
+			out.add_tri(a, a + n, a + 1)
+			out.add_tri(a + 1, a + n, a + n + 1)
+	return out
+
+
 # A thick-walled tube between two radii as convex blocks, one per ring pair per side. `r_in` must sit far enough out
 # that each block's flat inner face clears the bore.
 static func tube_wall_blocks(rings: Array[Ring], r_in: float, r_out: float, sides := 20) -> Array[PackedVector3Array]:

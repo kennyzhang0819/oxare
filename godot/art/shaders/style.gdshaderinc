@@ -6,7 +6,6 @@ global uniform vec4 style_recess;
 global uniform vec4 style_black;
 global uniform vec4 style_iron;
 global uniform vec4 style_grey;
-global uniform vec4 style_steel;
 global uniform vec4 style_white;
 global uniform vec4 style_glass;
 global uniform vec4 style_light;
@@ -14,17 +13,16 @@ global uniform vec4 style_light;
 global uniform vec4 style_tile;
 // Seam width, how dark it is, how much it glows, how rough the deck is.
 global uniform vec4 style_seam;
-// A wall's bands, up from its middle: where the dark ends, where the light ends, where the line ends, how much the dark glows.
-global uniform vec4 style_edge;
+// Half the height of the line of light in a platform's edge, and how far it spills.
+global uniform vec2 style_edge;
 global uniform float style_glow;
 global uniform float style_wet;
 
-// The metals from dark to light: 0 black, 1 iron, 2 grey, 3 steel, 4 white.
+// The metals from dark to light: 0 black, 1 iron, 2 grey, 3 white.
 vec3 metal(float tone) {
 	vec3 c = mix(style_black.rgb, style_iron.rgb, clamp(tone, 0.0, 1.0));
 	c = mix(c, style_grey.rgb, clamp(tone - 1.0, 0.0, 1.0));
-	c = mix(c, style_steel.rgb, clamp(tone - 2.0, 0.0, 1.0));
-	return mix(c, style_white.rgb, clamp(tone - 3.0, 0.0, 1.0));
+	return mix(c, style_white.rgb, clamp(tone - 2.0, 0.0, 1.0));
 }
 
 float wet(float roughness) {

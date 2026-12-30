@@ -127,10 +127,16 @@ title = "Neo"
 tag = "N"
 levels = Array[ExtResource("3_sd0ii")]([SubResource("Resource_glmr2")])
 
+[sub_resource type="Resource" id="Resource_steel"]
+script = ExtResource("3_sd0ii")
+title = "Steelyard"
+scene = "res://levels/workshop/01_steelyard.tscn"
+
 [sub_resource type="Resource" id="Resource_rnsaj"]
 script = ExtResource("2_3v4in")
 title = "Workshop"
 tag = "W"
+levels = Array[ExtResource("3_sd0ii")]([SubResource("Resource_steel")])
 
 [resource]
 script = ExtResource("1_gufqt")

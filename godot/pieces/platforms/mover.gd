@@ -16,6 +16,16 @@ var _homes := {}
 var _at := 0.0
 
 
+# Whether a node is under something that moves it about.
+static func carries(n: Node) -> bool:
+	var up := n.get_parent()
+	while up:
+		if up is Mover or up is Turntable:
+			return true
+		up = up.get_parent()
+	return false
+
+
 func _init() -> void:
 	if curve == null:
 		curve = Curve3D.new()

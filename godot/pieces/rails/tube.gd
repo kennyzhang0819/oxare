@@ -1,12 +1,16 @@
 @tool
 class_name Tube
 extends PathPiece
-# A glass tube the ball just fits, with a ring of rail round each mouth. Its curve is the line its floor runs along.
+# A round cage the ball just fits: slim bars through steel hoops, with a line of light along its floor and a double hoop
+# round each mouth. Its curve is the line its floor runs along.
 
 const RADIUS := 0.51
 const SIDES := 20
 const RING_T := 0.08
 const RING_R := RADIUS + RING_T
+const _BARS := 6
+const _BAR := 0.022
+const _HOOPS := 1.3
 
 var _line := PackedVector3Array()
 var _box: AABB
@@ -23,11 +27,7 @@ func _make() -> void:
 	Made.shape(body, solid)
 	for q: Geo.Ring in [rings[0], rings[-1]]:
 		Made.shape(body, Made.surface(Geo.torus(RING_R, RING_T, 16, 48, q.d)), Transform3D(Basis.IDENTITY, q.c))
-	Made.mesh(self, Model.drawn(func(m: Model) -> void: m.add(Surf.smooth(skin), Paint.TUBE_GLASS)))
-	Made.mesh(self, Model.drawn(func(m: Model) -> void:
-		for q: Geo.Ring in [rings[0], rings[-1]]:
-			m.frame = Transform3D(Basis.IDENTITY, q.c)
-			draw_ring(m, q.d)))
+	Made.mesh(self, Model.drawn(_draw.bind(rings)))
 	_line.clear()
 	for q in rings:
 		_line.push_back(q.c)
@@ -37,10 +37,26 @@ func _make() -> void:
 	_box = _box.grow(RADIUS)
 
 
-# A ring of rail with a light strip round its outside, its axis along `d`.
+func _draw(m: Model, rings: Array[Geo.Ring]) -> void:
+	var lines := Geo.sweep_tube(rings, RADIUS + _BAR, false, _BARS).pos
+	for j in _BARS:
+		var bar: Array[Geo.Ring] = []
+		for i in rings.size():
+			bar.append(Geo.Ring.new(lines[i * _BARS + j], rings[i].d, rings[i].m))
+		# The one its floor runs along is lit.
+		m.add(Surf.smooth(Geo.sweep_tube(bar, _BAR, false, 6)), Paint.LIGHT if 2 * j == _BARS else Paint.IRON)
+	for q in spots(rings, _HOOPS).slice(1, -1):
+		m.add(Surf.smooth(Geo.torus(RADIUS + 2 * _BAR, 0.034, 8, 32, q.d)), Paint.WHITE, Transform3D(Basis.IDENTITY, q.c))
+	for q: Geo.Ring in [rings[0], rings[-1]]:
+		m.frame = Transform3D(Basis.IDENTITY, q.c)
+		draw_ring(m, q.d)
+
+
+# Two steel hoops side by side with light between them, their axis along `d`.
 static func draw_ring(m: Model, d: Vector3) -> void:
-	m.add(Surf.smooth(Geo.torus(RING_R, RING_T, 16, 48, d)), Paint.STEEL)
-	m.add(Surf.smooth(Geo.torus(RING_R + RING_T * 0.85, 0.022, 6, 48, d)), Paint.LIGHT)
+	for s: float in [-1.0, 1.0]:
+		m.put(Surf.smooth(Geo.torus(RING_R, 0.05, 12, 48, d)), Paint.WHITE, d * s * 0.075)
+	m.add(Surf.smooth(Geo.torus(RING_R, 0.03, 6, 48, d)), Paint.LIGHT)
 
 
 # The way along the tube at a point in the world, or zero when that is outside its two mouths.

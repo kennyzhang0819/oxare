@@ -3,6 +3,9 @@ class_name Slab
 extends Platform
 # A rectangle of floor. Turned over on its side it is a wall, or a bank. A Hole put under it as a child cuts through it.
 
+# What its middle is made of. Whichever it is, the ball rolls on it alike.
+enum Surface { PLATES, GLASS, GRATING, SLATS }
+
 const _SIDE_STEP := 1.0
 
 ## Width (x) and length (z), in units.
@@ -10,10 +13,10 @@ const _SIDE_STEP := 1.0
 	set(v):
 		size = v.max(Vector2.ONE)
 		Made.again(self)
-## See-through, but as solid as the rest.
-@export var glass := false:
+## What the frame is filled with. Grating and slats are for a plain rectangle without holes; any other shape gets plates.
+@export var surface := Surface.PLATES:
 	set(v):
-		glass = v
+		surface = v
 		Made.again(self)
 ## Degrees it is wrung round along its length: level at its near end (+z), all of the turn at its far one.
 @export_range(-180, 180, 1, "suffix:°") var twist := 0.0:
@@ -125,6 +128,7 @@ func _cuts() -> Array[PackedVector2Array]:
 func _shaped() -> PlatformMesh:
 	var m := PlatformMesh.new(size.x, size.y)
 	m.cuts = _cuts()
+	m.open = FRAME if _is_open() else 0.0
 	if is_shaped():
 		m.outline = outline()
 	if twist:
@@ -134,14 +138,41 @@ func _shaped() -> PlatformMesh:
 	return m
 
 
+func _is_open() -> bool:
+	return surface in [Surface.GRATING, Surface.SLATS] and not is_bent() and not is_shaped() and _cuts().is_empty() and minf(size.x, size.y) > 2 * FRAME + 0.2
+
+
 func _wear(made: PlatformMesh) -> void:
-	if not glass:
+	if _is_open():
 		super(made)
+		Made.mesh(self, Model.shared("open slab %s %s" % [surface, size], _draw_open))
+	elif surface == Surface.GLASS:
+		var rest := PlatformMesh.PAINTS.duplicate()
+		rest.erase(PlatformMesh.FACE)
+		Made.mesh(self, made.mesh(rest))
+		Made.mesh(self, made.mesh({PlatformMesh.FACE: Paint.GLASS}), Transform3D.IDENTITY, false)
+	else:
+		super(made)
+
+
+# The frame's inside, and across it steel slats on two beams, or a grating of thin bars on edge.
+func _draw_open(m: Model) -> void:
+	var gap := size - 2 * Vector2(FRAME, FRAME)
+	m.add(Surf.wall(Poly.rect(gap.x, gap.y), THICKNESS, true), Paint.BLACK, Transform3D(Surf.FLAT, Vector3(0, -THICKNESS, 0)))
+	if surface == Surface.SLATS:
+		var n := maxi(1, roundi(gap.y / 0.7))
+		var pitch := gap.y / n
+		for k in n:
+			m.put(Surf.rounded_box(Vector3(gap.x, 0.16, pitch - 0.16), 0.03, 1), Paint.WHITE, Vector3(0, -0.08, -gap.y / 2 + (k + 0.5) * pitch))
+		for x: float in [-gap.x / 4, gap.x / 4]:
+			m.put(Surf.box(Vector3(0.16, 0.3, gap.y)), Paint.BLACK, Vector3(x, -0.32, 0))
 		return
-	var rest := PlatformMesh.PAINTS.duplicate()
-	rest.erase(PlatformMesh.FACE)
-	Made.mesh(self, made.mesh(rest))
-	Made.mesh(self, made.mesh({PlatformMesh.FACE: Paint.GLASS}), Transform3D.IDENTITY, false)
+	var bars := maxi(1, roundi(gap.x / 0.26))
+	for k in range(1, bars):
+		m.put(Surf.box(Vector3(0.05, 0.26, gap.y)), Paint.GREY, Vector3(-gap.x / 2 + k * gap.x / bars, -0.13, 0))
+	var ties := maxi(1, roundi(gap.y / 1.5))
+	for k in range(1, ties):
+		m.put(Surf.box(Vector3(gap.x, 0.14, 0.05)), Paint.GREY, Vector3(0, -0.075, -gap.y / 2 + k * gap.y / ties))
 
 
 func _solidify(made: PlatformMesh) -> void:

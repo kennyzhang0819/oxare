@@ -400,7 +400,7 @@ style_deck={
 }
 style_rim={
 "type": "color",
-"value": Color(0.10702, 0.11954, 0.15593, 1)
+"value": Color(0.25818, 0.27889, 0.34191, 1)
 }
 style_recess={
 "type": "color",
@@ -417,10 +417,6 @@ style_iron={
 style_grey={
 "type": "color",
 "value": Color(0.12744, 0.14413, 0.18782, 1)
-}
-style_steel={
-"type": "color",
-"value": Color(0.39676, 0.42869, 0.50888, 1)
 }
 style_white={
 "type": "color",
@@ -455,8 +451,8 @@ style_seam={
 "value": Vector4(0.022, 0.6, 0, 0.6)
 }
 style_edge={
-"type": "vec4",
-"value": Vector4(0.15, 0.18, 0.18, 0)
+"type": "vec2",
+"value": Vector2(0.022, 0.5)
 }
 style_glow={
 "type": "float",

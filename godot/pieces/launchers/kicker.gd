@@ -1,7 +1,7 @@
 @tool
 class_name Kicker
 extends AnimatableBody3D
-# An iron wedge the ball runs up, toward its far side (-z), and flies off.
+# A ramp of upright steel ribs the ball runs up, toward its far side (-z), and flies off.
 
 ## Width, height and length of the slope.
 @export var size := Vector3(2.5, 1, 3):

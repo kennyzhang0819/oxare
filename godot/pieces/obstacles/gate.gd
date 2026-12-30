@@ -1,7 +1,7 @@
 @tool
 class_name Gate
 extends AnimatableBody3D
-# Two iron arches over a lane with a rail between them, and a heavy cube hung from the rail on a chain. Its origin is on
+# Two arches of paired iron blades over a lane with a rail between them, and a heavy cube hung from the rail on a chain. Its origin is on
 # the platform's surface, midway between the arches; the lane runs along z.
 
 const _CORNER := 0.6
@@ -71,11 +71,6 @@ func _build() -> void:
 	_hang()
 
 
-# Where a leg's own pillar frame stands.
-func _leg(side: float, z: float) -> Transform3D:
-	return Transform3D(Basis(Vector3.UP, side * PI / 2), Vector3(side * (size.x / 2 + _GAP + PillarParts.DEPTH / 2), 0, z))
-
-
 # Each part hangs from the one above by a joint that bends any way but never twists, so the links stay crossed. The top
 # one's also slides along the rail, stopped a link's width short of each arch.
 func _hang() -> void:
@@ -133,30 +128,16 @@ func _strip(inset: float) -> Array[PackedVector2Array]:
 	return [outer, inner]
 
 
-func _leg_top() -> float:
-	return height - PillarParts.DEPTH - _CORNER + 0.4
-
-
 func _draw(m: Model) -> void:
-	var w := PillarParts.WIDTH
-	var d := PillarParts.DEPTH
-	var strip := _strip(_ROUND)
+	var strip := _strip(0)
 	var outline := strip[0].duplicate()
 	for i in range(strip[1].size() - 1, -1, -1):
 		outline.push_back(strip[1][i])
-	var arch := Surf.bar(outline, w - 2 * _ROUND, _ROUND)
-	var across := size.x + 2 * (_GAP - _CORNER) - 0.4
+	var across := size.x + 2 * (_GAP - _CORNER)
 	for z: float in [size.y / 2, -size.y / 2]:
-		m.frame = Transform3D(Basis.IDENTITY, Vector3(0, 0, z))
-		m.add(arch, Paint.IRON)
-		for yaw: float in [0.0, PI]:
-			var b := Basis(Vector3.UP, yaw)
-			Machined.channel(m, across, 0.2, Transform3D(b, b * Vector3(0, 0, w / 2 + Paint.OFF / 2) + Vector3(0, height - d / 2, 0)))
-		for side: float in [1.0, -1.0]:
-			m.frame = _leg(side, z)
-			PillarParts.draw_trim(m, -Platform.THICKNESS / 2 + d / 2 + _BEND, _leg_top())
-	m.frame = Transform3D.IDENTITY
-	m.add(Surf.cylinder(Rails.RADIUS, size.y, 24), Paint.STEEL, Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(0, _rail_y(), 0)))
+		PillarParts.pair(m, outline, Transform3D(Basis(Vector3.UP, PI / 2), Vector3(0, 0, z)))
+		m.put(Surf.box(Vector3(across, 0.04, 0.04)), Paint.LIGHT, Vector3(0, height - PillarParts.DEPTH / 2, z))
+	m.add(Surf.cylinder(Rails.RADIUS, size.y, 24), Paint.WHITE, Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(0, _rail_y(), 0)))
 
 
 static func _draw_link(m: Model) -> void:
@@ -168,4 +149,4 @@ static func _draw_link(m: Model) -> void:
 		rings.append(Geo.Ring.new(Vector3(_LINK_R * cos(a), _LINK_R * sin(a) + _LINK_LONG * (1 if k <= 32 else -1), 0), d))
 		if k == 32 or k == 64:
 			rings.append(Geo.Ring.new(Vector3(_LINK_R * cos(a), -rings[-1].c.y, 0), d))
-	m.add(Surf.smooth(Geo.sweep_tube(rings, _LINK_T, false, 10)), Paint.STEEL)
+	m.add(Surf.smooth(Geo.sweep_tube(rings, _LINK_T, false, 10)), Paint.WHITE)

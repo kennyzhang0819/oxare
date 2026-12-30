@@ -1,44 +1,34 @@
 @tool
 class_name Bumper
 extends AnimatableBody3D
-# A steel drum with a striped rubber band that throws the ball straight back off its side.
+# A thick rubber tyre held round a steel pin that throws the ball straight back off its side.
 
 const RADIUS := 1.0
 const HEIGHT := 1.0
 const FEEL: Feel = preload("res://ball/feel.tres")
+const _TYRE := 0.33
+const _MIDDLE := 0.5
+
+var _tyre: MeshInstance3D
+var _squash: Tween
 
 @onready var _sparks: GPUParticles3D = $Sparks
 
 
 func _ready() -> void:
 	Made.mesh(self, Model.shared("bumper", _draw))
-	var bands := _bands()
-	var all := bands[0]
-	for b in bands.slice(1):
-		all.append_array(b.slice(1))
-	Made.shape(self, Made.surface(Geo.revolve(all, 48)))
-
-
-# Its outline as [radius, y] in the four bands it is painted in: base, rubber, rim, flat top.
-static func _bands() -> Array[PackedVector2Array]:
-	var inner := RADIUS - 0.08
-	var rubber := PackedVector2Array()
-	for k in 11:
-		var a := -PI / 2 + PI * k / 10
-		rubber.push_back(Vector2(inner + (RADIUS - inner) * cos(a), 0.43 + 0.19 * sin(a)))
-	var rim := PackedVector2Array()
-	for k in 9:
-		var a := (PI / 2) * k / 8
-		rim.push_back(Vector2(inner - 0.16 + 0.16 * cos(a), 0.62 + (HEIGHT - 0.62) * sin(a)))
-	return [PackedVector2Array([Vector2(inner - 0.02, 0), Vector2(inner, 0.24)]), rubber, rim, PackedVector2Array([rim[-1], Vector2(0, HEIGHT)])]
+	_tyre = Made.mesh(self, Model.shared("bumper tyre", func(m: Model) -> void: m.add(Surf.smooth(Geo.torus(RADIUS - _TYRE, _TYRE, 24, 64)), Paint.RUBBER)), Transform3D(Basis.IDENTITY, Vector3(0, _MIDDLE, 0)))
+	Made.shape(self, Made.hull(Geo.torus(RADIUS - _TYRE, _TYRE, 16, 48).pos), Transform3D(Basis.IDENTITY, Vector3(0, _MIDDLE, 0)))
+	Made.shape(self, Made.cylinder(0.3, HEIGHT + 0.08), Transform3D(Basis.IDENTITY, Vector3(0, (HEIGHT + 0.08) / 2, 0)))
 
 
 static func _draw(m: Model) -> void:
-	var bands := _bands()
-	var paints: Array[Material] = [Paint.BLACK, Paint.STRIPES_ROUND, Paint.STEEL, Paint.STEEL]
-	for i in bands.size():
-		m.add(Surf.revolve(bands[i], 48), paints[i])
-	m.add(Surf.ring(0.52, 0.47), Paint.BLACK, Transform3D(Surf.FLAT, Vector3(0, HEIGHT + Paint.OFF, 0)))
+	m.add(Surf.drum(0.46, 0, 0.06, 0.02), Paint.BLACK)
+	m.add(Surf.cylinder(0.15, HEIGHT, 32), Paint.WHITE, Transform3D(Basis.IDENTITY, Vector3(0, HEIGHT / 2, 0)))
+	m.add(Surf.drum(0.3, HEIGHT, HEIGHT + 0.08, 0.025), Paint.WHITE)
+	m.put(Surf.smooth(Geo.torus(RADIUS - 2 * _TYRE - 0.01, 0.022, 8, 48)), Paint.LIGHT, Vector3(0, _MIDDLE, 0))
+	for k in 3:
+		m.add(Surf.cylinder(0.035, RADIUS - _TYRE, 10), Paint.WHITE, Transform3D(Basis(Vector3.UP, k * TAU / 3) * Surf.ALONG_X, Basis(Vector3.UP, k * TAU / 3) * Vector3((RADIUS - _TYRE) / 2, 0, 0) + Vector3(0, _MIDDLE, 0)))
 
 
 func struck_by(ball: Ball) -> void:
@@ -47,5 +37,10 @@ func struck_by(ball: Ball) -> void:
 		return
 	var out := (global_basis * Vector3(at.x, 0, at.z)).normalized()
 	if ball.throw(out, Vector3.ZERO, FEEL.bumper_bounce, FEEL.bumper_kick):
-		_sparks.global_transform = Transform3D(Basis.looking_at(out, global_basis.y), global_position + out * RADIUS + global_basis.y * 0.43)
+		_sparks.global_transform = Transform3D(Basis.looking_at(out, global_basis.y), global_position + out * RADIUS + global_basis.y * _MIDDLE)
 		_sparks.restart()
+		if _squash:
+			_squash.kill()
+		_tyre.scale = Vector3(1.1, 0.8, 1.1)
+		_squash = create_tween()
+		_squash.tween_property(_tyre, ^"scale", Vector3.ONE, 0.45).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)

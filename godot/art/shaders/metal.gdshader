@@ -1,15 +1,13 @@
 shader_type spatial;
 
-// One of the five metals, brushed along the level.
+// One of the four metals, brushed along the level.
 #include "bands.gdshaderinc"
 #include "style.gdshaderinc"
 
-uniform float tone : hint_range(0.0, 4.0) = 3.0;
+uniform float tone : hint_range(0.0, 3.0) = 3.0;
 uniform float brushed : hint_range(0.0, 1.0) = 0.6;
 uniform float roughness : hint_range(0.0, 1.0) = 0.5;
 uniform float metallic : hint_range(0.0, 1.0) = 0.35;
-// White marks shine a little by themselves, or they would be lost in the dark.
-uniform float shine : hint_range(0.0, 2.0) = 0.0;
 
 varying vec3 local;
 varying float top;
@@ -27,7 +25,6 @@ void fragment() {
 	float grain = (noise(at) * 0.6 + noise(at * vec2(2.3, 2.7)) * 0.4 - 0.5) * brushed * seen;
 	vec3 color = metal(tone);
 	ALBEDO = color * (1.0 + 0.28 * grain) * mix(1.0, 0.8, style_wet);
-	EMISSION = color * shine;
 	ROUGHNESS = clamp(wet(roughness) + 0.22 * grain, 0.05, 1.0);
 	METALLIC = metallic;
 }

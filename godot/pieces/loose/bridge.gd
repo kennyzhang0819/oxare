@@ -101,9 +101,12 @@ func _draw_ends(m: Model, hinges: PackedVector3Array) -> void:
 			m.put(Surf.rounded_box(_LUG, _LUG_ROUND, 2), Paint.BLACK, _lug(hinges[-i], i, x))
 
 
-# A steel slat with a white mark at each end.
+# Two steel bars on a pair of black cables.
 func _draw_plank(m: Model, plank: Vector3, link: float) -> void:
-	m.add(Surf.rounded_box(plank, 0.04, 2, 1), Paint.DECK_STEEL)
-	for x: float in [1.0, -1.0]:
-		m.add(Surf.rect(0.09, plank.z - 0.24), Paint.WHITE, Transform3D(Surf.FLAT, Vector3(x * (plank.x / 2 - 0.16), plank.y / 2 + Paint.OFF, 0)))
+	var gap := 0.07
+	var bar := Vector3(plank.x, plank.y, (plank.z - gap) / 2)
+	for z: float in [-1.0, 1.0]:
+		m.put(Surf.rounded_box(bar, 0.03, 1), Paint.WHITE, Vector3(0, 0, z * (bar.z + gap) / 2))
+	for x: float in [-1.0, 1.0]:
+		m.add(Surf.cylinder(0.045, link, 12), Paint.BLACK, Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(x * (plank.x / 2 - _LUG_AT.x), 0, 0)))
 	m.add(Surf.cylinder(_BARREL_R, size.x - 2 * _BARREL_IN, 24), Paint.BLACK, Transform3D(Surf.ALONG_X, Vector3(0, 0, link / 2)))

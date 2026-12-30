@@ -7,7 +7,7 @@ shader_type spatial;
 #include "style.gdshaderinc"
 
 // Whose deck it is: a platform's, or in one of the metals a block's or a board's.
-uniform float tone : hint_range(-1.0, 4.0) = -1.0;
+uniform float tone : hint_range(-1.0, 3.0) = -1.0;
 
 const float SHADES = 5.0;
 

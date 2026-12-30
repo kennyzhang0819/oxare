@@ -181,6 +181,102 @@ static func drum(r: float, y0: float, y1: float, rim := 0.05, sides := 48) -> Su
 	return out
 
 
+# A flat-sided hoop about the y axis: between two radii, `h` high, its middle at the origin.
+static func band(outer: float, inner: float, h: float, sides := 48) -> Surf:
+	var out := tube_side(outer, h, sides)
+	out.append(tube_side(inner, h, sides).turned())
+	var face := ring(outer, inner, sides)
+	out.append(face, Transform3D(FLAT, Vector3(0, h / 2, 0)))
+	out.append(face.turned(), Transform3D(FLAT, Vector3(0, -h / 2, 0)))
+	return out
+
+
+# A square column standing at the origin, `side` across, wrung round by `turn` on its way up.
+static func twisted(side: float, h: float, turn: float, steps := 28) -> Surf:
+	var out := Surf.new()
+	var r := side / sqrt(2.0)
+	for k in 4:
+		for i in steps + 1:
+			var t := float(i) / steps
+			var a := k * PI / 2 + PI / 4 + turn * t
+			var p := Vector3(sin(a) * r, h * t, cos(a) * r)
+			var q := Vector3(sin(a + PI / 2) * r, h * t, cos(a + PI / 2) * r)
+			# Square to its own edge and to the way each of its ends climbs.
+			for v: Vector3 in [p, q]:
+				var climb := Vector3(v.z, 0, -v.x) * turn / h + Vector3.UP
+				out.vert(v, climb.cross(q - p).normalized() * -1.0, Vector2(0 if v == p else 1, 1 - t))
+		var first := k * 2 * (steps + 1)
+		for i in steps:
+			var a := first + 2 * i
+			out.quad(a + 2, a + 3, a + 1, a)
+	for up: bool in [true, false]:
+		var cap := PackedVector2Array()
+		for k in 4:
+			var a := k * PI / 2 + PI / 4 + (turn if up else 0.0)
+			cap.push_back(Vector2(sin(a), -cos(a)) * r)
+		var face := patch(cap)
+		out.append(face if up else face.turned(), Transform3D(FLAT, Vector3(0, h if up else 0.0, 0)))
+	return out
+
+
+# A box about the origin with its eight corners sliced off, `cut` along each edge.
+static func cut_box(size: Vector3, cut: float) -> Surf:
+	var out := Surf.new()
+	for f in _FACES:
+		var n: Vector3 = f[0]
+		var u: Vector3 = f[1]
+		var d: Vector3 = f[2]
+		var hu := absf(u.dot(size)) / 2
+		var hd := absf(d.dot(size)) / 2
+		var pts: Array[int] = []
+		for q: Vector2 in [Vector2(cut - hu, -hd), Vector2(hu - cut, -hd), Vector2(hu, cut - hd), Vector2(hu, hd - cut), Vector2(hu - cut, hd), Vector2(cut - hu, hd), Vector2(-hu, hd - cut), Vector2(-hu, cut - hd)]:
+			pts.append(out.vert(n * absf(n.dot(size)) / 2 + u * q.x + d * q.y, n))
+		for i in range(1, 7):
+			out.tri(pts[0], pts[i], pts[i + 1])
+	return out
+
+
+# The eight slices themselves, as faces.
+static func cut_corners(size: Vector3, cut: float) -> Surf:
+	var out := Surf.new()
+	for x: float in [-1.0, 1.0]:
+		for y: float in [-1.0, 1.0]:
+			for z: float in [-1.0, 1.0]:
+				var s := Vector3(x, y, z)
+				var v := s * size / 2
+				var n := s.normalized()
+				var a := out.vert(v - Vector3(x * cut, 0, 0), n)
+				var b := out.vert(v - Vector3(0, y * cut, 0), n)
+				var c := out.vert(v - Vector3(0, 0, z * cut), n)
+				if x * y * z > 0:
+					out.tri(a, c, b)
+				else:
+					out.tri(a, b, c)
+	return out
+
+
+# The strip between two loops of as many points each, facing up or out.
+static func between(outer: PackedVector3Array, inner: PackedVector3Array) -> Surf:
+	var out := Surf.new()
+	var n := outer.size()
+	for i in n:
+		var along := outer[(i + 1) % n] - outer[(i + n - 1) % n]
+		var up := along.cross(inner[i] - outer[i]).normalized()
+		if up.y < -1e-4:
+			up = -up
+		out.vert(outer[i], up)
+		out.vert(inner[i], up)
+	for i in n:
+		var a := 2 * i
+		var b := 2 * ((i + 1) % n)
+		var facing := (out.pos[b] - out.pos[a]).cross(out.pos[b + 1] - out.pos[a]).dot(out.normal[a])
+		if facing < 0:
+			out.quad(a, b, b + 1, a + 1)
+		else:
+			out.quad(a, a + 1, b + 1, b)
+	return out
+
+
 # A ball, or with `dome` its top half; `squash` flattens it upright.
 static func ball(r: float, around := 48, down := 24, dome := false, squash := 1.0) -> Surf:
 	var out := Surf.new()

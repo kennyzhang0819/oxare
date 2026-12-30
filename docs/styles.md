@@ -1,32 +1,31 @@
-# Styles
+# The look
 
-A style is how a level looks: the colours of its platforms, pieces, lights and ball, and the sky, sun, sea, haze and
-weather round it. Each is one file in `styles/`, of the resource `Style` (`styles/style.gd`), and every value in it has a
-tooltip in the inspector. Changing one while a scene is open shows at once.
+One look for the whole game: a grey, rainy sky over plain metal. It is kept in one file, `styles/rain.tres`, a resource of the type `Style` (`styles/style.gd`) with every colour, light and weather setting in it, each with a tooltip in the inspector. Turning one while a level is open in the editor shows at once.
 
-- **Platforms**: the tiled deck, the rounded rim, the dark band along the side walls, and the pattern: how big the tiles
-  are, how much they differ, whether there are gaps between them and whether those glow.
-- **Pieces**: four neutrals from `body` (light) to `dark`. Every piece is painted in these and nothing else, so a style
-  can't leave one looking out of place.
-- **Lights**: four colours that mean something. `light` stays put, `loose` moves or can be shoved, `launch` throws the
-  ball on purpose, `danger` pulls it or knocks it about. Keep the four easy to tell apart.
-- **Sky, Sun, Air, Sea, Weather**: the world. `haze` is what distance fades to and where the sea meets the sky.
+## Pieces
 
-## Making one
+Plain shapes in four metals, from dark to light: **black, iron, grey, white**. The world and the decks are grey, so pieces are mostly white and black. No colour, and nothing painted on: no stripes, arrows or marked corners. A piece is put together from thin plates, bars and hoops with dark gaps between them, dark below and lighter on top, and at most one line of light.
 
-Duplicate a file in `styles/`, rename it and change its `title`. Things worth checking:
+What a piece does is told by how it is built, so a new one needs the right build:
 
-- The ball against the deck and against the sky, in sun and in shade. `ball_outline` lights its edge in a dark world.
-- A crate, a bumper and a kicker side by side: loose, danger and launch must not be mistaken for one another.
-- Platforms far off: with too much haze the way ahead can't be read.
+| Built as | Means | Pieces |
+| --- | --- | --- |
+| Round black rubber | it hits back | bumper, spinner, bean, pendulum |
+| Light running along it | it sends the ball that way | kicker, jump pad, treadmill |
+| Open: a cage, slats, a stack | it is loose, the ball can move it | crate, cube, barrel, planks, boards, seesaw, turnstile, stool |
+| A lit slot in the deck | what stands on it slides along it | stool, sliding kicker |
+| Closed or bolted down | it stays put | blockade, barrier, pillar, column, block, posts |
+
+A platform is two thin plates, one over the other, with a black core set back between them and a line of light round that.
+
+The ball is the lightest thing in view, with a black band and a line of light round it so its roll can be read. A check measures that it stands out from the deck.
+
+## Drawing a piece
+
+Paint with the materials in `art/paint.gd` only. `Machined` (`pieces/machined.gd`) has what they share: a cage round a dark core, plates side by side, a slatted board, a blade cut from plate, a thin rod. `Surf` has the shapes.
+
+`metal.gdshader` is brushed metal in any of the tones, `light.gdshader` a steady line of light and `run.gdshader` one with a pulse running along it.
 
 ## How it works
 
-`Style.paint()` sets one palette for every shader at once (`style_*` under `[shader_globals]` in `project.godot`,
-declared in `art/shaders/style.gdshaderinc`), so no material holds a colour of its own and nothing is rebuilt.
-`Surroundings.wear()` (`world/world.gd`) does the rest. Godot does not convert global shader colours to linear light, so
-`paint()` does. What can't read the palette on the GPU, such as a decal, joins the group `styled` and is told by
-`restyle()`.
-
-The pictures in `art/textures/` are drawn in four greys, which stand for the four neutrals; where a picture's `_glow`
-twin is lit, it takes one of the four light colours.
+`Style.paint()` sets one palette for every shader at once (`style_*` under `[shader_globals]` in `project.godot`, declared in `art/shaders/style.gdshaderinc`), so no material holds a colour of its own. `Surroundings.wear()` (`world/world.gd`) does the sky, sea, light and rain. Godot does not convert global shader colours to linear light, so `paint()` does.

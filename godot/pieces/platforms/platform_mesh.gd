@@ -1,14 +1,18 @@
 class_name PlatformMesh
-# A platform as it is drawn: tiled top and underside, rounded lips, the thin border inside them, and the walls between.
-# Built as a flat strip, x along its length and z across, then bent. Set what it needs, then build(). docs/platforms.md.
+# A platform as it is drawn: two thin steel plates, framing the deck above and below, and between them a black core set
+# back from their edges with light in it. Built as a flat strip, x along its length and z across, then bent. Set what it needs, then build(). docs/platforms.md.
 
 # What each group of triangles is; a mesh has one surface per kind it uses.
 enum { FACE, WALL, LIP, BORDER }
-const PAINTS := {FACE: Paint.DECK, WALL: Paint.EDGE, LIP: Paint.RIM, BORDER: Paint.GREY}
+const PAINTS := {FACE: Paint.DECK, WALL: Paint.EDGE, LIP: Paint.RIM, BORDER: Paint.RIM}
 
-const _CORNER_STEPS := 4
+const _CORNER_STEPS := 5
 const _LIP_STEPS := 4
-const _BORDER_W := 0.04
+# How rounded its corners are, seen from above.
+const _ROUND := 0.5
+# How thick each plate is, and how far back the core between them is.
+const _PLATE := 0.21
+const _CORE_IN := 0.4
 
 # Lays it along a curve's centre line.
 var strip: CurveStrip
@@ -21,8 +25,8 @@ var deform := Callable()
 var cuts: Array[PackedVector2Array] = []
 # Replaces the rectangle; clockwise from above.
 var outline := PackedVector2Array()
-# Leaves out the faces, for a treadmill.
-var open := false
+# Leaves its middle open from this far in; 0 leaves nothing out.
+var open := 0.0
 
 var pos := PackedVector3Array()
 var uv := PackedVector2Array()
@@ -39,7 +43,9 @@ var _step := 2.0
 var _half := 0.0
 var _b := 0.0
 var _g := 0.0
-var _re := 0.0
+var _r := 0.0
+# How far in from the edge each point under a plate is, as a share of the way to the core.
+var _under := PackedFloat32Array()
 
 
 # One loop of the outline, solid on its right, with what each of its corners needs to be rounded at any inset.
@@ -84,8 +90,9 @@ func build() -> PlatformMesh:
 	_half = _length / 2
 	_step = 0.5 if fine else 1.0 if strip or rise.is_valid() else 2.0
 	_b = maxf(0.01, minf(Platform.LIP, minf(_width, _length) / 2 - 0.01))
-	_g = maxf(0, minf(_BORDER_W, minf(_width, _length) / 2 - _b - 0.01))
-	_re = _b / 2
+	_g = maxf(0, minf(Platform.FRAME - Platform.LIP, minf(_width, _length) / 2 - _b - 0.01))
+	_r = minf(_ROUND, _b + _g + 0.08)
+	var core := minf(_CORE_IN, (_b + _g) * 0.95)
 	var by := maxf(0.01, minf(Platform.LIP_DROP, thick / 2 - 0.01))
 	var cut := not cuts.is_empty() or not outline.is_empty()
 	if outline.is_empty():
@@ -115,6 +122,7 @@ func build() -> PlatformMesh:
 					if prev >= 0:
 						_join(prev, ring, side)
 					prev = ring
+				_join(_add_ring(loop, 0, y - side * by), _add_ring(loop, 0, y - side * _PLATE), 0)
 		_kind = BORDER
 		if _g > 0:
 			for loops in parts:
@@ -129,13 +137,24 @@ func build() -> PlatformMesh:
 	_kind = WALL
 	for loops in parts:
 		for loop: Loop in loops:
-			_join(_add_ring(loop, 0, -by, true), _add_ring(loop, 0, -thick + by, true), 0)
+			for side: float in [1.0, -1.0]:
+				var y := -_PLATE if side > 0 else _PLATE - thick
+				var first := pos.size()
+				var rim := _add_ring(loop, 0, y, true)
+				var inner := _add_ring(loop, core, y, true)
+				_join(rim, inner, -side)
+				_under.resize(pos.size())
+				for i in range(first, pos.size()):
+					_under[i] = 0.01 if i < inner else 1.0
+			_join(_add_ring(loop, core, -_PLATE, true), _add_ring(loop, core, _PLATE - thick, true), 0)
+	_under.resize(pos.size())
 
-	# In units, and from the flat strip, so the tiles keep their size on a twist or a curl. A wall's runs round it and up.
+	# In units, and from the flat strip, so the tiles keep their size on a twist or a curl. The core's runs round it and up
+	# from 0 to 1, and under the plates on from 1 at their edge to 2 at the core.
 	uv.resize(pos.size())
 	for i in pos.size():
 		var v := pos[i]
-		uv[i] = Vector2(_around[i], v.y / thick + 1) if _wall[i] else Vector2(v.x, v.z)
+		uv[i] = Vector2(_around[i], 1 + _under[i] if _under[i] > 0 else v.y / thick + 1) if _wall[i] else Vector2(v.x, v.z)
 	for i in pos.size():
 		var v := pos[i]
 		if twist.is_valid():
@@ -155,15 +174,11 @@ func build() -> PlatformMesh:
 
 # A corner `o` in from the outline: its arc's centre and radius, on the inside or outside as the corner turns.
 func _corner(loop: Loop, i: int, o: float) -> Vector3:
-	var n := loop.pts.size()
-	var s1 := loop.scale[(i + n - 1) % n]
+	var s1 := loop.scale[(i + loop.pts.size() - 1) % loop.pts.size()]
 	var s2 := loop.scale[i]
-	var sm := minf(s1, s2)
-	var b := _b * sm
-	var re := _re * sm
-	var om := o * sm
-	var rc := b - om + (re * om) / b if om <= b else re - (om - b)
-	return _arc(loop, i, s1, s2, o, (-rc if loop.det[i] < 0 else b + om) * loop.fit[i])
+	var r := _r * minf(s1, s2)
+	var om := o * minf(s1, s2)
+	return _arc(loop, i, s1, s2, o, (-maxf(r - om, 0) if loop.det[i] < 0 else r + om) * loop.fit[i])
 
 
 func _arc(loop: Loop, i: int, s1: float, s2: float, o: float, rho: float) -> Vector3:
@@ -278,11 +293,12 @@ func _join(ra: int, rb: int, up: float) -> void:
 # A plain platform's tiled face: a strip in to square corners, then a grid.
 func _grid_face(loop: Loop, y: float, up: float, fine: bool) -> void:
 	var o := _b + _g
-	var rf := _re - _g
+	var rf := _r - o
+	if open > 0:
+		_join(_add_ring(loop, o, y), _add_ring(loop, maxf(open, o), y, false, true), up)
+		return
 	if rf > 0:
 		_join(_add_ring(loop, o, y), _add_ring(loop, o + rf, y, false, true), up)
-	if open:
-		return
 	var ga := _length / 2 - o - rf
 	var gb := _width / 2 - o - rf
 	var nx := maxi(1, ceili(_length / _step))

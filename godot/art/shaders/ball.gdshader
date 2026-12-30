@@ -15,6 +15,8 @@ uniform float roughness : hint_range(0.0, 1.0) = 0.2;
 // Half widths of the band and the line in it, as shares of the radius.
 uniform float belt = 0.15;
 uniform float line = 0.028;
+// How much it shines by itself, so a white one stays white in the dark.
+uniform float shine : hint_range(0.0, 1.0) = 0.0;
 
 // The band leans a little, or a ball at rest would only show a level stripe.
 const vec3 AXIS = vec3(0.35, 0.89, 0.29);
@@ -37,5 +39,5 @@ void fragment() {
 	METALLIC = metallic * (1.0 - 0.8 * dark);
 	ROUGHNESS = mix(roughness + 0.10 * turned, 0.42, dark);
 	float edge = 1.0 - max(dot(NORMAL, VIEW), 0.0);
-	EMISSION = style_ball_light.rgb * (lit + style_ball_outline * edge * edge * edge) * style_glow;
+	EMISSION = ALBEDO * shine * (1.0 - dark) + style_ball_light.rgb * (lit + style_ball_outline * edge * edge * edge) * style_glow;
 }

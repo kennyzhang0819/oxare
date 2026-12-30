@@ -1,7 +1,7 @@
 @tool
 class_name Support
 extends AnimatableBody3D
-# Three iron struts that hold one platform up over another. Its origin is on the lower one's edge, at its surface, with +z
+# Three struts, each a pair of iron blades, that hold one platform up over another. Its origin is on the lower one's edge, at its surface, with +z
 # out over the drop: each pillar runs out of the side wall, bends up and meets the upper one's underside.
 
 const _FOOT := 0.05
@@ -64,36 +64,30 @@ func _stands() -> Array[Transform3D]:
 
 
 func _draw(m: Model) -> void:
-	var body := _body()
+	var top := height - Platform.THICKNESS
 	for at in _stands():
 		m.frame = at
-		m.add(body, Paint.IRON)
-		PillarParts.draw_trim(m, _stem_foot(), height - Platform.THICKNESS)
+		PillarParts.pair(m, _profile())
+		m.put(Surf.box(Vector3(0.04, top - _stem_foot() - 0.3, 0.04)), Paint.LIGHT, Vector3(0, (top + _stem_foot()) / 2, 0))
 
 
-# One pillar: the stem from the upper platform's underside straight down, a quarter bend toward -z, and a short foot
-# running into the lower platform's side wall.
-func _body() -> Surf:
+# One blade from the side, z as x: the stem from the upper platform's underside straight down, a quarter bend toward -z,
+# and a short foot running into the lower platform's side wall.
+func _profile() -> PackedVector2Array:
 	var d := PillarParts.DEPTH
-	var b := PillarParts.BEVEL
 	var ri := _bend()
-	var ro := ri + d
 	var top := height - Platform.THICKNESS
 	var y1 := -Platform.THICKNESS / 2 + d / 2
-	var y0 := y1 - d
 	var c := Vector2(-d / 2 - ri, y1 + ri)
-	# A hair inside the wall, so no seam shows.
-	var wall := -reach - 0.05
-	# The outline is x = local z, y = y, inset by the bevel.
-	var s := PackedVector2Array([Vector2(d / 2 - b, top - b), Vector2(-d / 2 + b, top - b)])
+	# Well inside the wall, whose core is set back.
+	var wall := -reach - Platform.FRAME - 0.05
+	var out := PackedVector2Array([Vector2(d / 2, top), Vector2(-d / 2, top)])
 	for k in 17:
-		s.push_back(c + Vector2.from_angle(-PI / 2 * k / 16) * (ri + b))
-	s.push_back(Vector2(wall, y1 - b))
-	s.push_back(Vector2(wall, y0 + b))
+		out.push_back(c + Vector2.from_angle(-PI / 2 * k / 16) * ri)
+	out.push_back(Vector2(wall, y1))
+	out.push_back(Vector2(wall, y1 - d))
 	for k in 17:
-		s.push_back(c + Vector2.from_angle(-PI / 2 + PI / 2 * k / 16) * (ro - b))
-	var out := Surf.new()
-	out.append(Surf.bar(s, PillarParts.WIDTH - 2 * b, b), Transform3D(Basis(Vector3.BACK, Vector3.UP, Vector3.LEFT)))
+		out.push_back(c + Vector2.from_angle(-PI / 2 + PI / 2 * k / 16) * (ri + d))
 	return out
 
 

@@ -1,14 +1,14 @@
 # Oxare
 
-Ball-rolling sky puzzle game, in two versions: the Godot one in `godot/` (Godot 4.8, GDScript, Jolt), which is the one being developed, and the original web one in `src/` (TypeScript + Vite + Three.js + Rapier). Art is procedural geometry and SVG, no models or photos.
+Ball-rolling sky puzzle game, in two versions: the Godot one in `godot/` (Godot 4.8, GDScript, Jolt), which is the one being developed, and the original web one in `src/` (TypeScript + Vite + Three.js + Rapier). Art is procedural geometry, no models or photos.
 
 ## Godot (`godot/`)
 
-- docs/godot.md says how to run, check and export it, how levels are made and where things are; docs/styles.md how a level's look works.
+- docs/godot.md says how to run, check and export it, how levels are made and where things are; docs/styles.md what the look is.
 - On every change run the checks: `godot --headless --path godot --fixed-fps 120 --script res://tests/run.gd` (`-- part=1/4` splits it; a fresh clone or a new `class_name` needs `godot --headless --path godot --import` first).
 - Levels are scenes (`levels/`) of piece scenes (`pieces/`), edited in Godot's editor. Prefer Godot's own way: nodes, signals, resources, scenes and the inspector, before code that does it by hand.
 - Pieces are `@tool` scripts that build themselves from exported settings in `_build()`. Everything generated goes through `Made`, or it is saved into the level.
-- No material holds a colour: pieces are painted with `Paint`'s materials, which read the palette of the `Style` being worn. A new look is a new file in `styles/`.
+- One look everywhere: rain, and minimalist grey and black metal, no colour. Pieces are painted with `Paint`'s materials only, with nothing drawn on them (no stripes, arrows or marked corners): how a piece is built says what it does, rubber hits back, running light launches, open cages and slats are loose (docs/styles.md).
 - Feel numbers are in `ball/feel.tres` (T while playing turns them live).
 - The rules below on seams, units, feel, controls and comments hold for both versions.
 

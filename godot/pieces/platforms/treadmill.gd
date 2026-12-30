@@ -4,7 +4,7 @@ extends Platform
 # A frame of floor round turning rods that carry the ball toward the far end (-z).
 
 const FEEL: Feel = preload("res://ball/feel.tres")
-const _FRAME := Platform.LIP * 1.5
+const _IN := 0.7
 const _PITCH := 0.95
 const _GAP := 0.04
 const _TILE := 1.5
@@ -12,6 +12,7 @@ const _TILE := 1.5
 # edge.
 const _EASE := 0.2
 const _EASE_DROP := 0.05
+const _TOP := 0.045
 
 ## Width (x) and length (z), in units.
 @export var size := Vector2(8, 8):
@@ -19,7 +20,8 @@ const _EASE_DROP := 0.05
 		size = v.max(Vector2(2, 2))
 		Made.again(self)
 
-# The opening's half sizes, and each rod's place along it, radius and half length.
+# The opening's half sizes, and each rod's place along it, radius and half length. Whatever their size, their tops lie
+# just under the surface.
 var _open: Vector2
 var _rods: PackedFloat64Array
 var _r: float
@@ -39,7 +41,7 @@ func _process(delta: float) -> void:
 
 
 func _build() -> void:
-	_open = size / 2 - Vector2(_FRAME, _FRAME)
+	_open = size / 2 - Vector2(_IN, _IN)
 	var n := maxi(1, roundi((2 * _open.y) / _PITCH))
 	var pitch := (2 * _open.y) / n
 	_rods.clear()
@@ -56,7 +58,7 @@ func _build() -> void:
 
 func _shaped() -> PlatformMesh:
 	var m := PlatformMesh.new(size.x, size.y)
-	m.open = true
+	m.open = _IN
 	return m
 
 
@@ -70,7 +72,7 @@ func _wear(made: PlatformMesh) -> void:
 	var all := Surf.new()
 	var spin := PackedVector2Array()
 	for z in _rods:
-		all.append(rod, Transform3D(Surf.ALONG_X, Vector3(0, -THICKNESS / 2, z)))
+		all.append(rod, Transform3D(Surf.ALONG_X, Vector3(0, -_r - _TOP, z)))
 		spin.resize(all.pos.size())
 		for i in range(all.pos.size() - rod.pos.size(), all.pos.size()):
 			spin[i] = Vector2(z, _r)
@@ -91,7 +93,7 @@ func _wear(made: PlatformMesh) -> void:
 # off them, with a running one.
 func _add_rods() -> void:
 	for z in _rods:
-		_runner(Made.cylinder(_r, 2 * _half), Transform3D(Surf.ALONG_X, Vector3(0, -THICKNESS / 2, z)))
+		_runner(Made.cylinder(_r, 2 * _half), Transform3D(Surf.ALONG_X, Vector3(0, -_r - _TOP, z)))
 	for side: float in [1.0, -1.0]:
 		var pts := PackedVector3Array()
 		for x: float in [1.0, -1.0]:
