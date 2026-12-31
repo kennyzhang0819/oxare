@@ -1,6 +1,9 @@
 class_name Paint
 # What pieces are made of. Colours come from the game's Style, not from here (docs/styles.md).
 
+# The colour of a circuit: what is lit together, or opens together, has the same.
+enum Hue { LIGHT, ROSE, GOLD, AQUA, VIOLET }
+
 const BLACK := preload("res://art/materials/black.tres")
 const IRON := preload("res://art/materials/iron.tres")
 const WHITE := preload("res://art/materials/white.tres")
@@ -10,6 +13,8 @@ const RUN_IN := preload("res://art/materials/run_in.tres")
 const BOOST := preload("res://art/materials/boost.tres")
 const POWER := preload("res://art/materials/power.tres")
 const WIRE := preload("res://art/materials/wire.tres")
+const STONE := preload("res://art/materials/stone.tres")
+const VEIL := preload("res://art/materials/veil.tres")
 const STAR := preload("res://art/materials/star.tres")
 const WAVE := preload("res://art/materials/wave.tres")
 const RISING := preload("res://art/materials/rising.tres")

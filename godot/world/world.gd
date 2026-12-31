@@ -9,7 +9,11 @@ const _CLOUD_DEPTH := 38.0
 # How far over the eye the rain starts.
 const _RAIN_UP := 11.0
 
-@export var style: Style = preload("res://styles/rain.tres")
+@export var style: Style = preload("res://styles/rain.tres"):
+	set(v):
+		style = v
+		if is_node_ready():
+			wear()
 
 # The style as it was when last worn.
 var _worn := 0
@@ -17,6 +21,7 @@ var _worn := 0
 @onready var _environment: Environment = $Environment.environment
 @onready var _sun: DirectionalLight3D = $Sun
 @onready var _sea: MeshInstance3D = $Sea
+@onready var _plane: MeshInstance3D = $Plane
 @onready var _rain: GPUParticles3D = $Rain
 @onready var _roof: GPUParticlesCollisionHeightField3D = $Rain/Roof
 
@@ -36,10 +41,10 @@ func _set_quality() -> void:
 
 # Wet decks mirror what stands on them.
 func _set_mirrors() -> void:
-	_environment.ssr_enabled = style.wetness > 0 and (Engine.is_editor_hint() or Settings.quality > Quality.LOW)
+	_environment.ssr_enabled = (style.wetness > 0 or style.plane) and (Engine.is_editor_hint() or Settings.quality > Quality.LOW)
 
 
-# The sea and the rain ride along with whatever camera is looking.
+# The sea, the plane and the rain ride along with whatever camera is looking.
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		# Turned in the inspector, a style tells nobody.
@@ -50,7 +55,8 @@ func _process(_delta: float) -> void:
 	if camera == null:
 		return
 	var eye := camera.get_camera_transform()
-	_sea.global_position = Vector3(eye.origin.x, _sea.global_position.y, eye.origin.z)
+	for wide: Node3D in [_sea, _plane]:
+		wide.global_position = Vector3(eye.origin.x, wide.global_position.y, eye.origin.z)
 	var ahead := -eye.basis.z * 6
 	_rain.global_position = eye.origin + Vector3(ahead.x, _RAIN_UP, ahead.z)
 
@@ -65,7 +71,7 @@ func wear() -> void:
 	_sun.light_angular_distance = s.sun_softness
 	_sun.shadow_opacity = s.shadow_depth
 	# A sun spread behind cloud leaves no sharp glint.
-	_sun.light_specular = clampf(1 - s.sun_softness / 5, 0.25, 1)
+	_sun.light_specular = clampf(1 - s.sun_softness / 5, 0.25, 1) * s.sun_glint
 
 	var e := _environment
 	e.ambient_light_energy = s.ambient
@@ -86,16 +92,23 @@ func wear() -> void:
 	sky.set_shader_parameter(&"cloud_deep", _CLOUD_DEPTH)
 	sky.set_shader_parameter(&"tint", s.ambient_tint)
 
+	_sea.visible = not s.plane
+	_plane.visible = s.plane
 	var sea: ShaderMaterial = _sea.mesh.surface_get_material(0)
+	var plane: ShaderMaterial = _plane.mesh.surface_get_material(0)
+	plane.set_shader_parameter(&"color", s.plane_color)
+	plane.set_shader_parameter(&"line", s.plane_line)
+	plane.set_shader_parameter(&"mirror", s.plane_mirror)
 	sea.set_shader_parameter(&"deep", s.sea_deep)
 	sea.set_shader_parameter(&"shallow", s.sea_shallow)
 	sea.set_shader_parameter(&"roughness", s.sea_roughness)
-	sea.set_shader_parameter(&"cloud_amount", s.clouds)
-	sea.set_shader_parameter(&"haze", s.haze)
-	sea.set_shader_parameter(&"haze_density", s.haze_density)
-	sea.set_shader_parameter(&"sun_color", s.sun_color)
-	sea.set_shader_parameter(&"to_sun", _sun.basis.z)
-	sea.set_shader_parameter(&"sun_halo", s.sun_halo)
+	for wide: ShaderMaterial in [sea, plane]:
+		wide.set_shader_parameter(&"cloud_amount", s.clouds)
+		wide.set_shader_parameter(&"haze", s.haze)
+		wide.set_shader_parameter(&"haze_density", s.haze_density)
+		wide.set_shader_parameter(&"sun_color", s.sun_color)
+		wide.set_shader_parameter(&"to_sun", _sun.basis.z)
+		wide.set_shader_parameter(&"sun_halo", s.sun_halo)
 
 	_set_rain()
 

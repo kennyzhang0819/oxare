@@ -4,9 +4,10 @@ shader_type spatial;
 #include "style.gdshaderinc"
 
 uniform float energy = 1.0;
+instance uniform int hue = 0;
 
 void fragment() {
-	ALBEDO = style_light.rgb;
-	EMISSION = style_light.rgb * energy * style_glow;
+	ALBEDO = light_of(hue);
+	EMISSION = light_of(hue) * energy * style_glow;
 	ROUGHNESS = 0.4;
 }

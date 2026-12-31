@@ -15,21 +15,24 @@ script = ExtResource("1")
 
 [node name="World" parent="." instance=ExtResource("2")]
 
-[node name="Ball" parent="." instance=ExtResource("3")]
+[node name="Who" parent="." instance=ExtResource("3")]
+unique_name_in_owner = true
 
-[node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("ball")]
+[node name="Eye" type="Camera3D" parent="." node_paths=PackedStringArray("ball")]
+unique_name_in_owner = true
 physics_interpolation_mode = 2
 current = true
 fov = 50.0
 near = 0.1
 far = 1000.0
 script = ExtResource("4")
-ball = NodePath("../Ball")
+ball = NodePath("../Who")
 
-[node name="Player" type="Node" parent="." node_paths=PackedStringArray("ball", "camera")]
+[node name="Hands" type="Node" parent="." node_paths=PackedStringArray("ball", "camera")]
+unique_name_in_owner = true
 script = ExtResource("5")
-ball = NodePath("../Ball")
-camera = NodePath("../Camera")
+ball = NodePath("../Who")
+camera = NodePath("../Eye")
 
 [node name="Overlay" type="CanvasLayer" parent="."]
 

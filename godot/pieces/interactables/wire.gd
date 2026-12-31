@@ -12,6 +12,11 @@ const _THICK := 0.036
 @export var from: Node3D
 ## What runs on it. A machine more than one wire goes to needs all of them.
 @export var to: Array[Node3D] = []
+## Its circuit's colour: give what belongs together the same.
+@export var hue := Paint.Hue.LIGHT:
+	set(v):
+		hue = v
+		Made.again(self)
 ## Lies on the deck in a black channel, instead of hanging.
 @export var lies := true:
 	set(v):
@@ -60,6 +65,7 @@ func _make() -> void:
 	_long = lengths(rings)[-1]
 	_cable = Made.mesh(self, Model.drawn(func(m: Model) -> void:
 		m.add(Machined.lengthwise(rings, _THICK, 0, 6), Paint.WIRE)), Transform3D.IDENTITY, not lies)
+	_cable.set_instance_shader_parameter(&"hue", hue)
 	if lies:
 		Made.mesh(self, Model.drawn(func(m: Model) -> void:
 			m.add(Surf.smooth(Geo.sweep_strip(beside(rings, 0, Paint.OFF), PackedVector2Array([Vector2(-0.09, 0), Vector2(0.09, 0)]))), Paint.BLACK)), Transform3D.IDENTITY, false)

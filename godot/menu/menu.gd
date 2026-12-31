@@ -37,6 +37,7 @@ func _up_to() -> LevelEntry:
 
 func _show_backdrop(entry: LevelEntry) -> void:
 	var level: Level = load(entry.scene).instantiate()
+	$World.style = level.look()
 	add_child(level)
 	var from: Camera3D = level.get_node_or_null(^"Picture")
 	# Seen from further back than its picture, which is framed close.

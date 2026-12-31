@@ -15,6 +15,12 @@ const _WAVE := 6.0
 		size = v.max(Vector2(1, 0.5))
 		Made.again(self)
 
+## Its circuit's colour: give what belongs together the same.
+@export var hue := Paint.Hue.LIGHT:
+	set(v):
+		hue = v
+		Made.again(self)
+
 var _blades: Array[MeshInstance3D] = []
 var _line: MeshInstance3D
 var _open := 0.0
@@ -55,13 +61,15 @@ func _build() -> void:
 	_blades.clear()
 	Made.mesh(self, Model.shared("shutter %s" % size, _draw))
 	_line = Made.mesh(self, Model.shared("shutter line %s" % size, _draw_line))
+	_line.set_instance_shader_parameter(&"hue", hue)
 	var n := Machined.steps(size.x - 0.3)
 	var blade := Model.shared("shutter blade %s" % size.y, func(m: Model) -> void:
 		m.put(Surf.rounded_box(Vector3(0.05, size.y - 0.1, _THICK), 0.02, 1), Paint.IRON, Vector3(0, (size.y - 0.1) / 2, 0))
-		m.put(Surf.rounded_box(Vector3(0.09, 0.07, _THICK), 0.02, 1), Paint.WHITE, Vector3(0, size.y - 0.1, 0)))
+		m.put(Surf.rounded_box(Vector3(0.09, 0.07, _THICK), 0.02, 1), Paint.POWER, Vector3(0, size.y - 0.1, 0)))
 	for k in n + 1:
 		var x := lerpf(-1, 1, float(k) / n) * (size.x - 0.3) / 2
 		_blades.append(Made.mesh(self, blade, Transform3D(Basis(Vector3.UP, deg_to_rad(38)), Vector3(x, 0, 0))))
+		_blades[-1].set_instance_shader_parameter(&"hue", hue)
 	Made.shape(_wall, Made.box(Vector3(size.x, size.y, _THICK), 0.03), Transform3D(Basis.IDENTITY, Vector3(0, size.y / 2, 0)))
 
 

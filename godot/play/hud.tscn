@@ -65,6 +65,47 @@ size_flags_horizontal = 4
 theme_type_variation = &"Hint"
 horizontal_alignment = 1
 
+[node name="Keys" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -66.0
+offset_right = 300.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Jump" type="Button" parent="Keys"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"Over"
+text = "Jump"
+
+[node name="Use" type="Button" parent="Keys"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"Over"
+
+[node name="Echo" type="Button" parent="Keys"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"Over"
+
 [node name="Corner" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 1

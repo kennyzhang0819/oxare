@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://hero/figure.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/color = Color(1, 0.42, 0.58, 1)
+shader_parameter/rim = 0.5
+shader_parameter/hangs = 0.0

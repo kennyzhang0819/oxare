@@ -37,6 +37,12 @@ extends Resource
 @export var light := Color("c6c4f4")
 @export_range(0, 6, 0.1) var glow := 2.6
 
+## The others a circuit can have, to tell what belongs together.
+@export var rose := Color("ff6f91")
+@export var gold := Color("ffc75f")
+@export var aqua := Color("4fd8d2")
+@export var violet := Color("9a7bff")
+
 @export_group("Ball")
 @export var ball := Color("e8ebf2")
 ## The band round it.
@@ -67,6 +73,8 @@ extends Resource
 ## Degrees across: the softness of its shadows.
 @export_range(0, 6, 0.1, "suffix:°") var sun_softness := 4.0
 @export_range(0, 1, 0.05) var shadow_depth := 0.6
+## How hard it glints on what is wet or polished.
+@export_range(0, 1, 0.01) var sun_glint := 1.0
 ## Brightness of its disc in the sky, and of the haze round it.
 @export_range(0, 20, 0.1) var sun_disc := 0.0
 @export_range(0, 2, 0.01) var sun_halo := 0.02
@@ -87,6 +95,15 @@ extends Resource
 @export var sea_shallow := Color(0.125, 0.14, 0.165)
 @export_range(0, 1, 0.01) var sea_roughness := 0.3
 
+@export_group("Plane")
+## An endless plane at the level's own height, instead of a sea far below.
+@export var plane := false
+@export var plane_color := Color(0.6, 0.68, 0.88)
+## The seams between its tiles.
+@export var plane_line := Color(0.8, 0.85, 0.98)
+## How much of a mirror it is.
+@export_range(0, 1, 0.01) var plane_mirror := 0.45
+
 @export_group("Rain")
 @export_range(0, 1, 0.05) var rain := 1.0
 ## Darkens and glosses the pieces, and gathers puddles on the decks.
@@ -104,8 +121,9 @@ func fingerprint() -> int:
 
 # Paints every piece. Surroundings.wear() does the sky and the rest.
 func paint() -> void:
-	for key: String in ["deck", "rim", "black", "iron", "grey", "white", "glass", "light", "ball", "ball_groove", "ball_light"]:
+	for key: String in ["deck", "rim", "black", "iron", "grey", "white", "glass", "light", "rose", "gold", "aqua", "violet", "ball", "ball_groove", "ball_light"]:
 		RenderingServer.global_shader_parameter_set("style_" + key, (get(key) as Color).srgb_to_linear())
+	RenderingServer.global_shader_parameter_set(&"style_ground", plane_color.srgb_to_linear())
 	RenderingServer.global_shader_parameter_set(&"style_glow", glow)
 	RenderingServer.global_shader_parameter_set(&"style_ball_outline", ball_outline)
 	RenderingServer.global_shader_parameter_set(&"style_wet", wetness)

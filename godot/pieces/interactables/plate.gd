@@ -17,6 +17,11 @@ const _DOWN := 0.022
 	set(v):
 		size = v.max(Vector2.ONE)
 		Made.again(self)
+## Its circuit's colour: give what belongs together the same.
+@export var hue := Paint.Hue.LIGHT:
+	set(v):
+		hue = v
+		Made.again(self)
 ## How long it stays lit once pressed.
 @export var stays := Stays.FOR_GOOD
 ## For a while: seconds after it is let go. Its frame of light runs out as they pass.
@@ -33,6 +38,7 @@ var _reach := 0.0
 func _ready() -> void:
 	_build()
 	set_physics_process(not Engine.is_editor_hint())
+	add_to_group(&"plates")
 
 
 func is_pressed() -> bool:
@@ -73,6 +79,7 @@ func _build() -> void:
 	Made.clear(_zone)
 	Made.shape(_zone, Made.box(Vector3(size.x - 0.3, 0.9, size.y - 0.3)), Transform3D(Basis.IDENTITY, Vector3(0, 0.45, 0)))
 	_face = Made.mesh(self, Model.shared("plate %s" % size, _draw), Transform3D(Basis.IDENTITY, Vector3(0, _UP, 0)))
+	_face.set_instance_shader_parameter(&"hue", hue)
 	Made.mesh(self, Model.shared("plate bed %s" % size, func(m: Model) -> void:
 		m.add(Surf.rect(size.x, size.y), Paint.BLACK, Transform3D(Surf.FLAT, Vector3(0, Paint.LAYER, 0)))))
 

@@ -8,6 +8,13 @@ global uniform vec4 style_grey;
 global uniform vec4 style_white;
 global uniform vec4 style_glass;
 global uniform vec4 style_light;
+// The colours a circuit can have besides that.
+global uniform vec4 style_rose;
+global uniform vec4 style_gold;
+global uniform vec4 style_aqua;
+global uniform vec4 style_violet;
+// The plane a room stands on.
+global uniform vec4 style_ground;
 // Tile size, share of double tiles, how much their shades differ, how strongly their edges catch the light.
 global uniform vec4 style_tile;
 // Seam width, how dark it is, how much it glows, how rough the deck is.
@@ -20,6 +27,11 @@ vec3 metal(float tone) {
 	vec3 c = mix(style_black.rgb, style_iron.rgb, clamp(tone, 0.0, 1.0));
 	c = mix(c, style_grey.rgb, clamp(tone - 1.0, 0.0, 1.0));
 	return mix(c, style_white.rgb, clamp(tone - 2.0, 0.0, 1.0));
+}
+
+// The colour of a circuit, as Paint.Hue counts them.
+vec3 light_of(int hue) {
+	return (hue == 1 ? style_rose : hue == 2 ? style_gold : hue == 3 ? style_aqua : hue == 4 ? style_violet : style_light).rgb;
 }
 
 float wet(float roughness) {

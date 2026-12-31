@@ -23,7 +23,9 @@ var got := 0
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
-		add_child(load("res://world/world.tscn").instantiate(), false, INTERNAL_MODE_FRONT)
+		var world: Surroundings = load("res://world/world.tscn").instantiate()
+		world.style = look()
+		add_child(world, false, INTERNAL_MODE_FRONT)
 		child_order_changed.connect(update_configuration_warnings)
 		return
 	if get_tree().current_scene == self:
@@ -34,7 +36,8 @@ func _ready() -> void:
 	Ball.FEEL.changed.connect(_gravity)
 	_weld()
 	_add_bottom()
-	var goal: Goal = _find("Goal")
+	# A Goal, or a room's Halo: both are reached, shut and opened.
+	var goal := _way_out()
 	if goal:
 		goal.reached.connect(finished.emit)
 	var all := find_children("*", "Star", true, false)
@@ -45,11 +48,21 @@ func _ready() -> void:
 		star.collected.connect(_on_collected.bind(goal))
 
 
-func _on_collected(goal: Goal) -> void:
+func _on_collected(goal: Node3D) -> void:
 	got += 1
 	stars_changed.emit()
 	if got == stars and goal:
 		goal.open()
+
+
+# What it is seen in.
+func look() -> Style:
+	return preload("res://styles/rain.tres")
+
+
+func _way_out() -> Node3D:
+	var goal := _find("Goal")
+	return goal if goal else _find("Halo")
 
 
 # Where a ball starts, and the way the player looks from there.
@@ -115,7 +128,7 @@ func bounds() -> AABB:
 
 func _get_configuration_warnings() -> PackedStringArray:
 	var out := PackedStringArray()
-	for type: String in ["Start", "Goal"]:
+	for type: String in ["Start", "Halo" if self is Room else "Goal"]:
 		var n := find_children("*", type).size()
 		if n != 1:
 			out.append("A level needs one %s; this has %d." % [type, n])

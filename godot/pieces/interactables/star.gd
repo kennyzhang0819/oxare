@@ -39,11 +39,11 @@ func _ready() -> void:
 		m.add(Surf.ring(1, 0.9, 64), Paint.WAVE, Transform3D(Surf.FLAT, Vector3(0, 0.03, 0)))), Transform3D.IDENTITY, false)
 	_wave.visible = false
 	set_process(not Engine.is_editor_hint())
-	_zone.body_entered.connect(func(ball: Ball) -> void:
+	_zone.body_entered.connect(func(body: Node3D) -> void:
 		collect()
-		# Not where something will have carried it off.
-		if not Mover.carries(self):
-			ball.come_back_to(global_position + Vector3.UP * (Ball.RADIUS + 0.3)))
+		# Not where something will have carried it off. On foot there is no falling, and a mark can be somewhere shut.
+		if body is Ball and not Mover.carries(self):
+			body.come_back_to(global_position + Vector3.UP * (Ball.RADIUS + 0.3)))
 
 
 func _process(delta: float) -> void:

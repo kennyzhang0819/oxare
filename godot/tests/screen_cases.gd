@@ -68,18 +68,18 @@ func screens() -> void:
 	await _press(cards[0])
 	var play: Play = run.current_scene
 	await _steps(150)
-	var from := play._ball.global_position
+	var from := play._who.global_position
 	Input.action_press(&"roll_forward")
 	Input.action_press(&"steer_right")
 	await _steps(120)
 	Input.action_release(&"roll_forward")
 	Input.action_release(&"steer_right")
-	_check(play._ball.global_position.distance_to(from) > 1, "the throttle does not roll the ball")
+	_check(play._who.global_position.distance_to(from) > 1, "the throttle does not roll the ball")
 	_check(is_equal_approx(play._camera.heading, play.level.start_place().basis.get_euler().y - Settings.turn_speed), "steering right for a second turned the view to %.3f" % play._camera.heading)
 
 	# Shot off to its right by a speed pad, the ball is looked at the way it went.
-	play._ball.boosted.emit(Vector3(cos(play._camera.heading), 0, -sin(play._camera.heading)))
-	var before := play._camera.heading
+	play._who.boosted.emit(Vector3(cos(play._camera.heading), 0, -sin(play._camera.heading)))
+	var before: float = play._camera.heading
 	await _steps(90)
 	_check(absf(play._camera.heading - before + PI / 2) < 0.02, "the view does not swing round after a boost")
 
@@ -93,7 +93,7 @@ func screens() -> void:
 
 	await _act(&"back_to_start")
 	await _steps(120)
-	_check(play.falls == 1 and play._ball.global_position.distance_to(from) < 0.1, "it does not go back to the start")
+	_check(play.falls == 1 and play._who.global_position.distance_to(from) < 0.1, "it does not go back to the start")
 
 	var goal: Goal = play.level.find_children("*", "Goal", true, false)[0]
 	_check(not goal.is_open(), "the goal is open before its stars are collected")
@@ -101,7 +101,7 @@ func screens() -> void:
 		star.collect()
 	await _steps(4)
 	_check(goal.is_open() and play._hud._pips.got == play.level.stars, "its stars do not open the goal")
-	PhysicsServer3D.body_set_state(play._ball.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, Transform3D(Basis.IDENTITY, goal.global_position + Vector3(0, 1.5, 0)))
+	PhysicsServer3D.body_set_state(play._who.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, Transform3D(Basis.IDENTITY, goal.global_position + Vector3(0, 1.5, 0)))
 	await _steps(10)
 	_check(play._finish.visible, "the goal does not finish it")
 	_check(Settings.best_time(play.entry.id()) == play.time, "the time is not remembered")

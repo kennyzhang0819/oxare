@@ -27,8 +27,9 @@ func show_menu(page := &"Home") -> void:
 # Plays a level scene, whether or not the catalog lists it.
 func play(scene: String) -> void:
 	_go(func() -> Node:
-		var play: Play = load("res://play/play.tscn").instantiate()
-		play.level = load(scene).instantiate()
+		var level: Level = load(scene).instantiate()
+		var play: Play = load("res://play/walk.tscn" if level is Room else "res://play/play.tscn").instantiate()
+		play.level = level
 		play.entry = CATALOG.entry_for(ResourceUID.ensure_path(scene))
 		return play)
 

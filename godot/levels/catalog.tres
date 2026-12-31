@@ -172,10 +172,41 @@ scene = "res://levels/first_light/06_the_works.tscn"
 
 [sub_resource type="Resource" id="First"]
 script = ExtResource("2_3v4in")
-title = "First light"
-tag = "1-"
+title = "Ball"
+tag = "B-"
 levels = Array[ExtResource("3_sd0ii")]([SubResource("First_1"), SubResource("First_2"), SubResource("First_3"), SubResource("First_4"), SubResource("First_5"), SubResource("First_6")])
+
+[sub_resource type="Resource" id="Dusk_1"]
+script = ExtResource("3_sd0ii")
+title = "Arrival"
+scene = "res://levels/dusk/01_arrival.tscn"
+
+[sub_resource type="Resource" id="Dusk_2"]
+script = ExtResource("3_sd0ii")
+title = "Weight"
+scene = "res://levels/dusk/02_weight.tscn"
+
+[sub_resource type="Resource" id="Dusk_3"]
+script = ExtResource("3_sd0ii")
+title = "Echo"
+scene = "res://levels/dusk/03_echo.tscn"
+
+[sub_resource type="Resource" id="Dusk_4"]
+script = ExtResource("3_sd0ii")
+title = "The way back"
+scene = "res://levels/dusk/04_the_way_back.tscn"
+
+[sub_resource type="Resource" id="Dusk_5"]
+script = ExtResource("3_sd0ii")
+title = "Through"
+scene = "res://levels/dusk/05_through.tscn"
+
+[sub_resource type="Resource" id="Dusk"]
+script = ExtResource("2_3v4in")
+title = "Dusk"
+tag = ""
+levels = Array[ExtResource("3_sd0ii")]([SubResource("Dusk_1"), SubResource("Dusk_2"), SubResource("Dusk_3"), SubResource("Dusk_4"), SubResource("Dusk_5")])
 
 [resource]
 script = ExtResource("1_gufqt")
-worlds = Array[ExtResource("2_3v4in")]([SubResource("First"), SubResource("Resource_vcokp"), SubResource("Resource_3qhon"), SubResource("Resource_rnsaj")])
+worlds = Array[ExtResource("2_3v4in")]([SubResource("Dusk"), SubResource("First"), SubResource("Resource_vcokp"), SubResource("Resource_3qhon"), SubResource("Resource_rnsaj")])
