@@ -43,10 +43,13 @@ func place(at: Transform3D) -> void:
 	reset_physics_interpolation()
 
 
-# Asked for by the player: back to where it started, empty-handed and without an echo, so it is never shut in for good.
+# Asked for by the player: back to where it started, without an echo, and every lantern where that was. So nothing is ever
+# out of reach for good.
 func fell_out() -> void:
-	if held:
-		_put(held.home)
+	held = null
+	for one: Lantern in get_tree().get_nodes_in_group(&"lanterns"):
+		if one.get_world_3d() == get_world_3d():
+			one.put_down(one.home)
 	if left:
 		left.gather(global_position)
 		left = null

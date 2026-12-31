@@ -22,7 +22,7 @@ The very first import complains that the theme's fonts and icons can't be loaded
 | Space, A | jump, higher when held | |
 | E, X | pick up a lantern, put it down | |
 | Q, B | leave an echo, go back to it | |
-| R | start over, empty-handed | back to the last star |
+| R | back to the start, lanterns too; stars stay collected | back to the last star |
 
 Esc pauses, F11 is fullscreen. On a touch screen there is a joystick, and a button for each of the others.
 
@@ -52,7 +52,7 @@ What the hero can do, and so what a wall has to be:
 | 2.8 | not at all: walls are this high |
 | 4 | how far it jumps, on the level |
 
-**The echo** is one key with two meanings. It stands where the hero stood and weighs a plate down, and it is a way back: over a wall, out of somewhere shut, and with whatever the hero carries. There is only ever one. The hero walks through it. R always gets one out of being shut in.
+**The echo** is one key with two meanings. It stands where the hero stood and weighs a plate down, and it is a way back: over a wall, out of somewhere shut, and with whatever the hero carries. There is only ever one. The hero walks through it. R always gets one out of being shut in, and puts the lanterns back.
 
 | Room | Brings |
 | --- | --- |

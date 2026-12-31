@@ -181,7 +181,7 @@ func brings_back() -> void:
 	run.result("echo brings back", with and at.length() < 0.1, "at %s with the lantern %s" % [at.snappedf(0.01), with])
 
 
-# Shut in, it is back at the start, and what it held where that began.
+# Shut in, it is back at the start, and the lanterns where they began.
 func starts_over() -> void:
 	var one: Lantern = piece("room/lantern", {}, Vector3(3, 0, -1))
 	var s := stage([one])
