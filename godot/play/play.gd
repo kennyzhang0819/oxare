@@ -85,7 +85,7 @@ func _on_finished() -> void:
 	_player.queue_free()
 	_who.float_up()
 	var best := entry != null and Settings.offer_time(entry.id(), time)
-	_finish.open(time, best, falls, Game.CATALOG.after(entry) if entry else null)
+	_finish.open(time, best, -1 if level is Room else falls, Game.CATALOG.after(entry) if entry else null)
 
 
 func _unhandled_input(event: InputEvent) -> void:

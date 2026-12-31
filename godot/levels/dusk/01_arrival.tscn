@@ -11,7 +11,7 @@ script = ExtResource("level")
 hint = "Space to jump"
 
 [node name="Picture" type="Camera3D" parent="."]
-transform = Transform3D(0.741536, -0.294469, 0.602837, 0, 0.898532, 0.438908, -0.670913, -0.325466, 0.666294, 12, 8.5, 9)
+transform = Transform3D(0.748588, -0.305274, 0.588577, 0, 0.887702, 0.460419, -0.663035, -0.344665, 0.664523, 12.5, 9.5, 13)
 fov = 42.0
 
 [node name="Start" parent="." instance=ExtResource("p1")]
@@ -19,7 +19,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
 flush = true
 
 [node name="Star1" parent="." instance=ExtResource("p2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, 2.6)
+hue = 2
 
 [node name="Step" parent="." instance=ExtResource("p3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -2.6)
@@ -31,6 +32,7 @@ size = Vector3(3, 2.4, 3)
 
 [node name="Star2" parent="." instance=ExtResource("p2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.4, -5.6)
+hue = 2
 
 [node name="Over" parent="." instance=ExtResource("p3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, -5.6)
@@ -38,6 +40,7 @@ size = Vector3(3, 2.4, 3)
 
 [node name="Star3" parent="." instance=ExtResource("p2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 2.4, -5.6)
+hue = 2
 
 [node name="Halo" parent="." instance=ExtResource("p4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.5)

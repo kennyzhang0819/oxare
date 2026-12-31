@@ -31,6 +31,14 @@ func _take(entry: LevelEntry) -> void:
 	var level: Level = load(entry.scene).instantiate()
 	$View/World.style = level.look()
 	_view.add_child(level)
+	# A room is seen with the hero at its start.
+	var hero: Figure
+	if level is Room:
+		hero = Figure.new()
+		level.add_child(hero)
+		hero.transform = level.start_place()
+		for i in 60:
+			hero.move(1.0 / 60)
 	var camera: Camera3D = level.get_node_or_null(^"Picture")
 	if camera:
 		camera.make_current()

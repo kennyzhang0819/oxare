@@ -5,7 +5,7 @@ extends SceneTree
 
 # How many cases run at once, each in a world of its own.
 const WORKERS := 12
-const SUITES := ["res://tests/physics_cases.gd", "res://tests/machine_cases.gd", "res://tests/light_cases.gd", "res://tests/level_cases.gd", "res://tests/style_cases.gd", "res://tests/screen_cases.gd"]
+const SUITES := ["res://tests/physics_cases.gd", "res://tests/machine_cases.gd", "res://tests/light_cases.gd", "res://tests/hero_cases.gd", "res://tests/level_cases.gd", "res://tests/style_cases.gd", "res://tests/screen_cases.gd"]
 
 var failed := 0
 var passed := 0

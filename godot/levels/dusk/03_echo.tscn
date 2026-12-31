@@ -76,6 +76,7 @@ to = [NodePath("../LeftGate")]
 
 [node name="Star1" parent="." instance=ExtResource("p6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -4)
+hue = 2
 
 [node name="RightN" parent="." instance=ExtResource("p2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -6.75)
@@ -124,6 +125,7 @@ size = Vector3(3, 2.4, 3)
 
 [node name="Star2" parent="." instance=ExtResource("p6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.4, -11)
+hue = 2
 
 [node name="Halo" parent="." instance=ExtResource("p8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.5)

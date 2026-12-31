@@ -28,8 +28,8 @@ extends Resource
 @export_range(0, 6, 0.1) var shove := 2.6
 
 @export_group("Camera")
-@export_range(2, 16, 0.1) var view_distance := 7.4
+@export_range(2, 16, 0.1) var view_distance := 7.0
 ## Degrees it looks down at first.
-@export_range(0, 80, 1) var view_down := 24.0
+@export_range(0, 80, 1) var view_down := 16.0
 ## How far the view comes round by itself to where it runs, in radians a second.
 @export_range(0, 4, 0.05) var view_follows := 0.7

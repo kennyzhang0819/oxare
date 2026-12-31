@@ -4,6 +4,7 @@
 [ext_resource type="Shader" path="res://world/sky.gdshader" id="2"]
 [ext_resource type="Shader" path="res://world/sea.gdshader" id="3"]
 [ext_resource type="Shader" path="res://world/ground.gdshader" id="4"]
+[ext_resource type="Script" path="res://world/far.gd" id="5"]
 
 [sub_resource type="FastNoiseLite" id="cover_noise"]
 noise_type = 0
@@ -196,6 +197,10 @@ visible = false
 cast_shadow = 0
 extra_cull_margin = 16384.0
 mesh = SubResource("ground")
+
+[node name="Far" type="Node3D" parent="Plane"]
+top_level = true
+script = ExtResource("5")
 
 [node name="Rain" type="GPUParticles3D" parent="."]
 visible = false

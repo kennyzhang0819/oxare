@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode specular_disabled;
 
 // The endless plane a room stands on: still water a finger deep over wide pale tiles, mirroring the sky and what stands in
 // it. It rides along with the camera, its tiles fixed in the world, and melts into the haze like the sea.
@@ -35,6 +36,11 @@ void fragment() {
 	METALLIC = mirror;
 	SPECULAR = 0.6;
 	ROUGHNESS = mix(0.06, 0.2, clamp(away / 120.0, 0.0, 1.0));
+	// The low sun lies along the water as a soft path of light; its own hard glint would only be a blot.
+	vec3 up = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz + 0.12 * vec3(a.x + b.x - 1.0, 0.0, a.y + b.y - 1.0));
+	vec3 bounce = reflect((INV_VIEW_MATRIX * vec4(-VIEW, 0.0)).xyz, up);
+	float glow = pow(max(dot(normalize(bounce * vec3(1.0, 0.45, 1.0)), normalize(to_sun * vec3(1.0, 0.45, 1.0))), 0.0), 90.0);
+	EMISSION = sun_color * glow * 0.32;
 	// The scene's own fog never quite covers it, which would leave a line along the horizon.
 	vec3 ray = (INV_VIEW_MATRIX * vec4(-VIEW, 0.0)).xyz;
 	FOG = vec4(haze + sun_color * halo(dot(ray, to_sun)), max(1.0 - exp(-away * haze_density), smoothstep(120.0, 600.0, away)));

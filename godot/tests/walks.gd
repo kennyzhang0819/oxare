@@ -4,7 +4,7 @@ extends RefCounted
 
 const WALKS := {
 	"dusk/01_arrival": [
-		{"to": Vector2(0, 2.4)}, {"to": Vector2(3.6, 0.2)}, {"to": Vector2(4, -2.6), "jump": true}, {"to": Vector2(4, -5.6), "jump": true}, {"to": Vector2(2.9, -5.6)}, {"to": Vector2(-1.7, -5.6), "jump": true},
+		{"to": Vector2(-1.8, 2.6)}, {"to": Vector2(3.6, 0.2)}, {"to": Vector2(4, -2.6), "jump": true}, {"to": Vector2(4, -5.6), "jump": true}, {"to": Vector2(2.9, -5.6)}, {"to": Vector2(-1.7, -5.6), "jump": true},
 		{"to": Vector2(-1.7, -9)}, {"to": Vector2(0, -10.5)}, {"to": Vector2(0, -12.8)}],
 	"dusk/02_weight": [
 		{"to": Vector2(3.6, 5.8)}, {"do": "use"}, {"to": Vector2(-2.6, 3.7)}, {"to": Vector2(-2.95, 3.6), "near": 0.12}, {"do": "use"}, {"to": Vector2(-1, 1.6)}, {"to": Vector2(0, 1.2), "when": "get_node(\"CourtGate\").is_open()"}, {"to": Vector2(0, -4.2)},

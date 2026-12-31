@@ -37,7 +37,7 @@ margin = 0.05
 
 [node name="Camera" type="Camera3D" parent="Eye/Arm"]
 current = true
-fov = 50.0
+fov = 56.0
 near = 0.1
 far = 2000.0
 

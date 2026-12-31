@@ -1,9 +1,12 @@
 @tool
 class_name Wall
 extends StaticBody3D
-# A block of pale stone, for walls, ledges and steps, any size. Its origin is the middle of its underside.
+# A block of pale stone with a cap, for walls, ledges and steps, any size. Its origin is the middle of its underside.
 
-const _ROUND := 0.05
+const _ROUND := 0.04
+# How high its cap is, and how far that stands out.
+const _CAP := 0.14
+const _OUT := 0.05
 
 @export var size := Vector3(4, 3.4, 0.6):
 	set(v):
@@ -17,6 +20,11 @@ func _ready() -> void:
 
 func _build() -> void:
 	Made.clear(self)
-	var at := Transform3D(Basis.IDENTITY, Vector3(0, size.y / 2, 0))
-	Made.mesh(self, Model.shared("wall %s" % size, func(m: Model) -> void: m.add(Surf.rounded_box(size, _ROUND, 2), Paint.STONE)), at)
-	Made.shape(self, Made.box(size), at)
+	Made.mesh(self, Model.shared("wall %s" % size, _draw))
+	Made.shape(self, Made.box(size), Transform3D(Basis.IDENTITY, Vector3(0, size.y / 2, 0)))
+
+
+func _draw(m: Model) -> void:
+	var low := size.y - _CAP
+	m.put(Surf.rounded_box(Vector3(size.x, low, size.z), 0.02, 1), Paint.STONE, Vector3(0, low / 2, 0))
+	m.put(Surf.rounded_box(Vector3(size.x + 2 * _OUT, _CAP, size.z + 2 * _OUT), _ROUND, 2), Paint.CAP, Vector3(0, size.y - _CAP / 2, 0))

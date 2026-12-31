@@ -2,6 +2,8 @@
 
 `godot/` is the game on Godot 4.8, built the way Godot wants it: levels, pieces and screens are scenes, the look is a resource, and levels are made in Godot's own editor. The web version in `src/` is where it came from and still works by itself.
 
+It is a puzzle game on foot now: a small figure alone on an endless plane at dusk, with nothing to fall off. Its levels are **rooms**, in `levels/dusk/`. The game it grew out of, with a ball and levels in the sky, is still in it, as the sets after that.
+
 ## Run it
 
 Install [Godot 4.8](https://godotengine.org/download) (the standard build), open `godot/project.godot` and press Play. Or from the repo root:
@@ -13,9 +15,54 @@ godot --path godot
 
 The very first import complains that the theme's fonts and icons can't be loaded, as it reaches the theme before them. It only does so once.
 
-WASD or the arrow keys, a gamepad, or a finger on the joystick roll the ball; the mouse or a drag turns the view. R goes back to the start or the last star collected, Esc pauses, F11 is fullscreen.
+| | On foot | The ball |
+| --- | --- | --- |
+| WASD, arrows, left stick | run | roll, and turn the view |
+| Mouse, drag, right stick | turn the view; the wheel goes nearer | turn the view |
+| Space, A | jump, higher when held | |
+| E, X | pick up a lantern, put it down | |
+| Q, B | leave an echo, go back to it | |
+| R | start over, empty-handed | back to the last star |
 
-Run from the project (not from an exported build), **T** opens the feel dials while playing. Save there writes them to `ball/feel.tres`.
+Esc pauses, F11 is fullscreen. On a touch screen there is a joystick, and a button for each of the others.
+
+Run from the project (not from an exported build), **T** opens the dials of whoever is played. Save there writes them to `hero/moves.tres` or `ball/feel.tres`.
+
+## Making rooms
+
+Make one like any level (below), but with `level/room.gd` on its root, a `Room`. It stands on a plane at height 0; there are no platforms to build.
+
+- It needs a `marks/start` with *Flush* on, turned the way the hero first looks, and one `room/halo`, the way out. With stars in the room the halo stays dark until they are all collected.
+- *Echoes* on the root lets the hero leave one. *Hint* is a few words shown as it opens, for what is new in it.
+- Things that belong together get the same *Hue*: a plate, its wire and its gate. That is what the colours are for; stars are gold.
+
+| | |
+| --- | --- |
+| `room/wall` | pale stone, any size: walls, ledges, steps |
+| `room/lantern` | a cage to carry, and to stand on; it weighs a plate down. 1 high |
+| `room/halo` | the way out |
+| `interactables/plate`, `wire`, `star`, `machines/shutter` and the rest | as below |
+
+What the hero can do, and so what a wall has to be:
+
+| Height | |
+| --- | --- |
+| up to 1.55 | jumped onto from the ground |
+| up to 2.5 | jumped onto off a lantern |
+| 2.8 | not at all: walls are this high |
+| 4 | how far it jumps, on the level |
+
+**The echo** is one key with two meanings. It stands where the hero stood and weighs a plate down, and it is a way back: over a wall, out of somewhere shut, and with whatever the hero carries. There is only ever one. The hero walks through it. R always gets one out of being shut in.
+
+| Room | Brings |
+| --- | --- |
+| 1 Arrival | running, jumping, stars |
+| 2 Weight | a lantern on a plate, and as a step |
+| 3 Echo | an echo on a plate |
+| 4 The way back | going in where there is no way out, and coming back with something |
+| 5 Through | three gates, each needing the one before: the lantern has to stay in there without you |
+
+`tests/walks.gd` has the way through each of them, step by step. A new room needs one.
 
 ## Making levels
 
@@ -34,9 +81,9 @@ To bring over a level made in the web version's editor, from the repo root: `god
 
 ## How a level runs on light
 
-The first set, `levels/first_light/`, is built on this and the web version has none of it.
+Rooms and the ball's first set, `levels/first_light/`, are built on this. The web version has none of it.
 
-- A level with **stars** in it keeps its goal shut until the ball has touched every one. The level finds them by itself; nothing needs connecting. They are counted at the top of the view. A ball that falls comes back to the mark of the last star it touched, unless that rides on a `mover` or `rig`: give the deck before it one of its own.
+- A level with **stars** in it keeps its goal shut until the ball has touched every one. The level finds them by itself; nothing needs connecting. They are counted at the top of the view. The ball, when it falls, comes back to the mark of the last star it touched, unless that rides on a `mover` or `rig`: give the deck before it one of its own.
 - A **wire** carries light from a star, plate or winch to machines. Drag it in, draw its curve from one to the other, and set *From* and *To* in the inspector. The light runs along it at 90 units a second, just slow enough to see where it goes, and is gone at once.
 - A **machine** needs light from every wire that ends at it.
 - A level can give one *Hint*, a few words shown as it opens. Give one only to a level that brings something new.
@@ -94,10 +141,11 @@ Most are in `levels/workshop/01_steelyard.tscn`, one after another.
 | | |
 | --- | --- |
 | `pieces/` | the pieces, by kind: `obstacles/` are in the way, `interactables/` are for using, `machines/` run on light, `launchers/`, `loose/` and `rails/` come from the original; `made.gd` is how each builds itself from its settings |
-| `level/` | `Level`, the root of every level scene, and the catalog's resources |
+| `level/` | `Level`, the root of a level for the ball, `Room` of one on foot, and the catalog's resources |
 | `levels/` | the levels, their pictures and the catalog |
-| `ball/` | the ball and `feel.tres`, the dials it is played by |
-| `play/`, `menu/` | playing a level; the title and level select |
+| `ball/` | the ball and `feel.tres`, its dials |
+| `hero/` | the one on foot: `hero.gd` is what it does, `figure.gd` what it looks like and how it moves, `echo` what it leaves, `moves.tres` its dials |
+| `play/`, `menu/` | playing a level, `play.tscn` with the ball and `walk.tscn` on foot; the title and level select |
 | `ui/` | the theme, the smoked glass, the options |
 | `globals/` | `Game` goes from screen to screen, `Settings` remembers choices and best times (`user://oxare.cfg`) |
 | `styles/`, `world/` | the look ([styles.md](styles.md)), and the sky, sea, sun and rain it dresses |
@@ -128,7 +176,7 @@ Forward+, with four levels of quality in the options (`world/quality.gd`): resol
 godot --headless --path godot --fixed-fps 120 --script res://tests/run.gd
 ```
 
-They play every level's start, roll a bot through each level of the first set to its end by the stops in `tests/routes.gd`, run each piece's physics, measure that the ball stands out, and go through the screens from title to finish. A script error anywhere fails them too. After `--`, `part=1/4` runs a quarter, so four can run at once, and `only=tube` the cases whose name contains "tube". A fresh clone or a new `class_name` needs the import above first.
+They play every level's start, solve every room with a bot on foot (`tests/walks.gd`) and roll one through the ball's first set (`tests/routes.gd`), run each piece's physics, measure that the ball stands out, and go through the screens from title to finish. A script error anywhere fails them too. After `--`, `part=1/4` runs a quarter, so four can run at once, and `only=tube` the cases whose name contains "tube". A fresh clone or a new `class_name` needs the import above first.
 
 ## Export
 

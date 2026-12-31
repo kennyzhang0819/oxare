@@ -28,6 +28,8 @@ const _HALO := 1.62
 const _KNOT := Vector3(0.07, 1.02, 0.11)
 const _TAIL := 9
 const _PIECE := 0.1
+# The wind over the plane, that nothing stops.
+const _BREEZE := Vector3(2.6, 0, -1.1)
 # How far it goes on two steps, slowly and at a run.
 const _STRIDE := Vector2(0.9, 2.3)
 const _RUN := 6.5
@@ -49,7 +51,8 @@ var _hang := Vector3.ZERO
 var _tail := PackedVector3Array()
 var _tail_was := PackedVector3Array()
 var _lay_was := Basis.IDENTITY
-var _ribbon := ImmediateMesh.new()
+# A bone to each point: a mesh made afresh every frame would cost the renderer far more than one that is only posed.
+var _spine: Skeleton3D
 
 var _body := Node3D.new()
 var _head := Node3D.new()
@@ -70,7 +73,7 @@ func _ready() -> void:
 	Made.mesh(_head, Model.shared("figure head", _draw_head))
 	Made.mesh(_body, Model.shared("figure scarf", func(m: Model) -> void:
 		m.add(Surf.smooth(Geo.torus(0.112, 0.052, 12, 28)), SCARF, Transform3D(Basis(Vector3.RIGHT, -0.12) * Basis.from_scale(Vector3(1.05, 0.95, 1)), Vector3(0, 1.015, 0.005)))))
-	Made.mesh(self, _ribbon)
+	_make_ribbon()
 	_tail.clear()
 	for k in _TAIL + 1:
 		_tail.push_back(_KNOT + Vector3(0, -k * _PIECE, 0.02 * k))
@@ -124,7 +127,7 @@ func move(delta: float) -> void:
 	var tip := Basis(Vector3.RIGHT, _lean.y * 0.24) * Basis(Vector3.BACK, -_lean.x * 0.18)
 	_body.transform = Transform3D(tip * turn, Vector3(0, up, 0))
 	_coat.scale = Vector3(1 - _squash * 0.6, 1 + _squash * 0.7, 1 - _squash * 0.6)
-	_coat.set_instance_shader_parameter(&"sway", tip.inverse() * _hang)
+	_coat.set_instance_shader_parameter(&"sway", tip.inverse() * (_hang + _breeze() * 0.012))
 	_head.transform = Transform3D(Basis(Vector3.RIGHT, -_lean.y * 0.16 + clampf(speed.y * 0.03, -0.25, 0.2) * _air + 0.03 * sin(_time * 1.3) * (1 - going)), Vector3(0, _HEAD + _squash * 0.4, 0))
 	_halo.transform = Transform3D(Basis(Vector3.RIGHT, 0.2 + _hang.z * 1.4) * Basis(Vector3.BACK, -_hang.x * 1.4), (_body.transform * Vector3(0, _HALO, 0.02)) + _hang * 0.5 + Vector3(0, 0.022 * sin(_time * 2.4) - _squash * 0.3, 0))
 	for i in 2:
@@ -132,19 +135,20 @@ func move(delta: float) -> void:
 		_swing(i, fast, going)
 	if delta > 0:
 		_trail(minf(delta, 1.0 / 30))
-	_draw_ribbon()
+	_pose_ribbon()
 
 
 # The scarf drags behind in the wind of its going, and keeps its place in the world as the figure turns under it.
 func _trail(delta: float) -> void:
 	var turned := (global_basis.inverse() * _lay_was).orthonormalized()
+	var breeze := _breeze()
 	_lay_was = global_basis
 	_tail[0] = _body.transform * _KNOT
 	for k in range(1, _TAIL + 1):
 		var at := turned * _tail[k]
 		var was := turned * _tail_was[k]
 		var flutter := Vector3(sin(_time * 9 - k * 0.9), 0.5 * sin(_time * 7 - k * 0.7), 0) * (0.6 + 0.5 * speed.length())
-		var pull := Vector3(0, -7, 0) - speed * 3.4 + flutter
+		var pull := Vector3(0, -7, 0) - speed * 3.4 + breeze + flutter
 		_tail_was[k] = at
 		_tail[k] = at + (at - was) * 0.9 + pull * delta * delta
 	for turn in 4:
@@ -164,29 +168,59 @@ func _trail(delta: float) -> void:
 			_tail[k].y = maxf(_tail[k].y, 0.03)
 
 
-func _draw_ribbon() -> void:
-	_ribbon.clear_surfaces()
-	_ribbon.surface_begin(Mesh.PRIMITIVE_TRIANGLES, SCARF)
-	var left := PackedVector3Array()
-	var right := PackedVector3Array()
-	var faces := PackedVector3Array()
+# The wind as it blows on it, in gusts.
+func _breeze() -> Vector3:
+	return global_basis.inverse() * _BREEZE * (0.8 + 0.45 * sin(_time * 1.1) + 0.25 * sin(_time * 2.7))
+
+
+func _make_ribbon() -> void:
+	_spine = Skeleton3D.new()
+	Made.child(self, _spine)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	var pos := PackedVector3Array()
+	var normal := PackedVector3Array()
+	var bones := PackedInt32Array()
+	var weights := PackedFloat32Array()
+	var idx := PackedInt32Array()
+	for face: float in [1.0, -1.0]:
+		var first := pos.size()
+		for k in _TAIL + 1:
+			var wide := lerpf(0.045, 0.075, float(k) / _TAIL)
+			for x: float in [-wide, wide]:
+				pos.push_back(Vector3(x, 0, 0.004 * face))
+				normal.push_back(Vector3(0, 0, face))
+				bones.append_array([k, 0, 0, 0])
+				weights.append_array([1.0, 0.0, 0.0, 0.0])
+		for k in _TAIL:
+			var a := first + 2 * k
+			idx.append_array([a, a + 1, a + 3, a, a + 3, a + 2] if face > 0 else [a, a + 3, a + 1, a, a + 2, a + 3])
+	arrays[Mesh.ARRAY_VERTEX] = pos
+	arrays[Mesh.ARRAY_NORMAL] = normal
+	arrays[Mesh.ARRAY_BONES] = bones
+	arrays[Mesh.ARRAY_WEIGHTS] = weights
+	arrays[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.surface_set_material(0, SCARF)
 	for k in _TAIL + 1:
-		var along := (_tail[mini(k + 1, _TAIL)] - _tail[maxi(k - 1, 0)]).normalized()
-		var side := along.cross(Vector3.BACK if absf(along.z) < 0.7 else Vector3.UP).normalized()
-		if side.x > 0:
+		_spine.add_bone("tail %d" % k)
+	var ribbon := MeshInstance3D.new()
+	ribbon.mesh = mesh
+	ribbon.custom_aabb = AABB(Vector3(-1.4, -0.5, -1.4), Vector3(2.8, 3, 2.8))
+	_spine.add_child(ribbon)
+	ribbon.skin = _spine.create_skin_from_rest_transforms()
+	ribbon.skeleton = NodePath("..")
+
+
+# Each bone looks down the scarf (+y up it), its flat side out.
+func _pose_ribbon() -> void:
+	for k in _TAIL + 1:
+		var up := (_tail[maxi(k - 1, 0)] - _tail[mini(k + 1, _TAIL)]).normalized()
+		var side := up.cross(Vector3.BACK if absf(up.z) < 0.7 else Vector3.UP).normalized()
+		if side.x < 0:
 			side = -side
-		var wide := lerpf(0.045, 0.075, float(k) / _TAIL)
-		left.push_back(_tail[k] + side * wide)
-		right.push_back(_tail[k] - side * wide)
-		faces.push_back(side.cross(along))
-	for k in _TAIL:
-		for way: float in [1.0, -1.0]:
-			var a := [left[k], right[k], right[k + 1], left[k + 1]]
-			var n := [faces[k], faces[k], faces[k + 1], faces[k + 1]]
-			for i: int in ([0, 1, 2, 0, 2, 3] if way > 0 else [0, 2, 1, 0, 3, 2]):
-				_ribbon.surface_set_normal(n[i] * way)
-				_ribbon.surface_add_vertex(a[i])
-	_ribbon.surface_end()
+		_spine.set_bone_pose(k, Transform3D(Basis(side, up, side.cross(up)), _tail[k]))
 
 
 # One leg: its foot goes round, back along the ground and forward through the air; its knee is where that leaves it.

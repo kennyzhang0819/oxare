@@ -65,23 +65,21 @@ func screens() -> void:
 	var cards := menu.get_node(^"%Levels/%Cards").get_children()
 	_check(cards.size() == Game.CATALOG.shown()[0].shown().size(), "%d cards" % cards.size())
 
+	# A room, on foot.
 	await _press(cards[0])
 	var play: Play = run.current_scene
 	await _steps(150)
 	var from := play._who.global_position
-	Input.action_press(&"roll_forward")
-	Input.action_press(&"steer_right")
+	_check(not play._hud.get_node(^"Run").visible and play._hud.get_node(^"%Keys").visible, "a room shows the clock, or not the keys")
+	Input.action_press(&"move_forward")
+	await _steps(60)
+	Input.action_release(&"move_forward")
+	_check(play._who.global_position.z < from.z - 2, "the hero does not run")
+	await _steps(30)
+	await _act(&"jump")
+	await _steps(12)
+	_check(play._who.global_position.y > 0.5, "the hero does not jump")
 	await _steps(120)
-	Input.action_release(&"roll_forward")
-	Input.action_release(&"steer_right")
-	_check(play._who.global_position.distance_to(from) > 1, "the throttle does not roll the ball")
-	_check(is_equal_approx(play._camera.heading, play.level.start_place().basis.get_euler().y - Settings.turn_speed), "steering right for a second turned the view to %.3f" % play._camera.heading)
-
-	# Shot off to its right by a speed pad, the ball is looked at the way it went.
-	play._who.boosted.emit(Vector3(cos(play._camera.heading), 0, -sin(play._camera.heading)))
-	var before: float = play._camera.heading
-	await _steps(90)
-	_check(absf(play._camera.heading - before + PI / 2) < 0.02, "the view does not swing round after a boost")
 
 	await _act(&"pause")
 	_check(run.paused and play._pause.visible, "it does not pause")
@@ -92,22 +90,44 @@ func screens() -> void:
 	_check(not run.paused and not play._pause.visible, "it does not resume")
 
 	await _act(&"back_to_start")
-	await _steps(120)
-	_check(play.falls == 1 and play._who.global_position.distance_to(from) < 0.1, "it does not go back to the start")
+	await _steps(60)
+	_check(play._who.global_position.distance_to(from) < 0.1, "it does not go back to the start")
 
-	var goal: Goal = play.level.find_children("*", "Goal", true, false)[0]
-	_check(not goal.is_open(), "the goal is open before its stars are collected")
+	var out: Halo = play.level.find_children("*", "Halo", true, false)[0]
+	_check(not out.is_open(), "the way out is open before the stars are collected")
 	for star: Star in play.level.find_children("*", "Star", true, false):
 		star.collect()
 	await _steps(4)
-	_check(goal.is_open() and play._hud._pips.got == play.level.stars, "its stars do not open the goal")
-	PhysicsServer3D.body_set_state(play._who.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, Transform3D(Basis.IDENTITY, goal.global_position + Vector3(0, 1.5, 0)))
+	_check(out.is_open() and play._hud._pips.got == play.level.stars, "the stars do not open the way out")
+	(play._who as Hero).place(Transform3D(Basis.IDENTITY, out.global_position))
 	await _steps(10)
-	_check(play._finish.visible, "the goal does not finish it")
+	_check(play._finish.visible, "the way out does not finish it")
 	_check(Settings.best_time(play.entry.id()) == play.time, "the time is not remembered")
 	await _press(play._finish.get_node(^"%Next"))
 	play = run.current_scene
 	_check(play.entry == Game.CATALOG.shown()[0].shown()[1], "next is not the next level")
+
+	# And a level for the ball.
+	Game.play("res://levels/first_light/01_spark.tscn")
+	await _settled()
+	play = run.current_scene
+	await _steps(150)
+	from = play._who.global_position
+	Input.action_press(&"roll_forward")
+	Input.action_press(&"steer_right")
+	await _steps(120)
+	Input.action_release(&"roll_forward")
+	Input.action_release(&"steer_right")
+	_check(play._who.global_position.distance_to(from) > 1, "the throttle does not roll the ball")
+	_check(is_equal_approx(play._camera.heading, play.level.start_place().basis.get_euler().y - Settings.turn_speed), "steering right for a second turned the view to %.3f" % play._camera.heading)
+	# Shot off to its right by a speed pad, the ball is looked at the way it went.
+	(play._who as Ball).boosted.emit(Vector3(cos(play._camera.heading), 0, -sin(play._camera.heading)))
+	var before: float = play._camera.heading
+	await _steps(90)
+	_check(absf(play._camera.heading - before + PI / 2) < 0.02, "the view does not swing round after a boost")
+	await _act(&"back_to_start")
+	await _steps(120)
+	_check(play.falls == 1 and play._who.global_position.distance_to(from) < 0.1, "the ball does not go back to the start")
 
 	await _act(&"pause")
 	await _press(play._pause.get_node(^"%Levels"))
@@ -119,4 +139,4 @@ func screens() -> void:
 	Settings.path = usual
 	Settings._file = kept
 	DirAccess.remove_absolute(_FILE)
-	run.result("screens", _wrong.is_empty(), ", ".join(_wrong) if _wrong else "title, levels, playing, pause, fall, finish, next, leave")
+	run.result("screens", _wrong.is_empty(), ", ".join(_wrong) if _wrong else "title, levels, a room on foot, pause, finish, next, the ball, leave")

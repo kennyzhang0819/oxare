@@ -36,7 +36,7 @@ script = ExtResource("level")
 echoes = true
 
 [node name="Picture" type="Camera3D" parent="."]
-transform = Transform3D(0.765544, -0.369094, 0.526983, 0, 0.819081, 0.573678, -0.643383, -0.439176, 0.627043, 16, 16, 17)
+transform = Transform3D(0.782601, -0.351727, 0.513638, 0, 0.82509, 0.565002, -0.622524, -0.442171, 0.645716, 13.5, 14, 18)
 fov = 48.0
 
 [node name="Start" parent="." instance=ExtResource("p1")]
@@ -159,6 +159,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, 6.6)
 
 [node name="Star1" parent="." instance=ExtResource("p7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0, -4.4)
+hue = 2
 
 [node name="Halo" parent="." instance=ExtResource("p8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)

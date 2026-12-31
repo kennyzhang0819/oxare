@@ -1,12 +1,23 @@
 # The look
 
-One look for the whole game: rain over plain metal, in grey. It is kept in one file, a resource of the type `Style` (`styles/style.gd`) with every colour, light and weather setting in it, each with a tooltip in the inspector. Turning one while a level is open in the editor shows at once.
+A look is one file, a resource of the type `Style` (`styles/style.gd`) with every colour, light and weather setting in it, each with a tooltip in the inspector. Turning one while a level is open in the editor shows at once. `Level.look()` says which one a level is seen in.
 
-The one in use is `styles/rain.tres`, named in `world/world.gd`. `styles/twilight.tres` is the same in blue, tried and kept.
+- **Dusk** (`styles/dusk.tres`) is the game's: rooms on an endless plane of still water that mirrors a light blue sky going pink, pale stone, and far off in the haze arches, columns and one great ring (`world/far.gd`). Calm, a little sad.
+- **Rain** (`styles/rain.tres`) is what the ball's levels hang in: grey, rain over plain metal.
+
+## The hero
+
+`hero/figure.gd` builds it from simple shapes and moves it by hand every frame, from how fast it goes and whether it stands on something: black hair over one eye with one pink lock, a dark coat, a pink scarf in the wind, a halo. The scarf is posed by bones. Never make its mesh afresh every frame: the renderer then prepares it anew each time, which cost 180 ms a frame. Its echo is the same figure in light (`hero/echo.gdshader`).
+
+## Colours mean something
+
+In a room everything is stone, water and sky but for this: what belongs to one circuit has one of the four colours, rose, gold, aqua or violet (*Hue*, `Paint.Hue`), dull until it has light and bright when it does. Stars are gold. Nothing is coloured only to look nice.
 
 ## Dark is in your way, lit is yours
 
 The one rule a player has to learn, so every piece keeps to it:
+
+This holds for the pieces of both looks, rooms and the ball's levels.
 
 - **Obstacles** are dark metal and have no light anywhere. They stand, sweep, rise or swing in the way: barrier, blockade, posts, pillar, column, block, sweeper (`spinner`), press (`piston`), pendulum, turnstile, capsule (`bean`), the weight on a chain (`gate`), and the `fence`. A check fails one that has anything but dark metal on it.
 - **Interactables** are white metal with light in them. The ball collects them, presses them, pushes them, or is thrown by them: star, plate, cell, winch, speed pad (`booster`), ramp (`kicker`), jump pad, bumper, magnet.

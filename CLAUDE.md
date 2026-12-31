@@ -1,6 +1,6 @@
 # Oxare
 
-Ball-rolling sky puzzle game, in two versions: the Godot one in `godot/` (Godot 4.8, GDScript, Jolt), which is the one being developed, and the original web one in `src/` (TypeScript + Vite + Three.js + Rapier). Art is procedural geometry, no models or photos.
+Puzzle game, in two versions: the Godot one in `godot/` (Godot 4.8, GDScript, Jolt), which is the one being developed, and the original web one in `src/` (TypeScript + Vite + Three.js + Rapier), a ball-rolling sky puzzle. Art is procedural geometry, no models or photos.
 
 ## Godot (`godot/`)
 
@@ -8,9 +8,10 @@ Ball-rolling sky puzzle game, in two versions: the Godot one in `godot/` (Godot 
 - On every change run the checks: `godot --headless --path godot --fixed-fps 120 --script res://tests/run.gd` (`-- part=1/4` splits it; a fresh clone or a new `class_name` needs `godot --headless --path godot --import` first).
 - Levels are scenes (`levels/`) of piece scenes (`pieces/`), edited in Godot's editor. Prefer Godot's own way: nodes, signals, resources, scenes and the inspector, before code that does it by hand.
 - Pieces are `@tool` scripts that build themselves from exported settings in `_build()`. Everything generated goes through `Made`, or it is saved into the level.
-- The game is its own now, not a remake: the ball carries light through dead machinery. Its stars collected open the goal; plates, winches and stars make light, wires carry it, machines run on it (docs/godot.md "How a level runs on light"). New levels go in `levels/first_light/`, one new idea each, with a route for the bot in `tests/routes.gd`; the old sets are hidden, not deleted.
-- One look everywhere: rain and minimalist metal in grey, no colour (docs/styles.md). Dark is in your way, lit is yours: obstacles are dark metal with no light in them, interactables white with light, machines dark until they have it. Every piece is built from the one stock in `Machined` and painted with `Paint`'s materials only, with nothing drawn on it.
-- Feel numbers are in `ball/feel.tres` (T while playing turns them live).
+- The game is on foot now: a hero (`hero/`) on an endless plane, no falling, Space to jump, and the focus is on puzzles (docs/godot.md "Making rooms"). Levels are `Room`s in `levels/dusk/`, one new idea each, with the way through for the bot in `tests/walks.gd`. The ball and its sets are still in the game; keep them working.
+- Its own mechanic is the echo: one key leaves a copy of the hero that weighs plates down, and goes back to it with whatever is carried.
+- Two looks (docs/styles.md): dusk for rooms, light blue going pink, where colour says which plate opens which gate; rain in grey for the ball's levels. Dark is in your way, lit is yours, in both. Pieces are built from the one stock in `Machined` and painted with `Paint`'s materials only, with nothing drawn on them. What is touched answers in the same moment.
+- Feel numbers are in `hero/moves.tres` and `ball/feel.tres` (T while playing turns them live).
 - The rules below on seams, units, feel, controls and comments hold for both versions.
 
 ## Web (`src/`)

@@ -20,6 +20,13 @@ const _THICK := 0.105
 const _TURN := 0.22
 const _BOB := 0.06
 
+## Its colour, and its mark's.
+@export var hue := Paint.Hue.LIGHT:
+	set(v):
+		hue = v
+		if is_node_ready():
+			_tint()
+
 var power := 0.0
 
 var _star: MeshInstance3D
@@ -38,12 +45,18 @@ func _ready() -> void:
 	_wave = Made.mesh(self, Model.shared("star wave", func(m: Model) -> void:
 		m.add(Surf.ring(1, 0.9, 64), Paint.WAVE, Transform3D(Surf.FLAT, Vector3(0, 0.03, 0)))), Transform3D.IDENTITY, false)
 	_wave.visible = false
+	_tint()
 	set_process(not Engine.is_editor_hint())
 	_zone.body_entered.connect(func(body: Node3D) -> void:
 		collect()
 		# Not where something will have carried it off. On foot there is no falling, and a mark can be somewhere shut.
 		if body is Ball and not Mover.carries(self):
 			body.come_back_to(global_position + Vector3.UP * (Ball.RADIUS + 0.3)))
+
+
+func _tint() -> void:
+	for part: MeshInstance3D in [_star, _mark]:
+		part.set_instance_shader_parameter(&"hue", hue)
 
 
 func _process(delta: float) -> void:

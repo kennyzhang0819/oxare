@@ -15,6 +15,7 @@ func _ready() -> void:
 func open(time: float, best: bool, falls: int, next: LevelEntry) -> void:
 	%Time.text = Settings.time_text(time)
 	%Best.visible = best
+	%Falls.visible = falls >= 0
 	%Falls.text = "No falls" if falls == 0 else "1 fall" if falls == 1 else "%d falls" % falls
 	%Next.visible = next != null
 	if next:

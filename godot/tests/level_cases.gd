@@ -24,7 +24,11 @@ func all() -> Array[Array]:
 
 
 func opens(entry: LevelEntry) -> void:
-	var w := World.new(run, (load(entry.scene) as PackedScene).instantiate())
+	var level: Level = (load(entry.scene) as PackedScene).instantiate()
+	if level is Room:
+		_room_opens(entry, level)
+		return
+	var w := World.new(run, level)
 	var pad := w.piece("Start")
 	var way := -pad.global_basis.z
 	await w.go(240)
@@ -43,6 +47,17 @@ func opens(entry: LevelEntry) -> void:
 	var high := rest.y - pad.global_position.y if is_instance_valid(pad) else rest.y
 	var want := Ball.RADIUS if is_instance_valid(pad) and pad.flush else Start.REST
 	run.result("level %s" % entry.id(), absf(high - want) < 0.02 and rolled > 1 and peak <= Ball.FEEL.max_speed + 0.01 and goals == 1 and warnings.is_empty(), "rests %.3f above its pad, rolled %.2f, peak %.2f" % [high, rolled, peak])
+
+
+# A room has a start on the plane and one way out, shut until its stars are collected.
+func _room_opens(entry: LevelEntry, room: Room) -> void:
+	run.root.add_child(room)
+	var start := room.start_place().origin
+	var out := room.find_children("*", "Halo", true, false)
+	var warnings := room._get_configuration_warnings()
+	var ok := out.size() == 1 and absf(start.y) < 0.01 and warnings.is_empty() and (out[0] as Halo).is_open() == (room.stars == 0)
+	room.free()
+	run.result("level %s" % entry.id(), ok, "starts at %s, %d way out" % [start, out.size()])
 
 
 func plays(id: String) -> void:
