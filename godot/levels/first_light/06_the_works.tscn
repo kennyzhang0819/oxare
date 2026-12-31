@@ -73,11 +73,11 @@ to = Vector3(0, 7, -14.6)
 masts = -2.5
 
 [node name="End" parent="." instance=ExtResource("p1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -20.4)
-size = Vector2(8, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -22.4)
+size = Vector2(8, 12)
 
 [node name="Goal" parent="." instance=ExtResource("p4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -22.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -26.2)
 
 [node name="Winch" parent="." instance=ExtResource("p5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 4.6)

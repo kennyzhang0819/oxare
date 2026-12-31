@@ -42,7 +42,7 @@ const ROUTES := {
 		{"to": Vector2(-1.2, 17)}, {"to": Vector2(0, 14.6)}, {"to": Vector2(0, 7)}, {"to": Vector2(2.6, 1)}, {"to": Vector2(7.4, 0), "near": 0.5},
 		{"to": Vector2(12.6, 0), "near": 0.3, "when": "get_node(\"Press1/Block\").position.y < 0.1"}, {"to": Vector2(16.6, 0), "near": 0.3, "when": "get_node(\"Press2/Block\").position.y < 0.1"}, {"to": Vector2(20.4, 0), "near": 0.3, "when": "get_node(\"Press3/Block\").position.y < 0.1"},
 		{"to": Vector2(22.8, 0), "near": 0.3, "when": "get_node(\"Lift/Block\").position.y < 0.1"}, {"to": Vector2(26, 0), "when": "get_node(\"Lift/Block\").position.y > 2.45"}, {"to": Vector2(29, 0)}, {"to": Vector2(26, -4.4)}, {"to": Vector2(9, -4.5)}, {"to": Vector2(4, -4.5), "speed": 3.0},
-		{"to": Vector2(0, -4.6), "speed": 3.0, "near": 0.3}, {"to": Vector2(0, -19), "speed": 0.5}, {"to": Vector2(0, -22.2)}],
+		{"to": Vector2(0, -4.6), "speed": 3.0, "near": 0.3}, {"to": Vector2(0, -19), "speed": 0.5}, {"to": Vector2(0, -26.2)}],
 }
 
 
