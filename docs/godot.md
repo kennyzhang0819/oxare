@@ -49,8 +49,9 @@ What the hero can do, and so what a wall has to be:
 | --- | --- |
 | up to 1.55 | jumped onto from the ground |
 | up to 2.5 | jumped onto off a lantern |
-| 2.8 | not at all: walls are this high |
-| 4 | how far it jumps, on the level |
+| 2.8 | not at all: walls and gates are this high |
+
+It leaps 5 across at the very best. So whatever it can stand on is 6 away from a wall it must not get over, or it goes in along the top. It reaches 1.75 for a lantern, but not through a wall or a shut gate.
 
 **The echo** is one key with two meanings. It stands where the hero stood and weighs a plate down, and it is a way back: over a wall, out of somewhere shut, and with whatever the hero carries. There is only ever one. The hero walks through it. R always gets one out of being shut in, and puts the lanterns back.
 
@@ -59,10 +60,12 @@ What the hero can do, and so what a wall has to be:
 | 1 Arrival | running, jumping, stars |
 | 2 Weight | a lantern on a plate, and as a step |
 | 3 Echo | an echo on a plate |
-| 4 The way back | going in where there is no way out, and coming back with something |
-| 5 Through | three gates, each needing the one before: the lantern has to stay in there without you |
+| 4 The way back | a gate that needs two weights, with the second one somewhere that has no way out |
+| 5 Through | three gates, each opened from behind the one before |
 
-`tests/walks.gd` has the way through each of them, step by step. A new room needs one.
+A gate with several wires opens when all of them are lit.
+
+`tests/walks.gd` has a way through each of them, step by step. A new room needs one. It only shows that a room can be solved: look for the ways round its idea yourself.
 
 ## Making levels
 

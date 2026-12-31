@@ -21,6 +21,13 @@ func _ready() -> void:
 			_show_options(false))
 
 
+# Along the bottom, but for a touch screen that has none.
+func list_keys(keys: Dictionary[String, String]) -> void:
+	%Keys.text = "\n".join(keys.keys())
+	%What.text = "\n".join(keys.values())
+	%KeyList.visible = not DisplayServer.is_touchscreen_available()
+
+
 func _show_options(on: bool) -> void:
 	_options.visible = on
 	_main.visible = not on

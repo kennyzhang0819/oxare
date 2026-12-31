@@ -19,6 +19,8 @@ const _LIFT := 1.6
 const _HELD := 1.56
 # A plate this near takes what is put down by it.
 const _SNAP := 0.9
+# It reaches from this high, and never through a wall or a shut gate.
+const _REACHES_FROM := 1.5
 
 var way := Vector3.ZERO
 var held: Lantern
@@ -28,6 +30,8 @@ var _facing := 0.0
 var _asked := INF
 var _since := INF
 var _pressing := false
+# It was set down somewhere else: is_on_floor() still speaks of where it was.
+var _moved := false
 var _home := Transform3D.IDENTITY
 
 @onready var _figure: Figure = $Figure
@@ -77,7 +81,8 @@ func end_jump() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var stood := is_on_floor()
+	var stood := is_on_floor() and not _moved
+	_moved = false
 	_since = 0.0 if stood else _since + delta
 	_asked += delta
 	var flat := Vector3(velocity.x, 0, velocity.z)
@@ -148,7 +153,7 @@ func within_reach() -> Lantern:
 			continue
 		var ahead := flat.normalized().dot(Vector2(-sin(_facing), -cos(_facing))) if flat.length() > 0.3 else 1.0
 		var worth := ahead - flat.length() * 0.4 + off.y * 0.8
-		if ahead > -0.2 and worth > most:
+		if ahead > -0.2 and worth > most and _can_reach(one.global_position, one):
 			most = worth
 			best = one
 	return best
@@ -175,9 +180,19 @@ func _place_ahead() -> Vector3:
 		room.shape = box
 		room.transform = Transform3D(Basis.IDENTITY, at + Vector3.UP * (Lantern.SIZE / 2 + 0.03))
 		room.collision_mask = Layers.SOLID | Layers.PROP | Layers.BALL
-		if space.intersect_shape(room, 1).is_empty():
+		if space.intersect_shape(room, 1).is_empty() and _can_reach(at):
 			return at
 	return Vector3.INF
+
+
+# Nothing is between it and a lantern at `at`, but the lantern.
+func _can_reach(at: Vector3, one: Lantern = null) -> bool:
+	var but: Array[RID] = [get_rid()]
+	if one:
+		but.append(one.get_rid())
+	var from := global_position + Vector3.UP * _REACHES_FROM
+	var ray := PhysicsRayQueryParameters3D.create(from, at + Vector3.UP * Lantern.SIZE / 2, Layers.FLOOR | Layers.SOLID, but)
+	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 
 func _put(at: Vector3) -> void:
@@ -201,6 +216,9 @@ func echo() -> void:
 		left = null
 		global_position = to
 		velocity = Vector3.ZERO
+		# Or it could jump again from an echo it left in the air.
+		_since = INF
+		_moved = true
 		_figure.rotation.y = _facing
 		if held:
 			held.global_position = to + Vector3(0, _HELD, 0)

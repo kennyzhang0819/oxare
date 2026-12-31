@@ -31,6 +31,8 @@ func _build() -> void:
 	Made.clear(self)
 	if flush:
 		Made.mesh(self, Model.shared("start star", _draw_star))
+		# Godot warns about a body without a shape.
+		Made.shape(self, Made.box(Vector3(1, 0.01, 1))).disabled = true
 		return
 	Made.mesh(self, Model.shared("start", _draw))
 	Made.shape(self, Made.surface(Geo.revolve(_outline(), 48)))

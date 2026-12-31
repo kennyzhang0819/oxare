@@ -57,7 +57,7 @@ size = Vector3(2.1, 2.8, 0.5)
 
 [node name="FirstGate" parent="." instance=ExtResource("p3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0, -0.25)
-size = Vector2(2.4, 2.6)
+size = Vector2(2.4, 2.8)
 hue = 3
 
 [node name="FirstE" parent="." instance=ExtResource("p2")]
@@ -82,7 +82,7 @@ size = Vector3(2.1, 2.8, 0.5)
 
 [node name="SecondGate" parent="." instance=ExtResource("p3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.25)
-size = Vector2(2.4, 2.6)
+size = Vector2(2.4, 2.8)
 hue = 1
 
 [node name="SecondE" parent="." instance=ExtResource("p2")]
@@ -107,7 +107,7 @@ size = Vector3(2.1, 2.8, 0.5)
 
 [node name="ThirdGate" parent="." instance=ExtResource("p3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0, -0.25)
-size = Vector2(2.4, 2.6)
+size = Vector2(2.4, 2.8)
 hue = 2
 
 [node name="ThirdE" parent="." instance=ExtResource("p2")]

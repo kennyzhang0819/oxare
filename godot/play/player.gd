@@ -16,5 +16,9 @@ func _physics_process(delta: float) -> void:
 	ball.throttle = Input.get_axis(&"roll_back", &"roll_forward")
 
 
+func keys() -> Dictionary[String, String]:
+	return {"WASD": "roll and steer", "Mouse": "look", "R": "back to the last star"}
+
+
 func _look(by: Vector2) -> void:
 	camera.swing(by.x)
