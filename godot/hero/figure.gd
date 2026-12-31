@@ -37,7 +37,7 @@ const _RUN := 6.5
 # How it moves, set by whoever moves it: its speed in its own space, and what it is doing.
 var speed := Vector3.ZERO
 var grounded := true
-var holding := false
+var pushing := false
 
 var _phase := 0.0
 var _time := 0.0
@@ -100,21 +100,13 @@ func land(fast: float) -> void:
 
 
 # Stands just as another does at this moment.
-func pose_like(other: Figure) -> void:
-	for key: StringName in [&"speed", &"grounded", &"holding", &"_phase", &"_time", &"_lean", &"_squash", &"_air", &"_hold", &"_hang", &"_lay_was"]:
-		set(key, other.get(key))
-	_tail = other._tail.duplicate()
-	_tail_was = other._tail_was.duplicate()
-	move(0)
-
-
 func move(delta: float) -> void:
 	_time += delta
 	var flat := Vector2(speed.x, speed.z)
 	var fast := clampf(flat.length() / _RUN, 0, 1.2)
 	_phase = fposmod(_phase + flat.length() * delta / lerpf(_STRIDE.x, _STRIDE.y, minf(fast, 1)), 1)
 	_air = move_toward(_air, 0.0 if grounded else 1.0, delta * 9)
-	_hold = move_toward(_hold, 1.0 if holding else 0.0, delta * 7)
+	_hold = move_toward(_hold, 1.0 if pushing else 0.0, delta * 8)
 	_lean = _lean.lerp(flat / _RUN, 1 - exp(-10 * delta))
 	# A spring that takes up a landing.
 	_squash_speed += (-_squash * 260 - _squash_speed * 22) * delta
@@ -251,7 +243,7 @@ func _step(i: int, fast: float, going: float, tip: Basis, up: float) -> void:
 	_boots[i].transform = Transform3D(Basis.looking_at(way.lerp(Vector3.FORWARD, 1 - going) + Vector3(0, 0, -0.01)) * Basis(Vector3.RIGHT, pitch), foot)
 
 
-# One arm: against the leg on its side at a run, out in the air, up when it holds something.
+# One arm: against the leg on its side at a run, out in the air, ahead when it pushes something.
 func _swing(i: int, fast: float, going: float) -> void:
 	var out := i * 2 - 1.0
 	var root := _body.transform * Vector3(0.168 * out, _SHOULDER + _squash * 0.3, 0)
@@ -259,8 +251,8 @@ func _swing(i: int, fast: float, going: float) -> void:
 	var down := Basis(Vector3.BACK, 0.16 * out + 0.75 * out * _air) * Basis(Vector3.RIGHT, -back + 0.35 * _air)
 	var upper := down * Vector3.DOWN
 	var fore := down * Basis(Vector3.RIGHT, 0.25 + 1.15 * fast * going + 0.4 * _air) * Vector3.DOWN
-	upper = upper.slerp(Vector3(0.35 * out, 0.9, -0.2).normalized(), _hold)
-	fore = fore.slerp(Vector3(-0.1 * out, 1, -0.05).normalized(), _hold)
+	upper = upper.slerp(Vector3(0.12 * out, -0.35, -1).normalized(), _hold)
+	fore = fore.slerp(Vector3(-0.1 * out, 0.12, -1).normalized(), _hold)
 	var elbow := root + _body.basis * upper * _UPPER
 	var hand := elbow + _body.basis * fore * _FORE
 	_lay(_limbs[4 + i * 2], root, elbow)

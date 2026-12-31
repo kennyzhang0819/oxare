@@ -188,13 +188,13 @@ scene = "res://levels/dusk/02_weight.tscn"
 
 [sub_resource type="Resource" id="Dusk_3"]
 script = ExtResource("3_sd0ii")
-title = "Echo"
-scene = "res://levels/dusk/03_echo.tscn"
+title = "Over the edge"
+scene = "res://levels/dusk/03_over_the_edge.tscn"
 
 [sub_resource type="Resource" id="Dusk_4"]
 script = ExtResource("3_sd0ii")
-title = "The way back"
-scene = "res://levels/dusk/04_the_way_back.tscn"
+title = "Set free"
+scene = "res://levels/dusk/04_set_free.tscn"
 
 [sub_resource type="Resource" id="Dusk_5"]
 script = ExtResource("3_sd0ii")

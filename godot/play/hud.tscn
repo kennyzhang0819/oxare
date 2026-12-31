@@ -57,7 +57,7 @@ size_flags_horizontal = 4
 mouse_filter = 2
 script = ExtResource("3")
 
-[node name="Hint" type="Label" parent="Task"]
+[node name="Title" type="Label" parent="Task"]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
@@ -66,8 +66,6 @@ theme_type_variation = &"Hint"
 horizontal_alignment = 1
 
 [node name="Keys" type="HBoxContainer" parent="."]
-unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -91,20 +89,6 @@ layout_mode = 2
 focus_mode = 0
 theme_type_variation = &"Over"
 text = "Jump"
-
-[node name="Use" type="Button" parent="Keys"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-focus_mode = 0
-theme_type_variation = &"Over"
-
-[node name="Echo" type="Button" parent="Keys"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-focus_mode = 0
-theme_type_variation = &"Over"
 
 [node name="Corner" type="VBoxContainer" parent="."]
 layout_mode = 1

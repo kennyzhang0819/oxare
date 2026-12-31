@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dr74awdo4shy3"
-path="res://.godot/imported/04_the_way_back.webp-f097fb9933c4092078135e24f2bbd796.ctex"
+uid="uid://dwt2h5g4pd20f"
+path="res://.godot/imported/03_over_the_edge.webp-6095043ef2cfe78593175a256af33758.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://levels/dusk/04_the_way_back.webp"
-dest_files=["res://.godot/imported/04_the_way_back.webp-f097fb9933c4092078135e24f2bbd796.ctex"]
+source_file="res://levels/dusk/03_over_the_edge.webp"
+dest_files=["res://.godot/imported/03_over_the_edge.webp-6095043ef2cfe78593175a256af33758.ctex"]
 
 [params]
 

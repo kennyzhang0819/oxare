@@ -31,11 +31,10 @@ func _ready() -> void:
 	level.finished.connect(_on_finished)
 	level.stars_changed.connect(_on_stars_changed)
 	_hud.show_stars(0, level.stars)
-	_hud.show_hint(level.hint)
+	_hud.show_title(entry.title if entry else "")
 	_who.fell.connect(func() -> void: falls += 1)
 	if level is Room:
 		_hud.go_on_foot()
-		_player.echoes = level.echoes
 	_pause.list_keys(_player.keys())
 	_player.called_away.connect(_set_paused.bind(true))
 	_hud.menu_pressed.connect(_set_paused.bind(true))
@@ -54,17 +53,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	if level is Room:
-		var use := "Put down" if _who.held else "Pick up" if _who.within_reach() else ""
-		_hud.show_hands(use, "" if not level.echoes else "Back to your echo" if _who.left else "Leave an echo")
-	else:
+	if level is not Room:
 		_hud.show_run(time, falls)
 
 
 func _on_stars_changed() -> void:
 	_hud.show_stars(level.got, level.stars)
-	if level.got == level.stars:
-		_hud.show_hint("The way out is open")
 
 
 func _set_paused(on: bool) -> void:

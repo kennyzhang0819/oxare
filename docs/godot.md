@@ -17,14 +17,12 @@ The very first import complains that the theme's fonts and icons can't be loaded
 
 | | On foot | The ball |
 | --- | --- | --- |
-| WASD, arrows, left stick | run | roll, and turn the view |
+| WASD, arrows, left stick | run, and push what is walked into | roll, and turn the view |
 | Mouse, drag, right stick | turn the view; the wheel goes nearer | turn the view |
 | Space, A | jump, higher when held | |
-| E, X | pick up a lantern, put it down | |
-| Q, B | leave an echo, go back to it | |
 | R | back to the start, lanterns too; stars stay collected | back to the last star |
 
-Esc pauses, F11 is fullscreen. On a touch screen there is a joystick, and a button for each of the others.
+Esc pauses, F11 is fullscreen. On a touch screen there is a joystick, and a button to jump on foot.
 
 Run from the project (not from an exported build), **T** opens the dials of whoever is played. Save there writes them to `hero/moves.tres` or `ball/feel.tres`.
 
@@ -33,13 +31,12 @@ Run from the project (not from an exported build), **T** opens the dials of whoe
 Make one like any level (below), but with `level/room.gd` on its root, a `Room`. It stands on a plane at height 0; there are no platforms to build.
 
 - It needs a `marks/start` with *Flush* on, turned the way the hero first looks, and one `room/halo`, the way out. With stars in the room the halo stays dark until they are all collected.
-- *Echoes* on the root lets the hero leave one. *Hint* is a few words shown as it opens, for what is new in it.
 - Things that belong together get the same *Hue*: a plate, its wire and its gate. That is what the colours are for; stars are gold.
 
 | | |
 | --- | --- |
 | `room/wall` | pale stone, any size: walls, ledges, steps |
-| `room/lantern` | a cage to carry, and to stand on; it weighs a plate down. 1 high |
+| `room/lantern` | a cage to push by walking into it, and to stand on; it weighs a plate down. 1 high |
 | `room/halo` | the way out |
 | `interactables/plate`, `wire`, `star`, `machines/shutter` and the rest | as below |
 
@@ -51,21 +48,19 @@ What the hero can do, and so what a wall has to be:
 | up to 2.5 | jumped onto off a lantern |
 | 2.8 | not at all: walls and gates are this high |
 
-It leaps 5 across at the very best. So whatever it can stand on is 6 away from a wall it must not get over, or it goes in along the top. It reaches 1.75 for a lantern, but not through a wall or a shut gate.
+It leaps 5 across at the very best. So whatever it can stand on that is higher than 1.2 is 6 away from a wall it must not get over, or it goes in along the top.
 
-**The echo** is one key with two meanings. It stands where the hero stood and weighs a plate down, and it is a way back: over a wall, out of somewhere shut, and with whatever the hero carries. There is only ever one. The hero walks through it. R always gets one out of being shut in, and puts the lanterns back.
+**Pushing** is all the hero does with its hands: a lantern slides the way it is walked into, square to its side, and is drawn to the middle of a plate it is left on. It cannot be pulled, so leave room (1 unit) to get in behind it: one against a wall only goes along it. Off a ledge it tumbles clear by itself. R puts everything back, for one stuck in a corner.
 
 | Room | Brings |
 | --- | --- |
 | 1 Arrival | running, jumping, stars |
 | 2 Weight | a lantern on a plate, and as a step |
-| 3 Echo | an echo on a plate |
-| 4 The way back | a gate that needs two weights, with the second one somewhere that has no way out |
-| 5 Through | three gates, each opened from behind the one before |
+| 3 Over the edge | lanterns pushed off a ledge, and a gate that needs two plates |
+| 4 Set free | a lantern lets another out, and then both are needed |
+| 5 Through | all of it: a step up, one pushed off, and one through a gate onto a plate inside |
 
-A gate with several wires opens when all of them are lit.
-
-`tests/walks.gd` has a way through each of them, step by step. A new room needs one. It only shows that a room can be solved: look for the ways round its idea yourself.
+`tests/walks.gd` has the way through each of them, step by step. A new room needs one.
 
 ## Making levels
 
@@ -89,7 +84,7 @@ Rooms and the ball's first set, `levels/first_light/`, are built on this. The we
 - A level with **stars** in it keeps its goal shut until the ball has touched every one. The level finds them by itself; nothing needs connecting. They are counted at the top of the view. The ball, when it falls, comes back to where the last star it touched was, unless that rides on a `mover` or `rig`: give the deck before it one of its own.
 - A **wire** carries light from a star, plate or winch to machines. Drag it in, draw its curve from one to the other, and set *From* and *To* in the inspector. The light runs along it at 90 units a second, just slow enough to see where it goes, and is gone at once.
 - A **machine** needs light from every wire that ends at it.
-- A level can give one *Hint*, a few words shown as it opens. Give one only to a level that brings something new.
+- Nothing is explained in words: a level shows its name as it opens and no more, so what is new in it has to be plain to see.
 
 | Makes light | |
 | --- | --- |
@@ -147,7 +142,7 @@ Most are in `levels/workshop/01_steelyard.tscn`, one after another.
 | `level/` | `Level`, the root of a level for the ball, `Room` of one on foot, and the catalog's resources |
 | `levels/` | the levels, their pictures and the catalog |
 | `ball/` | the ball and `feel.tres`, its dials |
-| `hero/` | the one on foot: `hero.gd` is what it does, `figure.gd` what it looks like and how it moves, `echo` what it leaves, `moves.tres` its dials |
+| `hero/` | the one on foot: `hero.gd` is what it does, `figure.gd` what it looks like and how it moves, `moves.tres` its dials |
 | `play/`, `menu/` | playing a level, `play.tscn` with the ball and `walk.tscn` on foot; the title and level select |
 | `ui/` | the theme, the smoked glass, the options |
 | `globals/` | `Game` goes from screen to screen, `Settings` remembers choices and best times (`user://oxare.cfg`) |

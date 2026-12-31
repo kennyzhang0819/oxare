@@ -8,7 +8,6 @@
 
 [node name="Arrival" type="Node3D"]
 script = ExtResource("level")
-hint = "WASD to run, Space to jump"
 
 [node name="Picture" type="Camera3D" parent="."]
 transform = Transform3D(0.748588, -0.305274, 0.588577, 0, 0.887702, 0.460419, -0.663035, -0.344665, 0.664523, 12.5, 9.5, 13)

@@ -22,7 +22,6 @@ point_count = 5
 
 [node name="Overdrive" type="Node3D"]
 script = ExtResource("level")
-hint = "Hit the speed pad"
 
 [node name="Picture" type="Camera3D" parent="."]
 transform = Transform3D(0.886914, -0.223954, 0.404015, 0, 0.874615, 0.484818, -0.461934, -0.429992, 0.775709, 17, 14, -9)

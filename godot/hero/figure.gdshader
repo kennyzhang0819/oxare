@@ -9,8 +9,6 @@ uniform vec3 color : source_color;
 uniform float rim : hint_range(0.0, 2.0) = 0.55;
 uniform float hangs : hint_range(0.0, 1.0) = 0.0;
 instance uniform vec3 sway = vec3(0.0);
-// Of an echo: how much of it is left as light.
-instance uniform float ghost : hint_range(0.0, 1.0) = 0.0;
 
 void vertex() {
 	float w = UV.y * UV.y * hangs;

@@ -70,7 +70,7 @@ func screens() -> void:
 	var play: Play = run.current_scene
 	await _steps(150)
 	var from := play._who.global_position
-	_check(not play._hud.get_node(^"Run").visible and play._hud.get_node(^"%Keys").visible, "a room shows the clock, or not the keys")
+	_check(not play._hud.get_node(^"Run").visible and play._hud._title.text == play.entry.title, "a room shows the clock, or not its name")
 	Input.action_press(&"move_forward")
 	await _steps(60)
 	Input.action_release(&"move_forward")

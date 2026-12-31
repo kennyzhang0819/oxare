@@ -39,7 +39,6 @@ point_count = 2
 
 [node name="Winch" type="Node3D"]
 script = ExtResource("level")
-hint = "Push the wheel round"
 
 [node name="Picture" type="Camera3D" parent="."]
 transform = Transform3D(0.782823, -0.320993, 0.533059, 0, 0.856671, 0.515863, -0.622244, -0.40383, 0.670622, 15, 13.5, 7)

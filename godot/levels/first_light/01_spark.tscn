@@ -34,7 +34,6 @@ point_count = 4
 
 [node name="Spark" type="Node3D"]
 script = ExtResource("level")
-hint = "Collect every star"
 
 [node name="Picture" type="Camera3D" parent="."]
 transform = Transform3D(0.769758, -0.308472, 0.558854, 0, 0.875486, 0.483244, -0.638336, -0.371981, 0.673912, 17, 13.5, 21)

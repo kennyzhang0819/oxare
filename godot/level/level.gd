@@ -12,9 +12,6 @@ signal stars_changed
 # How far under the lowest thing in it a fallen ball turns up again.
 const _FALL := 7.0
 
-## A few words shown as it opens, if it brings something new.
-@export var hint := ""
-
 var stars := 0
 var got := 0
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwt2h5g4pd20f"
-path="res://.godot/imported/03_echo.webp-d967196772ce316a0c81d124d6303e42.ctex"
+uid="uid://bo5v3yq4kf1hn"
+path="res://.godot/imported/03_over_the_edge_lit.webp-be8a35942652398bd84672be125a97f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://levels/dusk/03_echo.webp"
-dest_files=["res://.godot/imported/03_echo.webp-d967196772ce316a0c81d124d6303e42.ctex"]
+source_file="res://levels/dusk/03_over_the_edge_lit.webp"
+dest_files=["res://.godot/imported/03_over_the_edge_lit.webp-be8a35942652398bd84672be125a97f2.ctex"]
 
 [params]
 

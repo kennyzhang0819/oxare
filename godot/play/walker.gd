@@ -8,8 +8,6 @@ const _STICK := 1.5
 
 @export var hero: Hero
 @export var camera: Orbit
-# Whether an echo can be left here.
-var echoes := true
 
 
 func _physics_process(delta: float) -> void:
@@ -24,10 +22,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		hero.jump()
 	elif event.is_action_released(&"jump"):
 		hero.end_jump()
-	elif event.is_action_pressed(&"use"):
-		hero.use()
-	elif event.is_action_pressed(&"echo") and echoes:
-		hero.echo()
 	elif event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 		camera.zoom(0.9 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1 / 0.9)
 	else:
@@ -37,10 +31,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func keys() -> Dictionary[String, String]:
-	var out: Dictionary[String, String] = {"WASD": "run", "Mouse": "look", "Space": "jump", "E": "pick up, put down", "Q": "leave an echo, go back to it", "R": "back to the start"}
-	if not echoes:
-		out.erase("Q")
-	return out
+	return {"WASD": "run, and push", "Mouse": "look", "Space": "jump", "R": "back to the start"}
 
 
 func _look(by: Vector2) -> void:

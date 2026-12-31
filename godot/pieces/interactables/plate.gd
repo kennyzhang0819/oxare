@@ -1,7 +1,7 @@
 @tool
 class_name Plate
 extends Node3D
-# A sprung grille in the deck that makes light when the ball or a Cell is on it, for a Wire to carry to a machine. Its
+# A sprung grille in the deck that makes light when the ball, the hero, a Cell or a Lantern is on it, for a Wire to carry to a machine. Its
 # origin is on the surface.
 
 enum Stays { FOR_GOOD, WHILE_PRESSED, FOR_A_WHILE }
@@ -57,9 +57,9 @@ func _physics_process(delta: float) -> void:
 	_set_power(1 if _reach > 0 else 0)
 	_face.position.y = move_toward(_face.position.y, _DOWN if pressed or power and stays == Stays.FOR_GOOD else _UP, delta * 0.8)
 	_face.set_instance_shader_parameter(&"reach", _reach + (0.3 if _reach > 0 else 0.0))
-	# A Cell pushed onto it is held to its middle.
+	# A Cell or Lantern pushed onto it is held to its middle.
 	for body in _zone.get_overlapping_bodies():
-		if body is Cell:
+		if body is Cell or body is Lantern:
 			body.settle(global_position)
 
 

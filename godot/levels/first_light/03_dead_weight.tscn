@@ -34,7 +34,6 @@ point_count = 2
 
 [node name="DeadWeight" type="Node3D"]
 script = ExtResource("level")
-hint = "Push the cage onto the plate"
 
 [node name="Picture" type="Camera3D" parent="."]
 transform = Transform3D(0.866906, -0.237464, 0.438274, 0, 0.879237, 0.476385, -0.498471, -0.412981, 0.762216, 12, 11, 9)

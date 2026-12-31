@@ -9,7 +9,7 @@ Puzzle game, in two versions: the Godot one in `godot/` (Godot 4.8, GDScript, Jo
 - Levels are scenes (`levels/`) of piece scenes (`pieces/`), edited in Godot's editor. Prefer Godot's own way: nodes, signals, resources, scenes and the inspector, before code that does it by hand.
 - Pieces are `@tool` scripts that build themselves from exported settings in `_build()`. Everything generated goes through `Made`, or it is saved into the level.
 - The game is on foot now: a hero (`hero/`) on an endless plane, no falling, Space to jump, and the focus is on puzzles (docs/godot.md "Making rooms"). Levels are `Room`s in `levels/dusk/`, one new idea each, with the way through for the bot in `tests/walks.gd`. The ball and its sets are still in the game; keep them working.
-- Its own mechanic is the echo: one key leaves a copy of the hero that weighs plates down, and goes back to it with whatever is carried.
+- Controls on foot stay at moving and jumping. Cages are pushed by walking into them: no picking up, no use key, and no words explaining a level, only its name.
 - Two looks (docs/styles.md): dusk for rooms, light blue going pink, where colour says which plate opens which gate; rain in grey for the ball's levels. Dark is in your way, lit is yours, in both. Pieces are built from the one stock in `Machined` and painted with `Paint`'s materials only, with nothing drawn on them. What is touched answers in the same moment.
 - Feel numbers are in `hero/moves.tres` and `ball/feel.tres` (T while playing turns them live).
 - The rules below on seams, units, feel, controls and comments hold for both versions.

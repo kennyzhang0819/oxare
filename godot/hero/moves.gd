@@ -23,8 +23,8 @@ extends Resource
 @export_range(0, 0.4, 0.01) var late := 0.1
 @export_range(0, 0.4, 0.01) var early := 0.13
 
-@export_group("Carrying")
-## How fast it shoves a lantern it walks into.
+@export_group("Pushing")
+## How fast it pushes a lantern it walks into.
 @export_range(0, 6, 0.1) var shove := 2.6
 
 @export_group("Camera")

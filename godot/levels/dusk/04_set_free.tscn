@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://level/room.gd" id="level"]
+[ext_resource type="PackedScene" path="res://pieces/marks/start.tscn" id="p1"]
+[ext_resource type="PackedScene" path="res://pieces/room/wall.tscn" id="p2"]
+[ext_resource type="PackedScene" path="res://pieces/machines/shutter.tscn" id="p3"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/plate.tscn" id="p4"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/wire.tscn" id="p5"]
+[ext_resource type="PackedScene" path="res://pieces/room/lantern.tscn" id="p6"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/star.tscn" id="p7"]
+[ext_resource type="PackedScene" path="res://pieces/room/halo.tscn" id="p8"]
+
+[sub_resource type="Curve3D" id="c1"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -9.5, 0, 5.1, 0, 0, 0, 0, 0, 0, -9.5, 0, 1.2, 0, 0, 0, 0, 0, 0, -6, 0, 1.2, 0, 0, 0, 0, 0, 0, -6, 0, 0.1),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="c2"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 2.4, 0, 6, 0, 0, 0, 0, 0, 0, 5.8, 0, 6, 0, 0, 0, 0, 0, 0, 5.8, 0, 0.1),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="c3"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 2.4, 0, 2.6, 0, 0, 0, 0, 0, 0, 4.2, 0, 2.6, 0, 0, 0, 0, 0, 0, 4.2, 0, 0.1),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[node name="SetFree" type="Node3D"]
+script = ExtResource("level")
+
+[node name="Picture" type="Camera3D" parent="."]
+transform = Transform3D(0.767454, -0.344217, 0.54086, 0, 0.843638, 0.536912, -0.641105, -0.412055, 0.647453, 12, 14, 16)
+fov = 48.0
+
+[node name="Start" parent="." instance=ExtResource("p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+flush = true
+
+[node name="LeftN" parent="." instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -6.75)
+size = Vector3(6.6, 2.8, 0.5)
+
+[node name="LeftS1" parent="." instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 0, -0.25)
+size = Vector3(2.1, 2.8, 0.5)
+
+[node name="LeftS2" parent="." instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 0, -0.25)
+size = Vector3(2.1, 2.8, 0.5)
+
+[node name="LeftE" parent="." instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, 0, -3.5)
+size = Vector3(0.5, 2.8, 6)
+
+[node name="LeftW" parent="." instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.05, 0, -3.5)
+size = Vector3(0.5, 2.8, 6)
+
+[node name="LeftGate" parent="." instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -0.25)
+size = Vector2(2.4, 2.8)
+hue = 3
+
+[node name="RightN" parent="." instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -6.75)
+size = Vector3(6.6, 2.8, 0.5)
+
+[node name="RightS1" parent="." instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 0, -0.25)
+size = Vector3(2.1, 2.8, 0.5)
+
+[node name="RightS2" parent="." instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 0, -0.25)
+size = Vector3(2.1, 2.8, 0.5)
+
+[node name="RightE" parent="." instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.05, 0, -3.5)
+size = Vector3(0.5, 2.8, 6)
+
+[node name="RightW" parent="." instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, -3.5)
+size = Vector3(0.5, 2.8, 6)
+
+[node name="RightGate" parent="." instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -0.25)
+size = Vector2(2.4, 2.8)
+hue = 1
+
+[node name="LanternOut" parent="." instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 6)
+
+[node name="LanternIn" parent="." instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -2.8)
+
+[node name="PlateFirst" parent="." instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 6)
+size = Vector2(1.8, 1.8)
+stays = 1
+hue = 3
+
+[node name="PlateNear" parent="." instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 6)
+size = Vector2(1.8, 1.8)
+stays = 1
+hue = 1
+
+[node name="PlateFar" parent="." instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 2.6)
+size = Vector2(1.8, 1.8)
+stays = 1
+hue = 1
+
+[node name="WireFirst" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("p5")]
+curve = SubResource("c1")
+hue = 3
+from = NodePath("../PlateFirst")
+to = [NodePath("../LeftGate")]
+
+[node name="WireNear" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("p5")]
+curve = SubResource("c2")
+hue = 1
+from = NodePath("../PlateNear")
+to = [NodePath("../RightGate")]
+
+[node name="WireFar" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("p5")]
+curve = SubResource("c3")
+hue = 1
+from = NodePath("../PlateFar")
+to = [NodePath("../RightGate")]
+
+[node name="Star1" parent="." instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
+hue = 2
+
+[node name="Star2" parent="." instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -4)
+hue = 2
+
+[node name="Halo" parent="." instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)

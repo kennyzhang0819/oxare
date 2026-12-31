@@ -1,12 +1,14 @@
 @tool
 class_name Lantern
 extends RigidBody3D
-# A cage with a light in it, for the hero to carry: it weighs a Plate down, and is a step to stand on. It slides when it is
-# walked into but never tips over. Its origin is the middle of its underside.
+# A cage with a light in it, for the hero to push by walking into it: it weighs a Plate down, and is a step to stand on. It
+# slides and falls but never tips over. Its origin is the middle of its underside.
 
 const SIZE := 1.0
-# How big it is while it is carried.
-const _SMALL := 0.5
+# Physics steps after the last push until it counts as let go.
+const _LET_GO := 12
+# How fast it goes on, pushed off a ledge: enough to leave room to get in behind it, however gently it went.
+const _OVER := 3.2
 
 ## The colour of its light.
 @export var hue := Paint.Hue.LIGHT:
@@ -15,60 +17,51 @@ const _SMALL := 0.5
 		Made.again(self)
 
 # Where it began.
-var home := Vector3.ZERO
-
-var _look: MeshInstance3D
-var _held := false
+var _home := Vector3.ZERO
+var _shoved := -_LET_GO
+var _way := Vector3.ZERO
 
 
 func _ready() -> void:
 	_build()
 	add_to_group(&"lanterns")
-	set_process(not Engine.is_editor_hint())
-	home = global_position
+	set_physics_process(not Engine.is_editor_hint())
+	_home = global_position
 
 
 func _build() -> void:
 	Made.clear(self)
 	var whole := Vector3.ONE * SIZE
-	_look = Made.mesh(self, Model.shared("lantern", Machined.lantern.bind(whole)), Transform3D(Basis.IDENTITY, Vector3(0, SIZE / 2, 0)))
-	_look.set_instance_shader_parameter(&"hue", hue)
+	var look := Made.mesh(self, Model.shared("lantern", Machined.lantern.bind(whole)), Transform3D(Basis.IDENTITY, Vector3(0, SIZE / 2, 0)))
+	look.set_instance_shader_parameter(&"hue", hue)
 	Made.shape(self, Made.box(whole, 0.03), Transform3D(Basis.IDENTITY, Vector3(0, SIZE / 2, 0)))
 
 
 func shove(way: Vector3, speed: float) -> void:
+	_shoved = Engine.get_physics_frames()
 	var flat := Vector3(way.x, 0, way.z).normalized()
+	_way = flat
 	var along := linear_velocity.dot(flat)
 	if along < speed:
 		linear_velocity += flat * (speed - along)
 
 
-func take_up(_by: Hero) -> void:
-	_held = true
-	freeze = true
-	collision_layer = 0
-	collision_mask = 0
-	_grow(_SMALL)
+func _physics_process(_delta: float) -> void:
+	if linear_velocity.y < -1 and _way:
+		linear_velocity = Vector3(_way.x * _OVER, linear_velocity.y, _way.z * _OVER)
+		_way = Vector3.ZERO
 
 
-func put_down(at: Vector3) -> void:
-	global_transform = Transform3D(Basis.IDENTITY, at + Vector3(0, 0.02, 0))
-	reset_physics_interpolation()
-	_held = false
-	collision_layer = Layers.PROP
-	collision_mask = Layers.ALL
-	freeze = false
+# Drawn to the middle of a Plate it is on, once nobody pushes it.
+func settle(at: Vector3) -> void:
+	if Engine.get_physics_frames() - _shoved < _LET_GO:
+		return
+	var off := at - global_position
+	linear_velocity = Vector3(off.x * 7, linear_velocity.y, off.z * 7)
+
+
+func go_home() -> void:
+	_way = Vector3.ZERO
 	linear_velocity = Vector3.ZERO
-	_grow(1)
-
-
-func _grow(to: float) -> void:
-	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(_look, ^"scale", Vector3.ONE * to, 0.22)
-
-
-# Carried, it turns slowly; set down, it is square again.
-func _process(delta: float) -> void:
-	if _held:
-		_look.rotation.y += 1.4 * delta
-	else:
-		_look.rotation.y = lerp_angle(_look.rotation.y, 0, minf(14 * delta, 1))
+	global_transform = Transform3D(Basis.IDENTITY, _home + Vector3(0, 0.02, 0))
+	reset_physics_interpolation()

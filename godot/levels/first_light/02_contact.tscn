@@ -41,7 +41,6 @@ point_count = 7
 
 [node name="Contact" type="Node3D"]
 script = ExtResource("level")
-hint = "Roll over the plate"
 
 [node name="Picture" type="Camera3D" parent="."]
 transform = Transform3D(0.731055, -0.354989, 0.582701, 0, 0.854002, 0.520269, -0.682318, -0.380345, 0.624323, 13, 12, -13)

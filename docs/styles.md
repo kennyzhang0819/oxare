@@ -7,7 +7,7 @@ A look is one file, a resource of the type `Style` (`styles/style.gd`) with ever
 
 ## The hero
 
-`hero/figure.gd` builds it from simple shapes and moves it by hand every frame, from how fast it goes and whether it stands on something: black hair over one eye with one pink lock, a dark coat, a pink scarf in the wind, a halo. The scarf is posed by bones. Never make its mesh afresh every frame: the renderer then prepares it anew each time, which cost 180 ms a frame. Its echo is the same figure in light (`hero/echo.gdshader`).
+`hero/figure.gd` builds it from simple shapes and moves it by hand every frame, from how fast it goes and whether it stands on something: black hair over one eye with one pink lock, a dark coat, a pink scarf in the wind, a halo. The scarf is posed by bones. Never make its mesh afresh every frame: the renderer then prepares it anew each time, which cost 180 ms a frame.
 
 ## Colours mean something
 

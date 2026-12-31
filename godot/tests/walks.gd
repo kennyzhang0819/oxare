@@ -1,27 +1,20 @@
 extends RefCounted
 # How each room can be solved, as steps for a bot on foot: where to go in x and z, with a `jump` to get there or not, when
-# (an expression on the room), and what to `do` there, use or echo.
+# (an expression on the room). A lantern in the way is pushed along: the hero is 0.8 behind its middle.
+# `behind` goes to where one can be pushed the way of `to` from.
 
 const WALKS := {
 	"dusk/01_arrival": [
 		{"to": Vector2(-1.8, 2.6)}, {"to": Vector2(3.6, 0.2)}, {"to": Vector2(4, -2.6), "jump": true}, {"to": Vector2(4, -5.6), "jump": true}, {"to": Vector2(2.9, -5.6)}, {"to": Vector2(-1.7, -5.6), "jump": true},
 		{"to": Vector2(-1.7, -9)}, {"to": Vector2(0, -10.5)}, {"to": Vector2(0, -12.8)}],
 	"dusk/02_weight": [
-		{"to": Vector2(3.6, 5.8)}, {"do": "use"}, {"to": Vector2(-5.2, 3.7)}, {"to": Vector2(-5.55, 3.6), "near": 0.12}, {"do": "use"}, {"to": Vector2(-3.6, 1.6)}, {"to": Vector2(-2.6, 1.2), "when": "get_node(\"CourtGate\").is_open()"}, {"to": Vector2(-2.6, -4.2)},
-		{"to": Vector2(-2.6, 1.4)}, {"to": Vector2(-5.2, 3.6)}, {"do": "use"}, {"to": Vector2(7.2, 1.8)}, {"to": Vector2(9, 1), "near": 0.2}, {"to": Vector2(9, 0.6), "near": 0.15}, {"do": "use"}, {"to": Vector2(9, 1.4)},
-		{"to": Vector2(9, -0.4), "jump": true}, {"to": Vector2(9, -2.4), "jump": true}, {"to": Vector2(6.8, -4.4)}, {"to": Vector2(4.4, -9)}, {"to": Vector2(4.4, -12.6)}],
-	"dusk/03_echo": [
-		{"to": Vector2(-8.6, 4)}, {"do": "echo"}, {"to": Vector2(-5.4, 1.6)}, {"to": Vector2(-5.4, -4), "when": "get_node(\"LeftGate\").is_open()"}, {"do": "echo"}, {"to": Vector2(0, 5)}, {"to": Vector2(8.6, 4)}, {"do": "echo"},
-		{"to": Vector2(5.6, 1.6)}, {"to": Vector2(5.6, -3.3), "when": "get_node(\"RightGate\").is_open()"}, {"do": "use"}, {"do": "echo"}, {"to": Vector2(10.4, 1)}, {"to": Vector2(10, -8)}, {"to": Vector2(7.2, -10.8), "near": 0.15}, {"do": "use"}, {"to": Vector2(7.2, -10)},
-		{"to": Vector2(7.2, -11.8), "jump": true}, {"to": Vector2(7.2, -14.6), "jump": true}, {"to": Vector2(4.4, -13)}, {"to": Vector2(0.4, -10.4)}, {"to": Vector2(0.2, -13.6)}],
-	"dusk/04_the_way_back": [
-		{"to": Vector2(0, 5)}, {"do": "echo"}, {"to": Vector2(-6.6, 6.2)}, {"to": Vector2(-6.6, 3.4), "jump": true}, {"to": Vector2(-6.6, 0.9), "jump": true}, {"to": Vector2(-6.6, -2.6), "jump": true}, {"to": Vector2(-5.2, -5.4)}, {"to": Vector2(-6.8, -4.6)},
-		{"do": "use"}, {"do": "echo"}, {"to": Vector2(1.6, 4)}, {"to": Vector2(1.9, 4), "near": 0.12}, {"do": "use"}, {"to": Vector2(3.2, 6)}, {"to": Vector2(10, 4)}, {"do": "echo"}, {"to": Vector2(6.6, 1.6)},
-		{"to": Vector2(6.6, -4.6), "when": "get_node(\"CourtGate\").is_open()"}, {"to": Vector2(6.6, 1.2)}, {"to": Vector2(1.6, 0.6)}, {"to": Vector2(0, -9)}, {"to": Vector2(0, -12.6)}],
+		{"to": Vector2(3.6, 5.2)}, {"behind": "Lantern", "to": Vector2(-1, 0), "near": 0.12}, {"to": Vector2(-5.8, 3.6), "near": 0.12}, {"to": Vector2(-3.6, 1.6)}, {"to": Vector2(-2.6, 1.2), "when": "get_node(\"CourtGate\").is_open()"}, {"to": Vector2(-2.6, -4.2)}, {"to": Vector2(-2.6, 1.4)}, {"to": Vector2(-4.5, 5.4)}, {"to": Vector2(-8.2, 5.4)}, {"behind": "Lantern", "to": Vector2(1, 0), "near": 0.12}, {"to": Vector2(8.2, 3.6), "near": 0.12}, {"to": Vector2(7.6, 5.2)}, {"behind": "Lantern", "to": Vector2(0, -1), "near": 0.12}, {"to": Vector2(9, 0.45), "near": 0.12}, {"to": Vector2(9, 1.6)}, {"to": Vector2(9, -0.5), "jump": true}, {"to": Vector2(9, -2.4), "jump": true}, {"to": Vector2(6.8, -4.4)}, {"to": Vector2(4.4, -9)}, {"to": Vector2(4.4, -12.6)}],
+	"dusk/03_over_the_edge": [
+		{"to": Vector2(0, 6)}, {"to": Vector2(0, 3.6), "jump": true}, {"to": Vector2(0, 1), "jump": true, "near": 0.12}, {"to": Vector2(-3.4, 1), "near": 0.12}, {"to": Vector2(0, 1), "near": 0.12}, {"to": Vector2(3.4, 1), "near": 0.12}, {"to": Vector2(4.2, 3.4)}, {"behind": "LanternEast", "to": Vector2(1, 0), "near": 0.12}, {"to": Vector2(6.7, 1), "near": 0.12}, {"to": Vector2(5, 3)}, {"to": Vector2(5, 6)}, {"to": Vector2(-5, 6)}, {"to": Vector2(-4.2, 3.4)}, {"behind": "LanternWest", "to": Vector2(-1, 0), "near": 0.12}, {"to": Vector2(-6.7, 1), "near": 0.12}, {"to": Vector2(-5, -1.4)}, {"to": Vector2(0, -4.4)}, {"to": Vector2(0, -10.2), "when": "get_node(\"CourtGate\").is_open()"}, {"to": Vector2(0, -5)}, {"to": Vector2(5.4, -5.4)}, {"to": Vector2(5.4, -15.2)}, {"to": Vector2(0, -16.2)}, {"to": Vector2(0, -18)}],
+	"dusk/04_set_free": [
+		{"to": Vector2(-4, 7.4)}, {"behind": "LanternOut", "to": Vector2(-1, 0), "near": 0.12}, {"to": Vector2(-8.7, 6), "near": 0.12}, {"to": Vector2(-7, 3)}, {"to": Vector2(-5, 1.4)}, {"to": Vector2(-3.4, -1.6), "when": "get_node(\"LeftGate\").is_open()"}, {"to": Vector2(-3.4, -4.4)}, {"to": Vector2(-5, -5)}, {"behind": "LanternIn", "to": Vector2(0, 1), "near": 0.12}, {"to": Vector2(-5, 1.8), "near": 0.12}, {"to": Vector2(-6.4, 1.4)}, {"behind": "LanternIn", "to": Vector2(1, 0), "near": 0.12}, {"to": Vector2(0.7, 2.6), "near": 0.12}, {"to": Vector2(-1, 4.2)}, {"to": Vector2(-7.5, 4.4)}, {"to": Vector2(-11.2, 4.4)}, {"behind": "LanternOut", "to": Vector2(1, 0), "near": 0.12}, {"to": Vector2(0.7, 6), "near": 0.12}, {"to": Vector2(-0.6, 4.3)}, {"to": Vector2(3.2, 4.3)}, {"to": Vector2(5, 1.6)}, {"to": Vector2(5, -4), "when": "get_node(\"RightGate\").is_open()"}, {"to": Vector2(5, 1.2)}, {"to": Vector2(0, 1)}, {"to": Vector2(0, -10)}, {"to": Vector2(0, -13)}],
 	"dusk/05_through": [
-		{"to": Vector2(-5.4, 8)}, {"do": "use"}, {"to": Vector2(-12.4, 4.4)}, {"do": "echo"}, {"to": Vector2(-9.4, 1.6)}, {"to": Vector2(-9.4, -3.3), "near": 0.12, "when": "get_node(\"FirstGate\").is_open()"}, {"do": "use"}, {"do": "echo"},
-		{"to": Vector2(-6, 3)}, {"to": Vector2(0, 1.6)}, {"to": Vector2(0, -4.6), "when": "get_node(\"SecondGate\").is_open()"}, {"do": "echo"}, {"to": Vector2(0, 1.4)}, {"to": Vector2(9.4, 1.6)}, {"to": Vector2(9.4, -4.4), "when": "get_node(\"ThirdGate\").is_open()"},
-		{"to": Vector2(9.4, 1.4)}, {"to": Vector2(4.7, 1.4)}, {"to": Vector2(4.7, -9)}, {"to": Vector2(0, -12)}, {"to": Vector2(0, -14.5)}],
+		{"to": Vector2(-1, 6)}, {"behind": "LanternLow", "to": Vector2(1, 0), "near": 0.12}, {"to": Vector2(3.65, 6), "near": 0.12}, {"to": Vector2(2.9, 6)}, {"to": Vector2(4.4, 6), "jump": true}, {"to": Vector2(5.9, 6), "jump": true}, {"to": Vector2(5.9, 7.2)}, {"to": Vector2(7.6, 7.3)}, {"behind": "LanternHigh", "to": Vector2(0, -1), "near": 0.12}, {"to": Vector2(7.6, 4.05), "near": 0.12}, {"to": Vector2(9.7, 3.4)}, {"to": Vector2(9.7, 8.8)}, {"to": Vector2(4.35, 8.8)}, {"behind": "LanternLow", "to": Vector2(0, -1), "near": 0.12}, {"to": Vector2(4.35, 3.4), "near": 0.12}, {"to": Vector2(3, 3.4)}, {"to": Vector2(3, 1.2)}, {"to": Vector2(5.4, 1.2)}, {"behind": "LanternLow", "to": Vector2(-1, 0), "near": 0.12}, {"to": Vector2(-7.2, 2.6), "near": 0.12}, {"to": Vector2(-6, 4.4)}, {"to": Vector2(-3, 1)}, {"to": Vector2(9.2, 0.7)}, {"behind": "LanternHigh", "to": Vector2(-1, 0), "near": 0.12}, {"to": Vector2(-3.6, 2.2), "near": 0.12}, {"to": Vector2(-3, 4)}, {"behind": "LanternHigh", "to": Vector2(0, -1), "near": 0.12}, {"to": Vector2(-4.4, -5.85), "near": 0.12}, {"to": Vector2(-4.4, 1.2)}, {"to": Vector2(4.4, 1.2)}, {"to": Vector2(4.4, -6.25), "when": "get_node(\"SecondGate\").is_open()"}, {"to": Vector2(4.4, 1.2)}, {"to": Vector2(0, 1)}, {"to": Vector2(0, -12.2)}, {"to": Vector2(0, -15.2)}],
 }
 
 
@@ -31,24 +24,17 @@ static func walk(tree: SceneTree, room: Room, hero: Hero, steps: Array, each := 
 	room.finished.connect(func() -> void: done[0] = true)
 	for i in steps.size():
 		var stop: Dictionary = steps[i]
-		if stop.has("do"):
-			hero.way = Vector3.ZERO
-			var had: Array = [hero.held, hero.left]
-			hero.call(stop.do)
-			if had == [hero.held, hero.left]:
-				return "could not %s at step %d, at %s" % [stop.do, i, hero.global_position.snappedf(0.01)]
-			for n in 30:
-				await tree.physics_frame
-				if each.is_valid():
-					each.call()
-			continue
 		var when := Expression.new()
 		if stop.has("when"):
 			when.parse(stop.when)
 		var leapt := false
 		var ok := false
 		for n in 120 * 15:
-			var to: Vector2 = stop.to - Vector2(hero.global_position.x, hero.global_position.z)
+			var goal: Vector2 = stop.to
+			if stop.has("behind"):
+				var one: Vector3 = room.get_node(stop.behind).global_position
+				goal = Vector2(one.x, one.z) - stop.to * 0.95
+			var to := goal - Vector2(hero.global_position.x, hero.global_position.z)
 			if done[0] or to.length() < stop.get("near", 0.3) and hero.is_on_floor():
 				ok = true
 				break

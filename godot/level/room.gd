@@ -6,9 +6,6 @@ extends Level
 const _DUSK := preload("res://styles/dusk.tres")
 const _GRAVITY := 24.0
 
-## The hero can leave an echo here.
-@export var echoes := false
-
 
 func look() -> Style:
 	return _DUSK
