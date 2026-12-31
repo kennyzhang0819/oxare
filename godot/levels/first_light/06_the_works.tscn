@@ -63,7 +63,7 @@ fov = 56.0
 size = Vector2(16, 16)
 
 [node name="Start" parent="." instance=ExtResource("p2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
 flush = true
 
 [node name="Crane" parent="." instance=ExtResource("p3")]

@@ -904,6 +904,17 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hint1"]
+content_margin_left = 18.0
+content_margin_top = 7.0
+content_margin_right = 18.0
+content_margin_bottom = 7.0
+bg_color = Color(0.043, 0.051, 0.071, 0.62)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [resource]
 default_font = ExtResource("12_p22xw")
 default_font_size = 16
@@ -1002,9 +1013,8 @@ CheckButton/styles/normal = SubResource("StyleBoxFlat_75air")
 CheckButton/styles/pressed = SubResource("StyleBoxFlat_77ubk")
 Hint/base_type = &"Label"
 Hint/colors/font_color = Color(0.945, 0.953, 0.972, 1)
-Hint/colors/font_outline_color = Color(0, 0, 0, 0.45)
-Hint/constants/outline_size = 6
-Hint/font_sizes/font_size = 21
+Hint/font_sizes/font_size = 22
+Hint/styles/normal = SubResource("StyleBoxFlat_hint1")
 Clock/base_type = &"Label"
 Clock/colors/font_color = Color(0.945, 0.953, 0.972, 1)
 Clock/colors/font_outline_color = Color(0, 0, 0, 0.45)

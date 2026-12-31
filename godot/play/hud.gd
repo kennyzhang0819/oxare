@@ -4,6 +4,8 @@ extends Control
 
 signal menu_pressed
 
+var _fade: Tween
+
 @onready var _clock: Label = %Clock
 @onready var _falls: Label = %Falls
 @onready var _pips: Pips = %Pips
@@ -25,11 +27,13 @@ func show_lamps(lit: int, total: int) -> void:
 	_pips.lit = lit
 
 
-# For a while as a level opens.
+# For a while.
 func show_hint(text: String) -> void:
+	if _fade:
+		_fade.kill()
 	_hint.text = text
 	_hint.modulate.a = 0
 	if text:
-		var t := create_tween()
-		t.tween_property(_hint, ^"modulate:a", 1.0, 0.8).set_delay(0.6)
-		t.tween_property(_hint, ^"modulate:a", 0.0, 1.2).set_delay(6)
+		_fade = create_tween()
+		_fade.tween_property(_hint, ^"modulate:a", 1.0, 0.6).set_delay(0.4)
+		_fade.tween_property(_hint, ^"modulate:a", 0.0, 1.2).set_delay(6)

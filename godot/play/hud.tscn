@@ -36,28 +36,34 @@ layout_mode = 2
 theme_type_variation = &"Clock"
 theme_override_font_sizes/font_size = 14
 
-[node name="Pips" type="Control" parent="Run"]
+[node name="Task" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 14.0
+offset_right = 300.0
+offset_bottom = 90.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Pips" type="Control" parent="Task"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 script = ExtResource("3")
 
-[node name="Hint" type="Label" parent="."]
+[node name="Hint" type="Label" parent="Task"]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -96.0
-offset_bottom = -56.0
-grow_horizontal = 2
-grow_vertical = 0
+layout_mode = 2
+size_flags_horizontal = 4
 theme_type_variation = &"Hint"
 horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Corner" type="VBoxContainer" parent="."]
 layout_mode = 1
