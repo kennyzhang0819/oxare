@@ -21,9 +21,9 @@ const _ARM := Vector2(0.12, 0.16)
 		Made.again(self)
 ## How many times round it takes.
 @export_range(0.25, 10, 0.25, "or_greater") var turns := 1.0
-## Seconds it takes to run all the way back when nothing pushes it. With 0 it only ever goes on.
+## Seconds it takes to run all the way back when nothing pushes it. With 0 it stays where it is left, and locks once it is
+## wound all the way.
 @export_range(0, 60, 0.5, "or_greater", "suffix:s") var runs_back := 0.0
-
 ## Seconds it holds before it runs back.
 @export_range(0, 30, 0.5, "or_greater", "suffix:s") var holds := 3.0
 
@@ -52,11 +52,11 @@ func _physics_process(delta: float) -> void:
 	if runs_back and _alone > holds:
 		spin = move_toward(spin, -signf(_wound) * whole / runs_back, 8 * delta)
 	var to := clampf(_wound + spin * delta, -whole, whole)
-	# It stops dead at either end, back where it began, and as a ratchet wherever it was left.
-	if _wound and signf(to) != signf(_wound):
-		to = 0
-	elif runs_back == 0 and absf(to) < absf(_wound):
+	# It stops dead at either end and where it began.
+	if runs_back == 0 and absf(_wound) >= whole:
 		to = _wound
+	elif _wound and signf(to) != signf(_wound):
+		to = 0
 	wheel.angular_velocity = global_basis.y * ((to - _wound) / delta)
 	_wound = to
 	var level := snappedf(absf(_wound) / whole, 0.001)

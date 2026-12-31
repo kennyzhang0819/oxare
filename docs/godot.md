@@ -36,7 +36,7 @@ To bring over a level made in the web version's editor, from the repo root: `god
 
 The first set, `levels/first_light/`, is built on this and the web version has none of it.
 
-- A level with **lamps** in it keeps its goal shut until the ball has rolled through every lamp's ring. The level finds them by itself; nothing needs connecting. A ball that falls comes back to the last lamp it lit.
+- A level with **lamps** in it keeps its goal shut until the ball has rolled through every lamp's ring. The level finds them by itself; nothing needs connecting. They are counted at the top of the view. A ball that falls comes back to the last lamp it went through, unless that rides on a `mover` or `rig`: give the deck before it one of its own.
 - A **wire** carries light from a lamp, plate or winch to machines. Drag it in, draw its curve from one to the other, and set *From* and *To* in the inspector. The light takes its time getting there, 16 units a second, and is gone at once.
 - A **machine** needs light from every wire that ends at it.
 - A level can give one *Hint*, a few words shown as it opens. Give one only to a level that brings something new.
@@ -45,7 +45,7 @@ The first set, `levels/first_light/`, is built on this and the web version has n
 | --- | --- |
 | `interactables/lamp` | a street lamp over a ring in the deck; stays lit |
 | `interactables/plate` | lights when the ball or a cell is on it: for good, only while pressed, or for some seconds, which its frame counts down |
-| `interactables/winch` | a wheel to push round, whichever way. Gives as much light as it is wound; stays there, or holds a while and runs back |
+| `interactables/winch` | a wheel to push round, whichever way. Gives as much light as it is wound; stays there and locks once full, or holds a while and runs back |
 
 | Runs on it | |
 | --- | --- |
@@ -56,10 +56,10 @@ The first set, `levels/first_light/`, is built on this and the web version has n
 
 | To play with | |
 | --- | --- |
-| `interactables/cell` | a heavy cage to push onto a plate, or off a ledge onto one |
-| `interactables/cord` | an elastic cord: sink into it, let go, and it flings the ball back through its middle |
+| `interactables/cell` | a heavy cage to push onto a plate, or off a ledge onto one. Off the level it comes back to where it began, or to the first lower deck it came to rest on |
+| `interactables/cord` | an elastic cord: push into it, let go, and it flings the ball straight back out. It centres the ball, so it always aims where it faces, and only catches one that just rolls in |
 
-What it does with a ramp behind the ball, so gaps can be judged: off a ramp 3 long and 1.6 high the ball flies 10 units by itself, and with a cord (*Snap* 10) 14 after a second and a half, 16 drawn all the way.
+Gaps for a cord: off a ramp 3 long and 1.6 high the ball flies 10 units by itself. With a cord (*Snap* 11) 5 or 6 before the ramp it flies 12 after a short pull and 20 after a long one, so a gap of 11 needs the cord but not much of it. Give the way back a lane of its own, as the back of a ramp is a wall, and put a barrier at the end of each landing.
 
 | Level | Brings |
 | --- | --- |

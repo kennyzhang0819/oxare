@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://pieces/machines/span.tscn" id="p13"]
 [ext_resource type="PackedScene" path="res://pieces/interactables/cord.tscn" id="p14"]
 [ext_resource type="PackedScene" path="res://pieces/launchers/kicker.tscn" id="p15"]
+[ext_resource type="PackedScene" path="res://pieces/obstacles/barrier.tscn" id="p16"]
 
 [sub_resource type="Curve3D" id="c1"]
 _data = {
@@ -47,7 +48,7 @@ point_count = 3
 
 [sub_resource type="Curve3D" id="c5"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -1.8, 0, 43.6, 0, 0, 0, 0, 0, 0, -3.6, 0, 43.6, 0, 0, 0, 0, 0, 0, -3.6, 0, 38.2, 0, -1.5, 3.6, 0, 0, 0, -3.6, 0, 26, 0, 0, 0, 0, 0, 0, -3.6, 0, 14, -0.6, -0.6, 2, 0, 0, 0, -1.9, 0, 8, 0, 0, 0, 0, 0, 0, -1.4, 0, 6.6, 0, 0, 0, 0, 0, 0, -1.4, 0, -4.2, 0, 0, 0, 0, 0, 0, -1, 0, -4.4),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0.7, 0, 42.8, 0, 0, 0, 0, 0, 0, -5, 0, 42.8, 0, 0, 0, 0, 0, 0, -5, 0, 37, 0, -1.5, 3.6, 0, 0, 0, -5, 0, 26, 0, 0, 0, 0, 0, 0, -5, 0, 14, -0.6, -0.6, 2, 0, 0, 0, -1.9, 0, 8, 0, 0, 0, 0, 0, 0, -1.4, 0, 6.6, 0, 0, 0, 0, 0, 0, -1.4, 0, -4.2, 0, 0, 0, 0, 0, 0, -1, 0, -4.4),
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 9
@@ -183,32 +184,40 @@ to = [NodePath("../Span")]
 
 [node name="SouthDeck" parent="." instance=ExtResource("p1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
-size = Vector2(8, 12)
+size = Vector2(11, 12)
 
 [node name="Cord" parent="." instance=ExtResource("p14")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 18.2)
 width = 4.5
-snap = 10
+snap = 11
 
 [node name="Kicker" parent="." instance=ExtResource("p15")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 24.5)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.5, 0, 24.5)
 size = Vector3(3, 1.6, 3)
 
 [node name="Island" parent="." instance=ExtResource("p1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 43.5)
-size = Vector2(8, 11)
-
-[node name="KickerBack" parent="." instance=ExtResource("p15")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 39.5)
-size = Vector3(3, 1.6, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 43)
+size = Vector2(11, 12)
 
 [node name="LampSouth" parent="." instance=ExtResource("p9")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 43.6)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.5, 0, 42.8)
 
 [node name="CordBack" parent="." instance=ExtResource("p14")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45.6)
-width = 5
-snap = 10
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 45.5)
+width = 4.5
+snap = 11
+
+[node name="KickerBack" parent="." instance=ExtResource("p15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 38.5)
+size = Vector3(3, 1.6, 3)
+
+[node name="StopSouth" parent="." instance=ExtResource("p16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 48.6)
+size = Vector3(4, 1, 0.35)
+
+[node name="StopNorth" parent="." instance=ExtResource("p16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 14.4)
+size = Vector3(3, 1, 0.35)
 
 [node name="WireSouth" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("p7")]
 curve = SubResource("c5")

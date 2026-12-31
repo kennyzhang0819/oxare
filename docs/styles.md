@@ -8,7 +8,7 @@ The one in use is `styles/rain.tres`, named in `world/world.gd`. `styles/twiligh
 
 The one rule a player has to learn, so every piece keeps to it:
 
-- **Obstacles** are dark metal and have no light anywhere. They stand, sweep, rise or swing in the way: barrier, blockade, posts, pillar, column, block, sweeper (`spinner`), press (`piston`), pendulum, turnstile.
+- **Obstacles** are dark metal and have no light anywhere. They stand, sweep, rise or swing in the way: barrier, blockade, posts, pillar, column, block, sweeper (`spinner`), press (`piston`), pendulum, turnstile, capsule (`bean`), the weight on a chain (`gate`), and the `fence`. A check fails one that has anything but dark metal on it.
 - **Interactables** are white metal with light in them. The ball lights them, presses them, pushes them, or is thrown by them: lamp, plate, cell, winch, cord, booster, ramp (`kicker`), jump pad, bumper, magnet.
 - **Machines** run on light, and are dark or in pieces until they have it: shutter, span, rig, crane.
 

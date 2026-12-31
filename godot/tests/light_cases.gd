@@ -13,7 +13,7 @@ func _init(runner: SceneTree) -> void:
 
 func all() -> Array[Array]:
 	return [["lamps open the goal", lamps], ["lamp brings the ball back", brings_back], ["plate for good", plate.bind(Plate.Stays.FOR_GOOD)], ["plate while pressed", plate.bind(Plate.Stays.WHILE_PRESSED)], ["plate for a while", plate.bind(Plate.Stays.FOR_A_WHILE)],
-		["plate held by a cell", cell], ["cell stays down", stays_down], ["wire takes its time", wire], ["shutter", shutter], ["span", span], ["rig carries", rig], ["winch ratchets", winch.bind(0.0)], ["winch runs back", winch.bind(1.0)], ["cord flings", cord], ["cord bounces", bounce], ["crane", crane]]
+		["plate held by a cell", cell], ["cell stays down", stays_down], ["wire takes its time", wire], ["shutter", shutter], ["span", span], ["rig carries", rig], ["winch locks", winch.bind(0.0)], ["winch runs back", winch.bind(1.0)], ["winch goes either way", either_way], ["cord flings", cord], ["cord catches", catches], ["crane", crane]]
 
 
 func piece(scene: String, set_to := {}, at := Vector3.ZERO) -> Node3D:
@@ -194,18 +194,41 @@ func rig() -> void:
 	run.result("rig carries", up.distance_to(Vector3(0, 3 + R, 0)) < 0.1 and down.distance_to(Vector3(0, R, 0)) < 0.1, "ball ridden up to %s and down to %s" % [up.snappedf(0.01), down.snappedf(0.01)])
 
 
+# The ball goes round it, one way or the other, until it is wound so far.
+func wind(w: World, m: Winch, to: float, side := 1.0) -> void:
+	for i in 960:
+		if m.power >= to:
+			break
+		var off := Vector2(w.ball.x, w.ball.z)
+		var way := Vector2(off.y, -off.x).normalized() * 3 * side + off.normalized() * (2.1 - off.length()) * 9
+		var push := (way - Vector2(w.speed.x, w.speed.z)) * 1.2
+		await w.step(clampf(push.length(), 0, 1), push.x, push.y)
+
+
+# Begun one way it can still be wound the other.
+func either_way() -> void:
+	var m: Winch = piece("interactables/winch", {"turns": 0.5})
+	var w := world([slab(Vector2(14, 14)), m], Vector3(1.9, 0, 1.2))
+	await w.go(30)
+	await wind(w, m, 0.3, -1)
+	var one := m._wound
+	await wind(w, m, 0.0, 1)
+	for i in 960:
+		if m._wound > 0:
+			break
+		await wind(w, m, 2, 1)
+	await wind(w, m, 1, 1)
+	var other := m._wound
+	w.free_world()
+	run.result("winch goes either way", one < -0.5 and other > PI - 0.01, "%.2f one way, then %.2f the other" % [one, other])
+
+
 # Pushed round by the ball it winds; then it stays, or holds a while and runs back.
 func winch(back: float) -> void:
 	var m: Winch = piece("interactables/winch", {"turns": 0.5, "runs_back": back, "holds": 0.5})
 	var w := world([slab(Vector2(14, 14)), m], Vector3(1.9, 0, 1.2))
 	await w.go(30)
-	for i in 960:
-		if m.power >= 1:
-			break
-		var off := Vector2(w.ball.x, w.ball.z)
-		var way := Vector2(off.y, -off.x).normalized() * 3 + off.normalized() * (2.1 - off.length()) * 9
-		var push := (way - Vector2(w.speed.x, w.speed.z)) * 1.2
-		await w.step(clampf(push.length(), 0, 1), push.x, push.y)
+	await wind(w, m, 1)
 	var full := m.power
 	for i in 120:
 		var off := Vector2(w.ball.x, w.ball.z).normalized()
@@ -213,7 +236,7 @@ func winch(back: float) -> void:
 	await w.go(300)
 	var left := m.power
 	w.free_world()
-	run.result("winch " + ("runs back" if back else "ratchets"), full == 1 and left == (0.0 if back else 1.0), "wound to %.2f, left at %.2f" % [full, left])
+	run.result("winch " + ("runs back" if back else "locks"), full == 1 and left == (0.0 if back else 1.0), "wound to %.2f, left at %.2f" % [full, left])
 
 
 # Drawn back for longer it flings harder, faster than the ball ever rolls by itself.
@@ -232,8 +255,8 @@ func cord() -> void:
 	run.result("cord flings", fast[1] > 2 * Ball.FEEL.max_speed and fast[0] < fast[1] - 3, "at %.1f after a second, %.1f drawn all the way" % [fast[0], fast[1]])
 
 
-# Rolled into, it sends the ball back the way it came.
-func bounce() -> void:
+# Only rolled into, it catches the ball and hands it back slowly.
+func catches() -> void:
 	var w := world([slab(Vector2(12, 40)), piece("interactables/cord")], Vector3(0, 0, 10))
 	while w.ball.z > 1.5:
 		await w.step(1)
@@ -244,7 +267,7 @@ func bounce() -> void:
 		back = maxf(back, w.speed.z)
 		far = minf(far, w.ball.z)
 	w.free_world()
-	run.result("cord bounces", back > Ball.FEEL.max_speed and far > -3.5, "drawn to %.2f, back at %.1f" % [far, back])
+	run.result("cord catches", back > 1 and back < 4 and far > -3.5, "drawn to %.2f, back at %.1f" % [far, back])
 
 
 # Without light it leaves the ball alone; with it, it takes it across and sets it down.
