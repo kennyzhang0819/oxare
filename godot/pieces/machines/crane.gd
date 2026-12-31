@@ -51,6 +51,9 @@ func _physics_process(delta: float) -> void:
 	_reach = move_toward(_reach, 2.0 * power, 3 * delta)
 	_ring.set_instance_shader_parameter(&"reach", _reach)
 	var at := _head.global_position
+	if _held and _held.global_position.distance_to(at) > _LOW:
+		# It has gone back to its last lamp.
+		_held = null
 	if _held:
 		_held.hold(at + Vector3.DOWN * _GRIP, (at - _was) / delta)
 	_was = at

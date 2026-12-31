@@ -1,8 +1,8 @@
 @tool
 class_name Gate
 extends AnimatableBody3D
-# Two arches, cages of thin rods, over a lane with a rail between them, and a heavy cube hung from the rail on a chain.
-# Its origin is on the platform's surface, midway between the arches; the lane runs along z.
+# Two arches, cages of thin rods, over a lane with a rail between them, and a stack of heavy plates hung from the rail on
+# a chain. Its origin is on the platform's surface, midway between the arches; the lane runs along z.
 
 const _CORNER := 0.6
 const _ROUND := 0.07
@@ -88,7 +88,9 @@ func _hang() -> void:
 	var cube: RigidBody3D = _CUBE.instantiate()
 	cube.position.y = _cube_y()
 	Made.child(self, cube)
-	Cube.dress(cube)
+	var whole := Vector3.ONE * Cube.SIZE
+	Made.mesh(cube, Model.shared("gate cube", Machined.plates.bind(whole, 1)))
+	Made.shape(cube, Made.box(whole, Prop.rounding(whole)))
 	chain.append(cube)
 	if Engine.is_editor_hint():
 		return
@@ -136,7 +138,7 @@ func _draw(m: Model) -> void:
 			var v := (strip[0][i] + strip[1][i]) / 2
 			middle.push_back(Vector3(v.x, v.y, z))
 		Machined.strut(m, middle, Vector2(PillarParts.WIDTH, PillarParts.DEPTH), Vector3.BACK)
-	m.add(Surf.cylinder(Rails.RADIUS, size.y, 24), Paint.WHITE, Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(0, _rail_y(), 0)))
+	m.add(Surf.cylinder(Rails.RADIUS, size.y, 24), Paint.IRON, Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(0, _rail_y(), 0)))
 
 
 static func _draw_link(m: Model) -> void:
@@ -148,4 +150,4 @@ static func _draw_link(m: Model) -> void:
 		rings.append(Geo.Ring.new(Vector3(_LINK_R * cos(a), _LINK_R * sin(a) + _LINK_LONG * (1 if k <= 32 else -1), 0), d))
 		if k == 32 or k == 64:
 			rings.append(Geo.Ring.new(Vector3(_LINK_R * cos(a), -rings[-1].c.y, 0), d))
-	m.add(Surf.smooth(Geo.sweep_tube(rings, _LINK_T, false, 10)), Paint.WHITE)
+	m.add(Surf.smooth(Geo.sweep_tube(rings, _LINK_T, false, 10)), Paint.IRON)

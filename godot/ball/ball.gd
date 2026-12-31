@@ -49,7 +49,12 @@ func place(at: Transform3D) -> void:
 	reset_physics_interpolation()
 
 
-# Back to where it was set down.
+# From now on it comes back here, when it falls.
+func come_back_to(at: Vector3) -> void:
+	_home.origin = at
+
+
+# Back to where it was set down, or the last lamp it lit.
 func go_home() -> void:
 	_going_home = true
 

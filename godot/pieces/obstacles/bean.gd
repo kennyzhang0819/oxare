@@ -107,10 +107,9 @@ func _draw(m: Model) -> void:
 		var a := turns * TAU * k / n
 		var r := _radius_at(y) - wire
 		pts.push_back(Vector3(sin(a) * r, y, cos(a) * r))
-	m.add(Machined.bent(pts, wire), Paint.WHITE)
+	m.add(Machined.bent(pts, wire), Paint.IRON)
 	for s: float in [-1.0, 1.0]:
-		m.add(Surf.drum(0.25, minf(s * (length / 2 - 0.1), s * length / 2), maxf(s * (length / 2 - 0.1), s * length / 2), 0.045, 32), Paint.WHITE)
-	m.put(Surf.tube_side(RADIUS - 0.12, 0.035, 48), Paint.LIGHT, Vector3.ZERO)
+		m.add(Surf.drum(0.25, minf(s * (length / 2 - 0.1), s * length / 2), maxf(s * (length / 2 - 0.1), s * length / 2), 0.045, 32), Paint.IRON)
 
 
 func _radius_at(y: float) -> float:

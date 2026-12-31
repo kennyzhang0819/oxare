@@ -80,7 +80,7 @@ size = Vector2(12, 18)
 [node name="Plate2" parent="." instance=ExtResource("p3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20.4)
 stays = 2
-seconds = 6
+seconds = 8
 
 [node name="Posts" parent="." instance=ExtResource("p7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28.4)
@@ -116,7 +116,7 @@ size = Vector2(6, 8)
 [node name="PlateWest" parent="." instance=ExtResource("p3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 2, -49.2)
 stays = 2
-seconds = 14
+seconds = 18
 
 [node name="LampWest" parent="." instance=ExtResource("p6")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -12.6, 2, -53)
@@ -137,7 +137,7 @@ size = Vector2(6, 8)
 [node name="PlateEast" parent="." instance=ExtResource("p3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 2, -49.2)
 stays = 2
-seconds = 14
+seconds = 18
 
 [node name="LampEast" parent="." instance=ExtResource("p6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 2, -53)

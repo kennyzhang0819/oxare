@@ -13,7 +13,7 @@ godot --path godot
 
 The very first import complains that the theme's fonts and icons can't be loaded, as it reaches the theme before them. It only does so once.
 
-WASD or the arrow keys, a gamepad, or a finger on the joystick roll the ball; the mouse or a drag turns the view. R goes back to the start, Esc pauses, F11 is fullscreen.
+WASD or the arrow keys, a gamepad, or a finger on the joystick roll the ball; the mouse or a drag turns the view. R goes back to the start or the last lamp lit, Esc pauses, F11 is fullscreen.
 
 Run from the project (not from an exported build), **T** opens the feel dials while playing. Save there writes them to `ball/feel.tres`.
 
@@ -23,22 +23,60 @@ Open a scene in `levels/`, or make one with Project > Tools > New Level, which a
 
 - **Pieces** are the scenes in `pieces/`. Drag one in and set it up in the inspector; every setting has a tooltip or says what it is.
 - **Sizes**: drag the dots on a selected piece's sides. They move in half units, which keeps platforms on the grid their floors are welded on; for the same when moving pieces, turn on snapping (Y) and set it to 0.5 or 1. Hold Alt to size both sides at once.
-- **Moving platforms**: put a `mover` in and whatever should ride it under it, then draw its curve. Beans, tubes, rails and fences are drawn as curves too.
+- **Moving platforms**: put a `mover` in and whatever should ride it under it, then draw its curve; or a `rig` for one that moves when it has light. Beans, tubes, rails and fences are drawn as curves too.
 - **Holes**: put a `hole` under the slab it goes through.
-- **Its card**: the level select's picture is what the camera named `Picture` sees. Project > Tools > Take Level Pictures takes them all again; do it after changing the look.
-- `levels/catalog.tres` holds the names, the order and which levels are hidden.
+- **Its card**: the level select's picture is what the camera named `Picture` sees. A level with lamps has two, dark until it has been finished and lit after. Project > Tools > Take Level Pictures takes them all again; do it after changing the look.
+- `levels/catalog.tres` holds the names, the order and which levels or whole sets are hidden. The sets taken over from the original game, Classic and Neo, are: they still open and play from the editor.
 
 Units are the web version's ([levels.md](levels.md) "Units"): 1 along the ground is one grid cell, 1 up is one platform's thickness.
 
 To bring over a level made in the web version's editor, from the repo root: `godot --headless --path godot --script res://tools/import_web_levels.gd -- 05 n01`, with the names of its files in `src/levels/`. It replaces the scene of that name, changes made in Godot included.
 
-## Pieces the web version doesn't have
+## How a level runs on light
 
-All of them are in `levels/workshop/01_steelyard.tscn`, one after another.
+The first set, `levels/first_light/`, is built on this and the web version has none of it.
+
+- A level with **lamps** in it keeps its goal shut until the ball has rolled through every lamp's ring. The level finds them by itself; nothing needs connecting. A ball that falls comes back to the last lamp it lit.
+- A **wire** carries light from a lamp, plate or winch to machines. Drag it in, draw its curve from one to the other, and set *From* and *To* in the inspector. The light takes its time getting there, 16 units a second, and is gone at once.
+- A **machine** needs light from every wire that ends at it.
+- A level can give one *Hint*, a few words shown as it opens. Give one only to a level that brings something new.
+
+| Makes light | |
+| --- | --- |
+| `interactables/lamp` | a street lamp over a ring in the deck; stays lit |
+| `interactables/plate` | lights when the ball or a cell is on it: for good, only while pressed, or for some seconds, which its frame counts down |
+| `interactables/winch` | a wheel to push round, whichever way. Gives as much light as it is wound; stays there, or holds a while and runs back |
+
+| Runs on it | |
+| --- | --- |
+| `machines/shutter` | a gate whose blades sink into the deck |
+| `machines/span` | a bridge that assembles itself, near end first |
+| `machines/rig` | moves whatever is put under it as a child, by *Shift* and *Turn*. On a winch it goes just as far as that is wound |
+| `machines/crane` | a magnet that picks the ball up from its ring and sets it down somewhere else |
+
+| To play with | |
+| --- | --- |
+| `interactables/cell` | a heavy cage to push onto a plate, or off a ledge onto one |
+| `interactables/cord` | an elastic cord: sink into it, let go, and it flings the ball back through its middle |
+
+What it does with a ramp behind the ball, so gaps can be judged: off a ramp 3 long and 1.6 high the ball flies 10 units by itself, and with a cord (*Snap* 10) 14 after a second and a half, 16 drawn all the way.
+
+| Level | Brings |
+| --- | --- |
+| 1-1 Spark | lamps, and a bridge that needs all three |
+| 1-2 Contact | plates: one that stays, one that runs out, two at once; a gate |
+| 1-3 Dead weight | cells: straight on, round a corner, over a ledge |
+| 1-4 Slingshot | cords: one long jump, then out to either side and back |
+| 1-5 Winch | winches: a bridge to swing in, a deck to pull down and ride up, two that dock in turn |
+| 1-6 The works | all of it round one hub, in any order, and a crane |
+
+## Other pieces the web version doesn't have
+
+Most are in `levels/workshop/01_steelyard.tscn`, one after another.
 
 | Piece | |
 | --- | --- |
-| `obstacles/piston` | a plate that comes up out of the platform on a ram and sinks back flush. Several with different head starts make a wave |
+| `obstacles/piston` | a press that comes up out of the platform and sinks back flush. Several with different head starts make a wave, and a tall one is a lift |
 | `obstacles/pendulum` | a sprung wheel swinging across the lane, which knocks the ball away |
 | `obstacles/turnstile` | barriers round a post that the ball shoves its way through |
 | `obstacles/posts` | a field of slim posts to weave through |
@@ -54,7 +92,7 @@ All of them are in `levels/workshop/01_steelyard.tscn`, one after another.
 
 | | |
 | --- | --- |
-| `pieces/` | the pieces, by kind; `made.gd` is how each builds itself from its settings |
+| `pieces/` | the pieces, by kind: `obstacles/` are in the way, `interactables/` are for using, `machines/` run on light, `launchers/`, `loose/` and `rails/` come from the original; `made.gd` is how each builds itself from its settings |
 | `level/` | `Level`, the root of every level scene, and the catalog's resources |
 | `levels/` | the levels, their pictures and the catalog |
 | `ball/` | the ball and `feel.tres`, the dials it is played by |
@@ -89,7 +127,7 @@ Forward+, with four levels of quality in the options (`world/quality.gd`): resol
 godot --headless --path godot --fixed-fps 120 --script res://tests/run.gd
 ```
 
-They play every level's start, run each piece's physics, measure that the ball stands out, and go through the screens from title to finish. A script error anywhere fails them too. After `--`, `part=1/4` runs a quarter, so four can run at once, and `only=tube` the cases whose name contains "tube". A fresh clone or a new `class_name` needs the import above first.
+They play every level's start, roll a bot through each level of the first set to its end by the stops in `tests/routes.gd`, run each piece's physics, measure that the ball stands out, and go through the screens from title to finish. A script error anywhere fails them too. After `--`, `part=1/4` runs a quarter, so four can run at once, and `only=tube` the cases whose name contains "tube". A fresh clone or a new `class_name` needs the import above first.
 
 ## Export
 

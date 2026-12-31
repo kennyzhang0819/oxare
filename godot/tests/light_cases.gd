@@ -12,8 +12,8 @@ func _init(runner: SceneTree) -> void:
 
 
 func all() -> Array[Array]:
-	return [["lamps open the goal", lamps], ["plate for good", plate.bind(Plate.Stays.FOR_GOOD)], ["plate while pressed", plate.bind(Plate.Stays.WHILE_PRESSED)], ["plate for a while", plate.bind(Plate.Stays.FOR_A_WHILE)],
-		["plate held by a cell", cell], ["wire takes its time", wire], ["shutter", shutter], ["span", span], ["rig carries", rig], ["winch ratchets", winch.bind(0.0)], ["winch runs back", winch.bind(1.0)], ["cord flings", cord], ["cord bounces", bounce], ["crane", crane]]
+	return [["lamps open the goal", lamps], ["lamp brings the ball back", brings_back], ["plate for good", plate.bind(Plate.Stays.FOR_GOOD)], ["plate while pressed", plate.bind(Plate.Stays.WHILE_PRESSED)], ["plate for a while", plate.bind(Plate.Stays.FOR_A_WHILE)],
+		["plate held by a cell", cell], ["cell stays down", stays_down], ["wire takes its time", wire], ["shutter", shutter], ["span", span], ["rig carries", rig], ["winch ratchets", winch.bind(0.0)], ["winch runs back", winch.bind(1.0)], ["cord flings", cord], ["cord bounces", bounce], ["crane", crane]]
 
 
 func piece(scene: String, set_to := {}, at := Vector3.ZERO) -> Node3D:
@@ -56,6 +56,18 @@ func lamps() -> void:
 	run.result("lamps open the goal", ok, "shut at first %s, still with one lit %s" % [shut, half])
 
 
+# Fallen after it lit one, the ball is back in its ring.
+func brings_back() -> void:
+	var w := world([slab(), piece("marks/goal", {}, Vector3(4, 0, 0)), piece("interactables/lamp", {}, Vector3(0, 0, -6))], Vector3(0, 0, 4))
+	while w.ball.z > -9:
+		await w.step(1)
+	w.node.fell_out()
+	await w.go(120)
+	var at := w.ball
+	w.free_world()
+	run.result("lamp brings the ball back", at.distance_to(Vector3(0, R, -6)) < 0.1, "back at %s" % at.snappedf(0.01))
+
+
 # Rolled over at full speed, it lights; and then stays, goes out at once, or goes out when its time is up.
 func plate(stays: Plate.Stays) -> void:
 	var p: Plate = piece("interactables/plate", {"stays": stays, "seconds": 1.5})
@@ -86,6 +98,24 @@ func cell() -> void:
 	var on := p.power
 	w.free_world()
 	run.result("plate held by a cell", on == 1 and off < 0.4, "lit %s, cell %.2f off its middle" % [on == 1, off])
+
+
+# Fallen from where it began onto a lower deck, and then off that one, it is back on the lower one.
+func stays_down() -> void:
+	var c: Cell = piece("interactables/cell", {}, Vector3(0, 0, 0))
+	var w := world([slab(Vector2(6, 6)), slab(Vector2(10, 10), Vector3(0, -4, -8)), c], Vector3(2.5, 0, 2.5))
+	await w.go(30)
+	c.linear_velocity = Vector3(0, 0, -6)
+	await w.go(600)
+	var landed := c.global_position
+	c.linear_velocity = Vector3(0, 0, -16)
+	while c.global_position.y > -9:
+		await w.go(1)
+	c.fell_out()
+	await w.go(60)
+	var back := c.global_position
+	w.free_world()
+	run.result("cell stays down", landed.y > -4.1 and landed.y < -2.8 and back.distance_to(landed) < 0.1, "landed at %s, back at %s" % [landed.snappedf(0.01), back.snappedf(0.01)])
 
 
 # Light takes its time down a wire, and is gone from all of it at once.
@@ -226,5 +256,11 @@ func crane() -> void:
 	power(m, 1)
 	await w.go(900)
 	var at := w.ball
+	# Gone back to where it began while it is held, it is let go.
+	w.ball = Vector3(0, R, 0)
+	await w.go(240)
+	w.node.go_home()
+	await w.go(60)
+	var let_go: bool = m._held == null and w.ball.distance_to(Vector3(0, R, 0)) < 1
 	w.free_world()
-	run.result("crane", alone and at.distance_to(Vector3(0, 3 + R, -14)) < 0.6, "left it alone without light %s, set it down at %s" % [alone, at.snappedf(0.01)])
+	run.result("crane", alone and let_go and at.distance_to(Vector3(0, 3 + R, -14)) < 0.6, "left it alone without light %s, set it down at %s, let it go home %s" % [alone, at.snappedf(0.01), let_go])

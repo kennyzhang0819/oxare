@@ -1,5 +1,6 @@
 extends RefCounted
-# The ball can be told from what it rolls on, and every level in the catalog has its files.
+# The ball can be told from what it rolls on, obstacles from what is there to use, and every level in the catalog has its
+# files.
 
 const CATALOG: LevelCatalog = preload("res://levels/catalog.tres")
 
@@ -11,7 +12,7 @@ func _init(runner: SceneTree) -> void:
 
 
 func all() -> Array[Array]:
-	return [["catalog", catalog], ["ball stands out", stands_out]]
+	return [["catalog", catalog], ["ball stands out", stands_out], ["dark or lit", dark_or_lit]]
 
 
 # How far apart they are in OKLab, where 0.1 is told apart at a glance.
@@ -22,6 +23,26 @@ func stands_out() -> void:
 	var ball := _far(look.ball, look.deck)
 	var band := _far(look.ball, look.ball_groove)
 	run.result("ball stands out", ball >= 0.2 and band >= 0.4, "ball %.2f from the deck, its band %.2f from it" % [ball, band])
+
+
+# An obstacle is dark metal and nothing else; what the ball can use has light in it.
+func dark_or_lit() -> void:
+	var wrong := PackedStringArray()
+	for dir: String in ["obstacles", "interactables", "launchers"]:
+		for file in ResourceLoader.list_directory("res://pieces/" + dir):
+			# Parts the gate makes for itself.
+			if file.get_extension() != "tscn" or file in ["gate_cube.tscn", "gate_link.tscn"]:
+				continue
+			var p: Node = (load("res://pieces/%s/%s" % [dir, file]) as PackedScene).instantiate()
+			run.root.add_child(p)
+			var lit := false
+			for v: MeshInstance3D in p.find_children("*", "MeshInstance3D", true, false):
+				for i in v.mesh.get_surface_count():
+					lit = lit or v.mesh.surface_get_material(i) not in [Paint.BLACK, Paint.IRON]
+			p.free()
+			if lit == (dir == "obstacles"):
+				wrong.append(file)
+	run.result("dark or lit", wrong.is_empty(), "every obstacle dark, all else lit" if wrong.is_empty() else "not " + ", ".join(wrong))
 
 
 static func _far(a: Color, b: Color) -> float:

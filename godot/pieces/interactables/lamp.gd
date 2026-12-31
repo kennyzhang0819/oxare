@@ -2,8 +2,8 @@
 class_name Lamp
 extends AnimatableBody3D
 # A street lamp over a ring in the deck, out until the ball rolls through the ring. Then light runs up its post, and it
-# stays lit. A level's Goal opens once every lamp in it is lit, and a Wire can carry a lamp's light on. Its origin is the
-# middle of the ring, on the surface; the post stands on its right (+x).
+# stays lit, and the ball comes back to it when it falls. A level's Goal opens once every lamp in it is lit, and a Wire can
+# carry a lamp's light on. Its origin is the middle of the ring, on the surface; the post stands on its right (+x).
 
 # The ball has lit it.
 signal touched
@@ -35,7 +35,11 @@ func _ready() -> void:
 		m.add(Surf.revolve(PackedVector2Array([Vector2(RADIUS, 0.02), Vector2(0.16, _LANTERN - 0.2)]), 48), Paint.POOL)), Transform3D.IDENTITY, false)
 	Made.shape(self, Made.cylinder(0.12, _HEIGHT), Transform3D(Basis.IDENTITY, Vector3(_POST, _HEIGHT / 2, 0)))
 	_show(0)
-	_zone.body_entered.connect(func(_ball: Node) -> void: light())
+	_zone.body_entered.connect(func(ball: Ball) -> void:
+		light()
+		# Not where something will have carried it off.
+		if not Mover.carries(self):
+			ball.come_back_to(global_position + Vector3.UP * (Ball.RADIUS + 0.3)))
 
 
 func light() -> void:
