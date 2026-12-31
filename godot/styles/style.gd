@@ -10,8 +10,6 @@ extends Resource
 @export var deck := Color("7d828f")
 ## The steel frame round it.
 @export var rim := Color("8b909e")
-## The core between its plates.
-@export var recess := Color("111318")
 @export_range(0.1, 4, 0.05) var tile_size := 1.0
 ## Share of the tiles that are double width.
 @export_range(0, 1, 0.05) var tile_doubles := 0.4
@@ -25,10 +23,6 @@ extends Resource
 ## Lights up the gaps.
 @export_range(0, 2, 0.05) var seam_glow := 0.0
 @export_range(0, 1, 0.05) var deck_roughness := 0.6
-## Half the height of the line of light between a platform's plates.
-@export_range(0, 0.2, 0.005) var edge_line := 0.022
-## How far that light spills over what is round it.
-@export_range(0, 2, 0.05) var edge_spill := 0.5
 
 @export_group("Metals")
 ## The four everything standing on a platform is made of, from dark to light.
@@ -110,11 +104,10 @@ func fingerprint() -> int:
 
 # Paints every piece. Surroundings.wear() does the sky and the rest.
 func paint() -> void:
-	for key: String in ["deck", "rim", "recess", "black", "iron", "grey", "white", "glass", "light", "ball", "ball_groove", "ball_light"]:
+	for key: String in ["deck", "rim", "black", "iron", "grey", "white", "glass", "light", "ball", "ball_groove", "ball_light"]:
 		RenderingServer.global_shader_parameter_set("style_" + key, (get(key) as Color).srgb_to_linear())
 	RenderingServer.global_shader_parameter_set(&"style_glow", glow)
 	RenderingServer.global_shader_parameter_set(&"style_ball_outline", ball_outline)
 	RenderingServer.global_shader_parameter_set(&"style_wet", wetness)
 	RenderingServer.global_shader_parameter_set(&"style_tile", Vector4(tile_size, tile_doubles, tile_contrast, tile_bevel))
 	RenderingServer.global_shader_parameter_set(&"style_seam", Vector4(seam_width, seam_darkness, seam_glow, deck_roughness))
-	RenderingServer.global_shader_parameter_set(&"style_edge", Vector2(edge_line, edge_spill))

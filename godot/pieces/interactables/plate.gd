@@ -11,7 +11,6 @@ signal power_changed(level: float)
 # How high its face stands, and how high when pressed.
 const _UP := 0.06
 const _DOWN := 0.022
-const _RUN := 26.0
 
 ## Width (x) and length (z).
 @export var size := Vector2(2, 2):
@@ -27,7 +26,6 @@ var power := 0.0
 
 var _face: MeshInstance3D
 var _reach := 0.0
-var _filling := false
 
 @onready var _zone: Area3D = $Zone
 
@@ -41,21 +39,16 @@ func is_pressed() -> bool:
 	return _zone.has_overlapping_bodies()
 
 
+# A touch lights all of it at once, however fast the ball passes.
 func _physics_process(delta: float) -> void:
 	var pressed := is_pressed()
-	var whole := _whole()
-	# A touch is enough to fill it, however fast the ball passes, unless it has to be held down.
-	_filling = pressed or _filling and _reach < whole and stays != Stays.WHILE_PRESSED
-	if _filling:
-		_reach = move_toward(_reach, whole, _RUN * delta)
+	if pressed:
+		_reach = _whole()
 	elif stays == Stays.FOR_A_WHILE:
-		_reach = move_toward(_reach, 0, whole / seconds * delta)
+		_reach = move_toward(_reach, 0, _whole() / seconds * delta)
 	elif stays == Stays.WHILE_PRESSED:
-		_reach = move_toward(_reach, 0, _RUN * delta)
-	if _reach >= whole:
-		_set_power(1)
-	elif _reach == 0 or stays == Stays.WHILE_PRESSED and not pressed:
-		_set_power(0)
+		_reach = 0
+	_set_power(1 if _reach > 0 else 0)
 	_face.position.y = move_toward(_face.position.y, _DOWN if pressed or power and stays == Stays.FOR_GOOD else _UP, delta * 0.8)
 	_face.set_instance_shader_parameter(&"reach", _reach + (0.3 if _reach > 0 else 0.0))
 	# A Cell pushed onto it is held to its middle.

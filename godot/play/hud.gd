@@ -1,6 +1,6 @@
 class_name Hud
 extends Control
-# What is drawn over the game while playing: the clock, the lamps, a hint, the menu button, and the touch joystick.
+# What is drawn over the game while playing: the clock, the stars, a hint, the menu button, and the touch joystick.
 
 signal menu_pressed
 
@@ -22,9 +22,9 @@ func show_run(time: float, falls: int) -> void:
 	_falls.text = "%d fall%s" % [falls, "" if falls == 1 else "s"]
 
 
-func show_lamps(lit: int, total: int) -> void:
+func show_stars(got: int, total: int) -> void:
 	_pips.total = total
-	_pips.lit = lit
+	_pips.got = got
 
 
 # For a while.

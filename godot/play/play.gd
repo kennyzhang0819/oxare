@@ -27,8 +27,8 @@ func _ready() -> void:
 	_ball.place(from)
 	_camera.look(from.basis.get_euler().y)
 	level.finished.connect(_on_finished)
-	level.lamps_changed.connect(_on_lamps_changed)
-	_hud.show_lamps(0, level.lamps)
+	level.stars_changed.connect(_on_stars_changed)
+	_hud.show_stars(0, level.stars)
 	_hud.show_hint(level.hint)
 	_ball.fell.connect(func() -> void: falls += 1)
 	_player.called_away.connect(_set_paused.bind(true))
@@ -51,9 +51,9 @@ func _process(_delta: float) -> void:
 	_hud.show_run(time, falls)
 
 
-func _on_lamps_changed() -> void:
-	_hud.show_lamps(level.lit, level.lamps)
-	if level.lit == level.lamps:
+func _on_stars_changed() -> void:
+	_hud.show_stars(level.got, level.stars)
+	if level.got == level.stars:
 		_hud.show_hint("The way out is open")
 
 

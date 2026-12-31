@@ -7,8 +7,8 @@ extends Machine
 const _THICK := 0.16
 const _DOWN := 2.2
 # Seconds from one slat to the next, and for one to rise.
-const _NEXT := 0.07
-const _RISE := 0.45
+const _NEXT := 0.045
+const _RISE := 0.35
 
 ## Width (x) and length (z).
 @export var size := Vector2(3, 6):

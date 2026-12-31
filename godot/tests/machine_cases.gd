@@ -12,7 +12,7 @@ func _init(runner: SceneTree) -> void:
 
 
 func all() -> Array[Array]:
-	return [["piston flush", piston_flush], ["piston lifts", piston_lifts], ["piston blocks", piston_blocks], ["pendulum", pendulum], ["turnstile", turnstile], ["posts", posts], ["grating", surface.bind(Slab.Surface.GRATING)], ["slats", surface.bind(Slab.Surface.SLATS)], ["chute", chute], ["roller", roller], ["turntable", turntable], ["balance plate", balance_plate], ["drop plate", drop_plate], ["booster", booster], ["booster backwards", booster_backwards], ["shapes", shapes]]
+	return [["piston flush", piston_flush], ["piston lifts", piston_lifts], ["piston blocks", piston_blocks], ["pendulum", pendulum], ["turnstile", turnstile], ["posts", posts], ["grating", surface.bind(Slab.Surface.GRATING)], ["slats", surface.bind(Slab.Surface.SLATS)], ["chute", chute], ["roller", roller], ["turntable", turntable], ["balance plate", balance_plate], ["drop plate", drop_plate], ["booster", booster], ["booster from the side", booster_aside], ["booster backwards", booster_backwards], ["booster shoots a cage", booster_cage], ["shapes", shapes]]
 
 
 # A piece from its scene, set up as told.
@@ -212,6 +212,36 @@ func booster() -> void:
 	var at := w.ball
 	w.free_world()
 	run.result("booster", absf(fastest - 14) < 0.5 and slip < 0.3 and absf(at.x) < 0.05 and absf(at.y - R) < 0.05, "ball left it at %.2f, slipping %.2f, at x %.2f y %.2f" % [fastest, slip, at.x, at.y])
+
+
+# However it is touched, slowly or at full speed, the ball leaves it straight and down its middle.
+func booster_aside() -> void:
+	var worst := 0.0
+	var slowest := INF
+	for from: Array in [[-6.0, 0.0, 1.0], [-6.0, 0.9, 1.0], [6.0, 0.4, 1.0], [-6.0, 0.0, 0.4]]:
+		var w := world([slab(Vector2(20, 30)), piece("launchers/booster", {}, Vector3(0, 0, 8))], Vector3(from[0], 0, 8 + from[1]))
+		var on := false
+		for i in 400:
+			on = on or w.ball.z < 6.5
+			await w.step(0.0 if on else from[2], -signf(from[0]), 0)
+			if w.ball.z < -4:
+				break
+			if on:
+				slowest = minf(slowest, w.speed.length()) if w.ball.z > 4 else slowest
+		worst = maxf(worst, absf(w.ball.x))
+		w.free_world()
+	run.result("booster from the side", worst < 0.35 and slowest > 12, "at most %.2f off its line 12 units on, at least %.1f fast" % [worst, slowest])
+
+
+# It shoots what is loose as well: pushed onto it, a cage flies over a gap to a deck below.
+func booster_cage() -> void:
+	var cage: Node3D = piece("interactables/cell", {}, Vector3(0, 0, 4))
+	var w := world([slab(Vector2(8, 16)), piece("launchers/booster", {}, Vector3(0, 0, -5)), piece("platforms/slab", {"size": Vector2(12, 24)}, Vector3(0, -2, -25)), cage], Vector3(0, 0, 6))
+	for i in 900:
+		await w.step(1.0 if cage.global_position.z > -3.6 else 0.0)
+	var at := cage.global_position
+	w.free_world()
+	run.result("booster shoots a cage", at.z < -13 and at.y < -0.4 and at.y > -2.1 and absf(at.x) < 1, "it came to rest at %s" % at.snappedf(0.1))
 
 
 # Rolled at full speed into its far end, the ball never gets through.

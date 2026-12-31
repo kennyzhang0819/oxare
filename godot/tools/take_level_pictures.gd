@@ -3,13 +3,13 @@ extends Node
 #   godot --path godot res://tools/take_level_pictures.tscn -- 04 neo
 # for only the levels with one of those in their id. Each is seen by its own Picture camera and saved beside the level.
 
-# One with lamps is taken twice, dark and lit.
+# One with stars is taken twice, as it is found and with all of them collected.
 
 # Drawn at twice the size it is saved at.
 const _SAVED := Vector2i(640, 400)
 # How long a level is left to itself first, for its sky and weather to settle.
 const _FRAMES := 24
-# Seconds until light has got everywhere from its lamps.
+# Seconds until light has got everywhere from its stars.
 const _WAKES := 5.0
 
 @onready var _view: SubViewport = $View
@@ -34,9 +34,9 @@ func _take(entry: LevelEntry) -> void:
 	if camera:
 		camera.make_current()
 		await _shoot(entry.picture_path())
-		if level.lamps:
-			for lamp: Lamp in level.find_children("*", "Lamp", true, false):
-				lamp.light()
+		if level.stars:
+			for star: Star in level.find_children("*", "Star", true, false):
+				star.collect()
 			RenderingServer.render_loop_enabled = false
 			await get_tree().create_timer(_WAKES).timeout
 			RenderingServer.render_loop_enabled = true

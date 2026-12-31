@@ -402,10 +402,6 @@ style_rim={
 "type": "color",
 "value": Color(0.25818, 0.27889, 0.34191, 1)
 }
-style_recess={
-"type": "color",
-"value": Color(0.0056054, 0.0065121, 0.0091341, 1)
-}
 style_black={
 "type": "color",
 "value": Color(0.0060488, 0.0065121, 0.0085681, 1)
@@ -449,14 +445,6 @@ style_tile={
 style_seam={
 "type": "vec4",
 "value": Vector4(0.022, 0.6, 0, 0.6)
-}
-style_edge={
-"type": "vec2",
-"value": Vector2(0.022, 0.5)
-}
-style_awake={
-"type": "float",
-"value": 1.0
 }
 style_glow={
 "type": "float",

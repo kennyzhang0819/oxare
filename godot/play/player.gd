@@ -12,6 +12,10 @@ signal called_away
 var _dragging := false
 
 
+func _ready() -> void:
+	ball.boosted.connect(camera.follow)
+
+
 func _exit_tree() -> void:
 	let_go()
 

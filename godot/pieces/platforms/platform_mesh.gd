@@ -1,11 +1,11 @@
 class_name PlatformMesh
 # A platform as it is drawn: two thin steel plates, framing the deck above and below, and between them a black core set
-# back from their edges with light in it. Built as a flat strip, x along its length and z across, then bent. Set what it
+# back from their edges. Built as a flat strip, x along its length and z across, then bent. Set what it
 # needs, then build(). docs/platforms.md.
 
 # What each group of triangles is; a mesh has one surface per kind it uses.
 enum { FACE, WALL, LIP, BORDER }
-const PAINTS := {FACE: Paint.DECK, WALL: Paint.EDGE, LIP: Paint.RIM, BORDER: Paint.RIM}
+const PAINTS := {FACE: Paint.DECK, WALL: Paint.BLACK, LIP: Paint.RIM, BORDER: Paint.RIM}
 
 const _CORNER_STEPS := 5
 const _LIP_STEPS := 4
@@ -37,16 +37,12 @@ var tris: Array[PackedInt32Array] = [PackedInt32Array(), PackedInt32Array(), Pac
 var _length: float
 var _width: float
 var _kind := FACE
-var _wall := PackedByteArray()
-var _around := PackedFloat32Array()
 var _out := PackedVector2Array()
 var _step := 2.0
 var _half := 0.0
 var _b := 0.0
 var _g := 0.0
 var _r := 0.0
-# How far in from the edge each point under a plate is, as a share of the way to the core.
-var _under := PackedFloat32Array()
 
 
 # One loop of the outline, solid on its right, with what each of its corners needs to be rounded at any inset.
@@ -140,22 +136,13 @@ func build() -> PlatformMesh:
 		for loop: Loop in loops:
 			for side: float in [1.0, -1.0]:
 				var y := -_PLATE if side > 0 else _PLATE - thick
-				var first := pos.size()
-				var rim := _add_ring(loop, 0, y, true)
-				var inner := _add_ring(loop, core, y, true)
-				_join(rim, inner, -side)
-				_under.resize(pos.size())
-				for i in range(first, pos.size()):
-					_under[i] = 0.01 if i < inner else 1.0
-			_join(_add_ring(loop, core, -_PLATE, true), _add_ring(loop, core, _PLATE - thick, true), 0)
-	_under.resize(pos.size())
+				_join(_add_ring(loop, 0, y), _add_ring(loop, core, y), -side)
+			_join(_add_ring(loop, core, -_PLATE), _add_ring(loop, core, _PLATE - thick), 0)
 
-	# In units, and from the flat strip, so the tiles keep their size on a twist or a curl. The core's runs round it and up
-	# from 0 to 1, and under the plates on from 1 at their edge to 2 at the core.
+	# In units, and from the flat strip, so the tiles keep their size on a twist or a curl.
 	uv.resize(pos.size())
 	for i in pos.size():
-		var v := pos[i]
-		uv[i] = Vector2(_around[i], 1 + _under[i] if _under[i] > 0 else v.y / thick + 1) if _wall[i] else Vector2(v.x, v.z)
+		uv[i] = Vector2(pos[i].x, pos[i].z)
 	for i in pos.size():
 		var v := pos[i]
 		if twist.is_valid():
@@ -167,8 +154,7 @@ func build() -> PlatformMesh:
 		if strip:
 			var q := strip.at(v.x + _half, strip.middle + v.z)
 			v = Vector3(q.x, v.y, q.y)
-			if not _wall[i]:
-				uv[i] = q
+			uv[i] = q
 		pos[i] = v
 	return self
 
@@ -224,32 +210,24 @@ func _fit_corners(loop: Loop) -> void:
 
 # Adds the loop drawn `o` in from the outline at height `y`; `square` leaves its corners sharp. Returns its first vertex.
 # Every ring of a loop has the same points along it, or the strips between rings would not line up.
-func _add_ring(loop: Loop, o: float, y: float, wall := false, square := false) -> int:
+func _add_ring(loop: Loop, o: float, y: float, square := false) -> int:
 	var first := pos.size()
 	var n := loop.pts.size()
 	var corners := PackedVector3Array()
 	for i in n:
 		corners.push_back(_arc(loop, i, loop.scale[(i + n - 1) % n], loop.scale[i], o, 0) if square else _corner(loop, i, o))
-	var around := 0.0
-	var last := Vector2.INF
 	for i in n:
 		var c := corners[i]
 		var p := Vector2.ZERO
 		for k in _CORNER_STEPS + 1:
 			var u := Vector2.from_angle(loop.t1[i] + (loop.dt[i] * k) / _CORNER_STEPS)
 			p = Vector2(c.x, c.y) + u * c.z
-			if last != Vector2.INF:
-				around += p.distance_to(last)
-			last = p
-			_push(p, y, wall, around, -u)
+			_push(p, y, -u)
 		var next := corners[(i + 1) % n]
 		var to := Vector2(next.x, next.y) + Vector2.from_angle(loop.t1[(i + 1) % n]) * next.z
 		var from := p
 		for t in _stops(loop.pts[i], loop.pts[(i + 1) % n], from, to):
-			p = from.lerp(to, t)
-			around += p.distance_to(last)
-			last = p
-			_push(p, y, wall, around, -loop.n2[i])
+			_push(from.lerp(to, t), y, -loop.n2[i])
 	return first
 
 
@@ -267,10 +245,8 @@ func _stops(a: Vector2, b: Vector2, from: Vector2, to: Vector2) -> PackedFloat64
 	return out
 
 
-func _push(p: Vector2, y: float, wall: bool, around: float, outward: Vector2) -> void:
+func _push(p: Vector2, y: float, outward: Vector2) -> void:
 	pos.push_back(Vector3(p.x, y, p.y))
-	_wall.push_back(wall)
-	_around.push_back(around)
 	_out.push_back(outward)
 
 
@@ -300,10 +276,10 @@ func _grid_face(loop: Loop, y: float, up: float, fine: bool) -> void:
 	var o := _b + _g
 	var rf := _r - o
 	if open > 0:
-		_join(_add_ring(loop, o, y), _add_ring(loop, maxf(open, o), y, false, true), up)
+		_join(_add_ring(loop, o, y), _add_ring(loop, maxf(open, o), y, true), up)
 		return
 	if rf > 0:
-		_join(_add_ring(loop, o, y), _add_ring(loop, o + rf, y, false, true), up)
+		_join(_add_ring(loop, o, y), _add_ring(loop, o + rf, y, true), up)
 	var ga := _length / 2 - o - rf
 	var gb := _width / 2 - o - rf
 	var nx := maxi(1, ceili(_length / _step))
@@ -311,7 +287,7 @@ func _grid_face(loop: Loop, y: float, up: float, fine: bool) -> void:
 	var first := pos.size()
 	for j in nz + 1:
 		for i in nx + 1:
-			_push(Vector2(-ga + (2 * ga * i) / nx, -gb + (2 * gb * j) / nz), y, false, 0, Vector2.ZERO)
+			_push(Vector2(-ga + (2 * ga * i) / nx, -gb + (2 * gb * j) / nz), y, Vector2.ZERO)
 	var hint := Vector3(0, up, 0)
 	for j in nz:
 		for i in nx:

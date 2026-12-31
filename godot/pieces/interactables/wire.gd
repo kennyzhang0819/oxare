@@ -5,10 +5,10 @@ extends PathPiece
 # only when that gets there does a machine have it; gone at one end, it is gone at the other at once.
 
 # Units a second.
-const _RUN := 16.0
+const _RUN := 90.0
 const _THICK := 0.036
 
-## What makes its light: a Lamp, a Plate or a Winch.
+## What makes its light: a Star, a Plate or a Winch.
 @export var from: Node3D
 ## What runs on it. A machine more than one wire goes to needs all of them.
 @export var to: Array[Node3D] = []
@@ -66,4 +66,4 @@ func _make() -> void:
 
 
 func _get_configuration_warnings() -> PackedStringArray:
-	return ["Set From to the lamp, plate or winch that lights it, and To to what it runs."] if from == null or to.is_empty() else []
+	return ["Set From to the star, plate or winch that lights it, and To to what it runs."] if from == null or to.is_empty() else []

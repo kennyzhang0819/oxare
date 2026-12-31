@@ -2,8 +2,8 @@
 class_name Goal
 extends AnimatableBody3D
 # The end of the level: a black disc in a steel ring, and over it hoops hanging one above the other in a tall beam of light.
-# Touching the beam anywhere along its height wins, in the air or not. In a level with lamps it lies dark until they are
-# all lit.
+# Touching the beam anywhere along its height wins, in the air or not. In a level with stars it lies dark until they are
+# all collected.
 
 signal reached
 

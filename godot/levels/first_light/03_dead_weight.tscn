@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://pieces/interactables/plate.tscn" id="p4"]
 [ext_resource type="PackedScene" path="res://pieces/machines/span.tscn" id="p5"]
 [ext_resource type="PackedScene" path="res://pieces/interactables/wire.tscn" id="p6"]
-[ext_resource type="PackedScene" path="res://pieces/interactables/lamp.tscn" id="p7"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/star.tscn" id="p7"]
 [ext_resource type="PackedScene" path="res://pieces/machines/shutter.tscn" id="p8"]
 [ext_resource type="PackedScene" path="res://pieces/marks/goal.tscn" id="p9"]
 
@@ -68,8 +68,8 @@ to = [NodePath("../Span")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
 size = Vector2(12, 14)
 
-[node name="Lamp" parent="." instance=ExtResource("p7")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.6, 0, -16)
+[node name="Star" parent="." instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -16)
 
 [node name="Cell2" parent="." instance=ExtResource("p3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -20)
@@ -104,10 +104,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, -38.2)
 size = Vector2(3, 3)
 stays = 1
 
-[node name="LampWest" parent="." instance=ExtResource("p7")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.6, -4, -43)
+[node name="StarWest" parent="." instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -4, -43)
 
-[node name="LampEast" parent="." instance=ExtResource("p7")]
+[node name="StarEast" parent="." instance=ExtResource("p7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -4, -43)
 
 [node name="Span2" parent="." instance=ExtResource("p5")]

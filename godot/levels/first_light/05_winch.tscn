@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://pieces/interactables/winch.tscn" id="p3"]
 [ext_resource type="PackedScene" path="res://pieces/machines/rig.tscn" id="p4"]
 [ext_resource type="PackedScene" path="res://pieces/interactables/wire.tscn" id="p5"]
-[ext_resource type="PackedScene" path="res://pieces/interactables/lamp.tscn" id="p6"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/star.tscn" id="p6"]
 [ext_resource type="PackedScene" path="res://pieces/marks/goal.tscn" id="p7"]
 
 [sub_resource type="Curve3D" id="c1"]
@@ -75,7 +75,7 @@ to = [NodePath("../Rig")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -23.5)
 size = Vector2(13, 13)
 
-[node name="Lamp" parent="." instance=ExtResource("p6")]
+[node name="Star" parent="." instance=ExtResource("p6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -20)
 
 [node name="Winch2" parent="." instance=ExtResource("p3")]
@@ -101,7 +101,7 @@ to = [NodePath("../Rig2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -43.25)
 size = Vector2(12, 14)
 
-[node name="LampTop" parent="." instance=ExtResource("p6")]
+[node name="StarTop" parent="." instance=ExtResource("p6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4, -38.4)
 
 [node name="Winch3" parent="." instance=ExtResource("p3")]
@@ -118,8 +118,8 @@ seconds = 0.4
 [node name="IsletWest" parent="RigWest" instance=ExtResource("p1")]
 size = Vector2(6, 6)
 
-[node name="LampWest" parent="RigWest" instance=ExtResource("p6")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.6, 0, 0)
+[node name="StarWest" parent="RigWest" instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 0)
 
 [node name="WireWest" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("p5")]
 curve = SubResource("c3")
@@ -134,7 +134,7 @@ seconds = 0.4
 [node name="IsletEast" parent="RigEast" instance=ExtResource("p1")]
 size = Vector2(6, 6)
 
-[node name="LampEast" parent="RigEast" instance=ExtResource("p6")]
+[node name="StarEast" parent="RigEast" instance=ExtResource("p6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
 
 [node name="WireEast" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("p5")]

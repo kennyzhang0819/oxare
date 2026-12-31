@@ -4,12 +4,16 @@ extends RigidBody3D
 # piece (process_physics_priority), so what they did to it this step is in the speed it remembers.
 
 signal fell
+# A speed pad has just shot it off this way.
+signal boosted(way: Vector3)
 
 const RADIUS := 0.5
 const FEEL: Feel = preload("res://ball/feel.tres")
 const _LOOK_DOWN := RADIUS * 1.6 + 0.1
 # It throws up a puff where it comes down at least this fast, and the most of one at three times that.
 const _HARD := 2.2
+# It leaves streaks behind from this many times the speed it rolls at by itself.
+const _FAST := 1.25
 
 # From -1 to 1, along `heading`: radians about the upright, 0 toward -z.
 var throttle := 0.0
@@ -27,6 +31,7 @@ var _tube: Tube
 var _grounded := false
 
 @onready var _landing: GPUParticles3D = $Landing
+@onready var _streaks: GPUParticles3D = $Streaks
 
 
 func _ready() -> void:
@@ -54,7 +59,7 @@ func come_back_to(at: Vector3) -> void:
 	_home.origin = at
 
 
-# Back to where it was set down, or the last lamp it lit.
+# Back to where it was set down, or the last star it collected.
 func go_home() -> void:
 	_going_home = true
 
@@ -146,11 +151,10 @@ func launch(up: Vector3, base: Vector3, rise: float) -> bool:
 
 
 # Brings its speed along `way` up toward `most`, by `by` at a time, measured against what does it moving at `base`. It
-# rolls the faster for it, or it would only slip on what it is on, whose surface faces `up`.
+# rolls to match on what it is on, whose surface faces `up`, or the spin it came with would pull it aside.
 func hurry(way: Vector3, up: Vector3, base: Vector3, most: float, by: float) -> void:
-	var more := clampf(most - (linear_velocity - base).dot(way), 0, by)
-	linear_velocity += way * more
-	angular_velocity += up.cross(way) * more / RADIUS
+	linear_velocity += way * clampf(most - (linear_velocity - base).dot(way), 0, by)
+	angular_velocity = up.cross(linear_velocity - base) / RADIUS
 
 
 # Held at a place by something that moves: it goes there and nowhere else, step by step.
@@ -217,3 +221,4 @@ func _physics_process(delta: float) -> void:
 	push.y += minf(FEEL.wall_grip * FEEL.gravity, _press)
 	apply_central_force(push * mass)
 	_came = linear_velocity
+	_streaks.emitting = linear_velocity.length() > _FAST * FEEL.max_speed

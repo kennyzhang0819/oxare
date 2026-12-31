@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://pieces/interactables/plate.tscn" id="p3"]
 [ext_resource type="PackedScene" path="res://pieces/machines/shutter.tscn" id="p4"]
 [ext_resource type="PackedScene" path="res://pieces/interactables/wire.tscn" id="p5"]
-[ext_resource type="PackedScene" path="res://pieces/interactables/lamp.tscn" id="p6"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/star.tscn" id="p6"]
 [ext_resource type="PackedScene" path="res://pieces/obstacles/posts.tscn" id="p7"]
 [ext_resource type="PackedScene" path="res://pieces/platforms/ramp.tscn" id="p8"]
 [ext_resource type="PackedScene" path="res://pieces/marks/goal.tscn" id="p9"]
@@ -70,7 +70,7 @@ curve = SubResource("c1")
 from = NodePath("../Plate")
 to = [NodePath("../Shutter")]
 
-[node name="Lamp" parent="." instance=ExtResource("p6")]
+[node name="Star" parent="." instance=ExtResource("p6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13)
 
 [node name="Yard" parent="." instance=ExtResource("p1")]
@@ -118,8 +118,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 2, -49.2)
 stays = 2
 seconds = 18
 
-[node name="LampWest" parent="." instance=ExtResource("p6")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -12.6, 2, -53)
+[node name="StarWest" parent="." instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 2, -53)
 
 [node name="WireWest" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("p5")]
 curve = SubResource("c3")
@@ -139,8 +139,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 2, -49.2)
 stays = 2
 seconds = 18
 
-[node name="LampEast" parent="." instance=ExtResource("p6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 2, -53)
+[node name="StarEast" parent="." instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 2, -53)
 
 [node name="WireEast" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("p5")]
 curve = SubResource("c4")

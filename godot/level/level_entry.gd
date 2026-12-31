@@ -14,7 +14,7 @@ func id() -> String:
 	return _path().trim_prefix("res://levels/").get_basename()
 
 
-# Its picture on the card, which tools/take_level_pictures.tscn makes, or null: as it is found, or with its lamps lit.
+# Its picture on the card, which tools/take_level_pictures.tscn makes, or null: as it is found, or with its stars collected.
 func picture(lit := false) -> Texture2D:
 	for path: String in [picture_path(lit), picture_path()]:
 		if ResourceLoader.exists(path):

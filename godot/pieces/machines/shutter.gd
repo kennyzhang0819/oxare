@@ -5,7 +5,7 @@ extends Machine
 # another. Its origin is the middle of it, on the surface; the way through runs along z.
 
 const _THICK := 0.3
-const _SECONDS := 0.7
+const _SECONDS := 0.45
 # How many blades are on their way down at once.
 const _WAVE := 6.0
 

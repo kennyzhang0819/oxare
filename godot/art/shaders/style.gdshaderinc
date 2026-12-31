@@ -2,7 +2,6 @@
 // Godot does not convert a global one, whatever it is hinted.
 global uniform vec4 style_deck;
 global uniform vec4 style_rim;
-global uniform vec4 style_recess;
 global uniform vec4 style_black;
 global uniform vec4 style_iron;
 global uniform vec4 style_grey;
@@ -13,11 +12,7 @@ global uniform vec4 style_light;
 global uniform vec4 style_tile;
 // Seam width, how dark it is, how much it glows, how rough the deck is.
 global uniform vec4 style_seam;
-// Half the height of the line of light in a platform's edge, and how far it spills.
-global uniform vec2 style_edge;
 global uniform float style_glow;
-// How far a level is lit: its platforms' edges glow with it.
-global uniform float style_awake;
 global uniform float style_wet;
 
 // The metals from dark to light: 0 black, 1 iron, 2 grey, 3 white.

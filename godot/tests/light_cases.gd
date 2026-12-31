@@ -1,5 +1,5 @@
 extends RefCounted
-# What runs on light: lamps, plates and winches make it, wires carry it, machines run on it. And the cord, which flings.
+# What runs on light: stars, plates and winches make it, wires carry it, machines run on it.
 
 const World := preload("res://tests/world.gd")
 const R := Ball.RADIUS
@@ -12,8 +12,8 @@ func _init(runner: SceneTree) -> void:
 
 
 func all() -> Array[Array]:
-	return [["lamps open the goal", lamps], ["lamp brings the ball back", brings_back], ["plate for good", plate.bind(Plate.Stays.FOR_GOOD)], ["plate while pressed", plate.bind(Plate.Stays.WHILE_PRESSED)], ["plate for a while", plate.bind(Plate.Stays.FOR_A_WHILE)],
-		["plate held by a cell", cell], ["cell stays down", stays_down], ["wire takes its time", wire], ["shutter", shutter], ["span", span], ["rig carries", rig], ["winch locks", winch.bind(0.0)], ["winch runs back", winch.bind(1.0)], ["winch goes either way", either_way], ["cord flings", cord], ["cord catches", catches], ["crane", crane]]
+	return [["stars open the goal", stars], ["star brings the ball back", brings_back], ["plate for good", plate.bind(Plate.Stays.FOR_GOOD)], ["plate while pressed", plate.bind(Plate.Stays.WHILE_PRESSED)], ["plate for a while", plate.bind(Plate.Stays.FOR_A_WHILE)],
+		["plate held by a cell", cell], ["cell stays down", stays_down], ["wire takes its time", wire], ["shutter", shutter], ["span", span], ["rig carries", rig], ["winch locks", winch.bind(0.0)], ["winch runs back", winch.bind(1.0)], ["winch goes either way", either_way], ["crane", crane]]
 
 
 func piece(scene: String, set_to := {}, at := Vector3.ZERO) -> Node3D:
@@ -40,32 +40,32 @@ func power(machine: Machine, level: float) -> void:
 	machine.feed(self, level)
 
 
-func lamps() -> void:
+func stars() -> void:
 	var goal: Goal = piece("marks/goal", {}, Vector3(4, 0, 0))
-	var w := world([slab(), goal, piece("interactables/lamp", {}, Vector3(0, 0, 2)), piece("interactables/lamp", {}, Vector3(0, 0, -6))], Vector3(0, 0, 8))
+	var w := world([slab(), goal, piece("interactables/star", {}, Vector3(0, 0, 2)), piece("interactables/star", {}, Vector3(0, 0, -6))], Vector3(0, 0, 8))
 	await w.go(60)
 	var shut := not goal.is_open()
 	while w.ball.z > 0:
 		await w.step(1)
-	var half := w.level.lit == 1 and not goal.is_open()
+	var half := w.level.got == 1 and not goal.is_open()
 	while w.ball.z > -8:
 		await w.step(1)
 	await w.go(120)
-	var ok := shut and half and w.level.lit == 2 and goal.is_open() and goal._beam.monitoring
+	var ok := shut and half and w.level.got == 2 and goal.is_open() and goal._beam.monitoring
 	w.free_world()
-	run.result("lamps open the goal", ok, "shut at first %s, still with one lit %s" % [shut, half])
+	run.result("stars open the goal", ok, "shut at first %s, still with one %s" % [shut, half])
 
 
-# Fallen after it lit one, the ball is back in its ring.
+# Fallen after it collected one, the ball is back on its mark.
 func brings_back() -> void:
-	var w := world([slab(), piece("marks/goal", {}, Vector3(4, 0, 0)), piece("interactables/lamp", {}, Vector3(0, 0, -6))], Vector3(0, 0, 4))
+	var w := world([slab(), piece("marks/goal", {}, Vector3(4, 0, 0)), piece("interactables/star", {}, Vector3(0, 0, -6))], Vector3(0, 0, 4))
 	while w.ball.z > -9:
 		await w.step(1)
 	w.node.fell_out()
 	await w.go(120)
 	var at := w.ball
 	w.free_world()
-	run.result("lamp brings the ball back", at.distance_to(Vector3(0, R, -6)) < 0.1, "back at %s" % at.snappedf(0.01))
+	run.result("star brings the ball back", at.distance_to(Vector3(0, R, -6)) < 0.1, "back at %s" % at.snappedf(0.01))
 
 
 # Rolled over at full speed, it lights; and then stays, goes out at once, or goes out when its time is up.
@@ -139,7 +139,7 @@ func wire() -> void:
 	await w.step()
 	var gone := m.power == 0
 	w.free_world()
-	run.result("wire takes its time", absf(took * World.STEP - 1.0) < 0.1 and gone, "16 units in %.2f s, gone with the plate %s" % [took * World.STEP, gone])
+	run.result("wire takes its time", took * World.STEP > 0.1 and took * World.STEP < 0.3 and gone, "16 units in %.2f s, gone with the plate %s" % [took * World.STEP, gone])
 
 
 func shutter() -> void:
@@ -237,37 +237,6 @@ func winch(back: float) -> void:
 	var left := m.power
 	w.free_world()
 	run.result("winch " + ("runs back" if back else "locks"), full == 1 and left == (0.0 if back else 1.0), "wound to %.2f, left at %.2f" % [full, left])
-
-
-# Drawn back for longer it flings harder, faster than the ball ever rolls by itself.
-func cord() -> void:
-	var fast := PackedFloat64Array()
-	for hold: float in [1.0, 2.5]:
-		var w := world([slab(Vector2(12, 40)), piece("interactables/cord")], Vector3(0, 0, -1.2))
-		await w.go(30)
-		await w.go(int(hold / World.STEP), 1, 0, 1)
-		var most := 0.0
-		for i in 60:
-			await w.step(1)
-			most = maxf(most, -w.speed.z)
-		fast.push_back(most)
-		w.free_world()
-	run.result("cord flings", fast[1] > 2 * Ball.FEEL.max_speed and fast[0] < fast[1] - 3, "at %.1f after a second, %.1f drawn all the way" % [fast[0], fast[1]])
-
-
-# Only rolled into, it catches the ball and hands it back slowly.
-func catches() -> void:
-	var w := world([slab(Vector2(12, 40)), piece("interactables/cord")], Vector3(0, 0, 10))
-	while w.ball.z > 1.5:
-		await w.step(1)
-	var back := 0.0
-	var far := INF
-	for i in 180:
-		await w.step(0)
-		back = maxf(back, w.speed.z)
-		far = minf(far, w.ball.z)
-	w.free_world()
-	run.result("cord catches", back > 1 and back < 4 and far > -3.5, "drawn to %.2f, back at %.1f" % [far, back])
 
 
 # Without light it leaves the ball alone; with it, it takes it across and sets it down.

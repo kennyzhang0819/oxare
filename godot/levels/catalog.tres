@@ -157,8 +157,8 @@ scene = "res://levels/first_light/03_dead_weight.tscn"
 
 [sub_resource type="Resource" id="First_4"]
 script = ExtResource("3_sd0ii")
-title = "Slingshot"
-scene = "res://levels/first_light/04_slingshot.tscn"
+title = "Overdrive"
+scene = "res://levels/first_light/04_overdrive.tscn"
 
 [sub_resource type="Resource" id="First_5"]
 script = ExtResource("3_sd0ii")

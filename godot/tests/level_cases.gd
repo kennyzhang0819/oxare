@@ -47,6 +47,6 @@ func plays(id: String) -> void:
 	await w.go(60)
 	var steps := [0]
 	var wrong: String = await Routes.roll(run, w.level, w.node, Routes.ROUTES[id], func() -> void: steps[0] += 1)
-	var lit := "%d of %d lamps" % [w.level.lit, w.level.lamps]
+	var got := "%d of %d stars" % [w.level.got, w.level.stars]
 	w.free_world()
-	run.result("play %s" % id, wrong == "", "finished in %.1f s, %s lit" % [steps[0] * World.STEP, lit] if wrong == "" else wrong)
+	run.result("play %s" % id, wrong == "", "finished in %.1f s, %s" % [steps[0] * World.STEP, got] if wrong == "" else wrong)

@@ -90,11 +90,11 @@ func screens() -> void:
 	_check(play.falls == 1 and play._ball.global_position.distance_to(from) < 0.1, "it does not go back to the start")
 
 	var goal: Goal = play.level.find_children("*", "Goal", true, false)[0]
-	_check(not goal.is_open(), "the goal is open before its lamps are lit")
-	for lamp: Lamp in play.level.find_children("*", "Lamp", true, false):
-		lamp.light()
+	_check(not goal.is_open(), "the goal is open before its stars are collected")
+	for star: Star in play.level.find_children("*", "Star", true, false):
+		star.collect()
 	await _steps(4)
-	_check(goal.is_open() and play._hud._pips.lit == play.level.lamps, "its lamps do not open the goal")
+	_check(goal.is_open() and play._hud._pips.got == play.level.stars, "its stars do not open the goal")
 	PhysicsServer3D.body_set_state(play._ball.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, Transform3D(Basis.IDENTITY, goal.global_position + Vector3(0, 1.5, 0)))
 	await _steps(10)
 	_check(play._finish.visible, "the goal does not finish it")
