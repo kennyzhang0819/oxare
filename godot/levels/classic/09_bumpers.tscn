@@ -118,13 +118,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 6, -59)
 
 [node name="Barrel" parent="." unique_id=101370972 instance=ExtResource("9_dt3of")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4.02, -51)
-linear_damp = 0.8
-angular_damp = 0.8
 
 [node name="Barrel2" parent="." unique_id=1584601662 instance=ExtResource("9_dt3of")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.02, -51)
-linear_damp = 0.8
-angular_damp = 0.8
 
 [node name="Plank" parent="." unique_id=177910917 instance=ExtResource("10_nlksu")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 6, -59)

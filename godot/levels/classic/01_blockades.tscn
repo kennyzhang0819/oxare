@@ -157,8 +157,6 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24, 0, 30.5)
 
 [node name="Crate" parent="." unique_id=1004186900 instance=ExtResource("8_7rtra")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24, 0.01999998, 33.5)
-linear_damp = 0.8
-angular_damp = 0.8
 
 [node name="Barrier3" parent="." unique_id=1418983803 instance=ExtResource("7_ltxr7")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24, 0, 36.5)
@@ -168,8 +166,6 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8, 0, 27.5)
 
 [node name="Crate2" parent="." unique_id=1759311201 instance=ExtResource("8_7rtra")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8, 0.01999998, 30.5)
-linear_damp = 0.8
-angular_damp = 0.8
 
 [node name="Barrier5" parent="." unique_id=649026621 instance=ExtResource("7_ltxr7")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8, 0, 33.5)

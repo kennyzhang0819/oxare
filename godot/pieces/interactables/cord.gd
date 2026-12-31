@@ -10,11 +10,11 @@ enum { FREE, DRAWN, FLUNG }
 const _Y := 0.5
 const _POST := 0.11
 const _TALL := 1.05
-# Its pull on the ball for each unit it is drawn, and how it slows it on the way in.
+# Its pull on the ball for each unit it is drawn, how it slows it on the way in, and from where on it hardly gives.
 const _PULL := 4.6
 const _SLOW := 3.0
 const _MOST := 3.4
-# The same along it, toward its middle.
+# Its pull to the middle for each unit beside that, and how it slows the ball that way.
 const _CENTRE := 7.0
 const _STEADY := 5.0
 # How hard it flings, in units a second each second.

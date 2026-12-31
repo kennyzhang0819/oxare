@@ -131,8 +131,6 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12, 6, 24)
 
 [node name="Crate" parent="." unique_id=1351839534 instance=ExtResource("13_gjs3d")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5, 6.02, 24)
-linear_damp = 0.8
-angular_damp = 0.8
 
 [node name="Curve4" parent="." unique_id=510861155 instance=ExtResource("5_2aojv")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20, 6, 12)

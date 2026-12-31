@@ -14,8 +14,10 @@ var _going_home := false
 
 func _ready() -> void:
 	_build()
-	linear_damp = FEEL.prop_damping
-	angular_damp = FEEL.prop_damping
+	# Set in the editor it would be saved into the level.
+	if not Engine.is_editor_hint():
+		linear_damp = FEEL.prop_damping
+		angular_damp = FEEL.prop_damping
 
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
