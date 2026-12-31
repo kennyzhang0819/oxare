@@ -1,8 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3]
-
-[ext_resource type="Shader" path="res://art/shaders/deck.gdshader" id="1_c1vws"]
-
-[resource]
-render_priority = 0
-shader = ExtResource("1_c1vws")
-shader_parameter/tone = 2.3
