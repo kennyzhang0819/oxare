@@ -77,6 +77,12 @@ func screens() -> void:
 	_check(play._ball.global_position.distance_to(from) > 1, "the throttle does not roll the ball")
 	_check(is_equal_approx(play._camera.heading, play.level.start_place().basis.get_euler().y - Settings.turn_speed), "steering right for a second turned the view to %.3f" % play._camera.heading)
 
+	# Shot off to its right by a speed pad, the ball is looked at the way it went.
+	play._ball.boosted.emit(Vector3(cos(play._camera.heading), 0, -sin(play._camera.heading)))
+	var before := play._camera.heading
+	await _steps(90)
+	_check(absf(play._camera.heading - before + PI / 2) < 0.02, "the view does not swing round after a boost")
+
 	await _act(&"pause")
 	_check(run.paused and play._pause.visible, "it does not pause")
 	var stopped := play.time

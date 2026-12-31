@@ -42,8 +42,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.5)
 size = Vector3(3, 1.6, 3)
 
 [node name="Landing" parent="." instance=ExtResource("p1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26)
-size = Vector2(10, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25.5)
+size = Vector2(10, 13)
 
 [node name="Star" parent="." instance=ExtResource("p5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25.4)

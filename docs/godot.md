@@ -13,7 +13,7 @@ godot --path godot
 
 The very first import complains that the theme's fonts and icons can't be loaded, as it reaches the theme before them. It only does so once.
 
-WASD or the arrow keys, a gamepad, or a finger on the joystick roll the ball; the mouse or a drag turns the view. R goes back to the start or the last lamp lit, Esc pauses, F11 is fullscreen.
+WASD or the arrow keys, a gamepad, or a finger on the joystick roll the ball; the mouse or a drag turns the view. R goes back to the start or the last star collected, Esc pauses, F11 is fullscreen.
 
 Run from the project (not from an exported build), **T** opens the feel dials while playing. Save there writes them to `ball/feel.tres`.
 
@@ -25,7 +25,7 @@ Open a scene in `levels/`, or make one with Project > Tools > New Level, which a
 - **Sizes**: drag the dots on a selected piece's sides. They move in half units, which keeps platforms on the grid their floors are welded on; for the same when moving pieces, turn on snapping (Y) and set it to 0.5 or 1. Hold Alt to size both sides at once.
 - **Moving platforms**: put a `mover` in and whatever should ride it under it, then draw its curve; or a `rig` for one that moves when it has light. Beans, tubes, rails and fences are drawn as curves too.
 - **Holes**: put a `hole` under the slab it goes through.
-- **Its card**: the level select's picture is what the camera named `Picture` sees. A level with lamps has two, dark until it has been finished and lit after. Project > Tools > Take Level Pictures takes them all again; do it after changing the look.
+- **Its card**: the level select's picture is what the camera named `Picture` sees. A level with stars has two: as it is found, and from when it has been finished with all of them collected. Project > Tools > Take Level Pictures takes them all again; do it after changing the look.
 - `levels/catalog.tres` holds the names, the order and which levels or whole sets are hidden. The sets taken over from the original game, Classic and Neo, are: they still open and play from the editor.
 
 Units are the web version's ([levels.md](levels.md) "Units"): 1 along the ground is one grid cell, 1 up is one platform's thickness.
@@ -36,15 +36,15 @@ To bring over a level made in the web version's editor, from the repo root: `god
 
 The first set, `levels/first_light/`, is built on this and the web version has none of it.
 
-- A level with **lamps** in it keeps its goal shut until the ball has rolled through every lamp's ring. The level finds them by itself; nothing needs connecting. They are counted at the top of the view. A ball that falls comes back to the last lamp it went through, unless that rides on a `mover` or `rig`: give the deck before it one of its own.
-- A **wire** carries light from a lamp, plate or winch to machines. Drag it in, draw its curve from one to the other, and set *From* and *To* in the inspector. The light takes its time getting there, 16 units a second, and is gone at once.
+- A level with **stars** in it keeps its goal shut until the ball has touched every one. The level finds them by itself; nothing needs connecting. They are counted at the top of the view. A ball that falls comes back to the mark of the last star it touched, unless that rides on a `mover` or `rig`: give the deck before it one of its own.
+- A **wire** carries light from a star, plate or winch to machines. Drag it in, draw its curve from one to the other, and set *From* and *To* in the inspector. The light runs along it at 90 units a second, just slow enough to see where it goes, and is gone at once.
 - A **machine** needs light from every wire that ends at it.
 - A level can give one *Hint*, a few words shown as it opens. Give one only to a level that brings something new.
 
 | Makes light | |
 | --- | --- |
-| `interactables/lamp` | a street lamp over a ring in the deck; stays lit |
-| `interactables/plate` | lights when the ball or a cell is on it: for good, only while pressed, or for some seconds, which its frame counts down |
+| `interactables/star` | a star of light over its mark in the deck. Collected the moment it is touched; the mark stays lit |
+| `interactables/plate` | lights at once when the ball or a cell is on it: for good, only while pressed, or for some seconds, which its frame counts down |
 | `interactables/winch` | a wheel to push round, whichever way. Gives as much light as it is wound; stays there and locks once full, or holds a while and runs back |
 
 | Runs on it | |
@@ -57,18 +57,18 @@ The first set, `levels/first_light/`, is built on this and the web version has n
 | To play with | |
 | --- | --- |
 | `interactables/cell` | a heavy cage to push onto a plate, or off a ledge onto one. Off the level it comes back to where it began, or to the first lower deck it came to rest on |
-| `interactables/cord` | an elastic cord: push into it, let go, and it flings the ball straight back out. It centres the ball, so it always aims where it faces, and only catches one that just rolls in |
+| `launchers/booster` | a speed pad: shoots whatever touches it, the ball or a cell, along itself there and then, straight down its middle, whichever way it came. The view swings round with the ball |
 
-Gaps for a cord: off a ramp 3 long and 1.6 high the ball flies 10 units by itself. With a cord (*Snap* 11) 5 or 6 before the ramp it flies 12 after a short pull and 20 after a long one, so a gap of 11 needs the cord but not much of it. Give the way back a lane of its own, as the back of a ramp is a wall, and put a barrier at the end of each landing.
+Gaps: off a ramp 3 long and 1.6 high the ball flies 10 units by itself, and 16 with a speed pad (*Speed* 17) right before the ramp, so a gap of 12 needs the pad and leaves room for error. Shot off an edge without a ramp it lands about 9 on, 2 further down, and so does a cell, which then slides on until something stops it: put a barrier behind the plate it is meant for. Give the way back a lane of its own, as the back of a ramp is a wall. At a corner put a pad in it, pointing the new way.
 
 What is behind the ball can hide it: unless set otherwise in the options the view is from 4 behind and 2 above. Leave 2.5 units of deck behind a press 1 high before the next thing the ball has to wait for.
 
 | Level | Brings |
 | --- | --- |
-| 1-1 Spark | lamps, and a bridge that needs all three |
+| 1-1 Spark | stars, and a bridge that needs all three |
 | 1-2 Contact | plates: one that stays, one that runs out, two at once; a gate |
 | 1-3 Dead weight | cells: straight on, round a corner, over a ledge |
-| 1-4 Slingshot | cords: one long jump, then out to either side and back |
+| 1-4 Overdrive | speed pads: over a gap, round two corners, and one to shoot a cell across |
 | 1-5 Winch | winches: a bridge to swing in, a deck to pull down and ride up, two that dock in turn |
 | 1-6 The works | all of it round one hub, in any order, and a crane |
 
@@ -82,7 +82,6 @@ Most are in `levels/workshop/01_steelyard.tscn`, one after another.
 | `obstacles/pendulum` | a sprung wheel swinging across the lane, which knocks the ball away |
 | `obstacles/turnstile` | barriers round a post that the ball shoves its way through |
 | `obstacles/posts` | a field of slim posts to weave through |
-| `launchers/booster` | leaning arches that fling the ball on through them, and throw it back out if it comes in at the far end |
 | `platforms/turntable` | a round platform that turns; what is put under it as a child turns with it |
 | `platforms/roller` | a drum turning under the ball, to steer against |
 | `platforms/balance_plate` | a round grille that leans whichever way the ball goes |

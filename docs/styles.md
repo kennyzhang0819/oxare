@@ -9,10 +9,12 @@ The one in use is `styles/rain.tres`, named in `world/world.gd`. `styles/twiligh
 The one rule a player has to learn, so every piece keeps to it:
 
 - **Obstacles** are dark metal and have no light anywhere. They stand, sweep, rise or swing in the way: barrier, blockade, posts, pillar, column, block, sweeper (`spinner`), press (`piston`), pendulum, turnstile, capsule (`bean`), the weight on a chain (`gate`), and the `fence`. A check fails one that has anything but dark metal on it.
-- **Interactables** are white metal with light in them. The ball lights them, presses them, pushes them, or is thrown by them: lamp, plate, cell, winch, cord, booster, ramp (`kicker`), jump pad, bumper, magnet.
+- **Interactables** are white metal with light in them. The ball collects them, presses them, pushes them, or is thrown by them: star, plate, cell, winch, speed pad (`booster`), ramp (`kicker`), jump pad, bumper, magnet.
 - **Machines** run on light, and are dark or in pieces until they have it: shutter, span, rig, crane.
 
-What is not lit yet, but could be, breathes faintly. A whole level wakes up the same way: the edges of its platforms glow brighter with each of its lamps.
+What is not lit yet, but could be, breathes faintly. Platforms are neither: plain metal, with no light in them.
+
+What the ball touches answers in the same moment. A star is gone, its mark is lit and its sparks fly on the one step; only what follows takes time.
 
 All of them are built from one stock, so that they look like one set: thin bars an even step apart, open enough to see through. No colour, and nothing painted on: no stripes, arrows or marked corners.
 
@@ -21,10 +23,10 @@ All of them are built from one stock, so that they look like one set: thin bars 
 | A black foot | it stays put |
 | A cage with a core of light hanging in it | it is loose, the ball can push it |
 | A coil spring | it throws the ball back |
-| Light running along it | it sends the ball that way |
+| Light running along it, bent to a point | it sends the ball that way |
 | Slats between two black rails | it swings, tips, or is a bridge |
 
-A platform is two thin plates, one over the other, with a black core set back between them and a line of light round that.
+A platform is two thin plates, one over the other, with a black core set back between them.
 
 The ball is polished metal, the brightest thing in view, with a black band and a line of light round it so its roll can be read. A check measures that it stands out from the deck.
 
@@ -32,7 +34,7 @@ The ball is polished metal, the brightest thing in view, with a black band and a
 
 `Machined` (`pieces/machined.gd`) is the stock: how thick a bar is and how far it is to the next, and the shapes made of them: a barrier, a square of blades, a cage with light in it, rods round in a ring, a coil, a spoked wheel, a round grille, slats, stacked plates, a strut. Use those before drawing something new. Paint with the materials in `art/paint.gd` only: `BLACK` and `IRON` for obstacles, `WHITE` with `LIGHT` or `POWER` for the rest.
 
-`metal.gdshader` is brushed metal in any of the tones, black, iron, grey and white. `light.gdshader` is a steady line of light, `run.gdshader` one with a pulse running along it, and `power.gdshader` one that is lit as far as its `reach`: `UV.x` says how far along each part is (`Machined.measured()`), so a lamp's post, a plate's frame, a dial or a wire fills up by turning one number. Under an even sky metal has nothing to mirror and looks like paint, so `studio()` in `style.gdshaderinc` lets the ball and the white bars mirror a light sky overhead and a bright skyline that are not there.
+`metal.gdshader` is brushed metal in any of the tones, black, iron, grey and white. `light.gdshader` is a steady line of light, `run.gdshader` one with a pulse running along it, and `power.gdshader` one that is lit as far as its `reach`: `UV.x` says how far along each part is (`Machined.measured()`), so a plate's frame, a dial or a wire fills up by turning one number. Under an even sky metal has nothing to mirror and looks like paint, so `studio()` in `style.gdshaderinc` lets the ball and the white bars mirror a light sky overhead and a bright skyline that are not there.
 
 ## How it works
 

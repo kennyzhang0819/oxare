@@ -1,6 +1,6 @@
 extends RefCounted
 # Every level in the catalog: it opens, the ball rests in its start pad, rolls off it under throttle and keeps to the
-# speed cap. Those with a route can be finished.
+# speed cap until a speed pad has it. Those with a route can be finished.
 
 const World := preload("res://tests/world.gd")
 const Routes := preload("res://tests/routes.gd")
@@ -30,9 +30,12 @@ func opens(entry: LevelEntry) -> void:
 	await w.go(240)
 	var rest := w.ball
 	var peak := 0.0
+	var shot := [false]
+	w.node.boosted.connect(func(_way: Vector3) -> void: shot[0] = true)
 	for i in 240:
 		await w.step(1, way.x, way.z)
-		peak = maxf(peak, Vector2(w.speed.x, w.speed.z).length())
+		if not shot[0]:
+			peak = maxf(peak, Vector2(w.speed.x, w.speed.z).length())
 	var rolled := (w.ball - rest).dot(way)
 	var goals := w.level.find_children("*", "Goal", true, false).size()
 	var warnings := w.level._get_configuration_warnings()

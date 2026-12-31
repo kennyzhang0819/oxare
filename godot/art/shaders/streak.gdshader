@@ -1,11 +1,17 @@
 shader_type spatial;
-render_mode unshaded, blend_add, depth_draw_never, cull_disabled, fog_disabled, shadows_disabled;
+render_mode unshaded, blend_add, depth_draw_never, cull_back, fog_disabled, shadows_disabled;
 
-// A thin streak of light left behind by speed, fading out at both ends and over its life.
+// A thin streak of light left behind by speed, along y, fading out toward both ends and over its life.
 #include "style.gdshaderinc"
 
+uniform float reach = 0.8;
+
+varying float ends;
+
+void vertex() {
+	ends = VERTEX.y / reach;
+}
+
 void fragment() {
-	float ends = UV.y * (1.0 - UV.y) * 4.0;
-	float across = 1.0 - abs(UV.x - 0.5) * 2.0;
-	ALBEDO = style_light.rgb * 0.8 * COLOR.a * ends * across;
+	ALBEDO = style_light.rgb * 0.7 * COLOR.a * (1.0 - ends * ends);
 }

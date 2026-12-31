@@ -45,6 +45,13 @@ func _feel() -> void:
 	angular_damp = FEEL.angular_damping
 
 
+func _process(_delta: float) -> void:
+	_streaks.emitting = linear_velocity.length() > _FAST * FEEL.max_speed
+	if _streaks.emitting:
+		var steep := absf(linear_velocity.normalized().y) > 0.99
+		_streaks.global_transform = Transform3D(Basis.looking_at(linear_velocity, Vector3.RIGHT if steep else Vector3.UP), get_global_transform_interpolated().origin)
+
+
 # Sets it down at rest.
 func place(at: Transform3D) -> void:
 	_home = at
@@ -221,4 +228,3 @@ func _physics_process(delta: float) -> void:
 	push.y += minf(FEEL.wall_grip * FEEL.gravity, _press)
 	apply_central_force(push * mass)
 	_came = linear_velocity
-	_streaks.emitting = linear_velocity.length() > _FAST * FEEL.max_speed
