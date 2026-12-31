@@ -5,6 +5,8 @@
 [ext_resource type="Shader" path="res://world/sea.gdshader" id="3"]
 [ext_resource type="Shader" path="res://world/ground.gdshader" id="4"]
 [ext_resource type="Script" path="res://world/far.gd" id="5"]
+[ext_resource type="Shader" path="res://world/mist.gdshader" id="6"]
+[ext_resource type="Shader" path="res://world/mote.gdshader" id="7"]
 
 [sub_resource type="FastNoiseLite" id="cover_noise"]
 noise_type = 0
@@ -94,6 +96,41 @@ shader_parameter/waves = SubResource("waves")
 [sub_resource type="PlaneMesh" id="ground"]
 material = SubResource("ground_material")
 size = Vector2(3000, 3000)
+
+[sub_resource type="ShaderMaterial" id="mist_material"]
+render_priority = -1
+shader = ExtResource("6")
+shader_parameter/cover = SubResource("cover")
+
+[sub_resource type="QuadMesh" id="mist"]
+material = SubResource("mist_material")
+size = Vector2(2, 2)
+
+[sub_resource type="Gradient" id="mote_fade"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="mote_ramp"]
+gradient = SubResource("mote_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="mote_drift"]
+emission_shape = 3
+emission_box_extents = Vector3(14, 4, 14)
+direction = Vector3(0.4, 1, 0.2)
+spread = 60.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.25
+gravity = Vector3(0, 0, 0)
+scale_min = 0.4
+scale_max = 1.2
+color_ramp = SubResource("mote_ramp")
+
+[sub_resource type="ShaderMaterial" id="mote_paint"]
+shader = ExtResource("7")
+
+[sub_resource type="QuadMesh" id="mote"]
+material = SubResource("mote_paint")
+size = Vector2(0.05, 0.05)
 
 [sub_resource type="ParticleProcessMaterial" id="rain_fall"]
 emission_shape = 3
@@ -201,6 +238,23 @@ mesh = SubResource("ground")
 [node name="Far" type="Node3D" parent="Plane"]
 top_level = true
 script = ExtResource("5")
+
+[node name="Mist" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("mist")
+
+[node name="Motes" type="GPUParticles3D" parent="."]
+visible = false
+cast_shadow = 0
+emitting = false
+amount = 160
+lifetime = 9.0
+preprocess = 9.0
+visibility_aabb = AABB(-40, -20, -40, 80, 40, 80)
+process_material = SubResource("mote_drift")
+draw_pass_1 = SubResource("mote")
 
 [node name="Rain" type="GPUParticles3D" parent="."]
 visible = false

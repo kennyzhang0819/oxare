@@ -83,14 +83,14 @@ To bring over a level made in the web version's editor, from the repo root: `god
 
 Rooms and the ball's first set, `levels/first_light/`, are built on this. The web version has none of it.
 
-- A level with **stars** in it keeps its goal shut until the ball has touched every one. The level finds them by itself; nothing needs connecting. They are counted at the top of the view. The ball, when it falls, comes back to the mark of the last star it touched, unless that rides on a `mover` or `rig`: give the deck before it one of its own.
+- A level with **stars** in it keeps its goal shut until the ball has touched every one. The level finds them by itself; nothing needs connecting. They are counted at the top of the view. The ball, when it falls, comes back to where the last star it touched was, unless that rides on a `mover` or `rig`: give the deck before it one of its own.
 - A **wire** carries light from a star, plate or winch to machines. Drag it in, draw its curve from one to the other, and set *From* and *To* in the inspector. The light runs along it at 90 units a second, just slow enough to see where it goes, and is gone at once.
 - A **machine** needs light from every wire that ends at it.
 - A level can give one *Hint*, a few words shown as it opens. Give one only to a level that brings something new.
 
 | Makes light | |
 | --- | --- |
-| `interactables/star` | a star of light over its mark in the deck. Collected the moment it is touched; the mark stays lit |
+| `interactables/star` | a star of light hanging over the deck. Collected the moment it is touched. Start its wire right under it |
 | `interactables/plate` | lights at once when the ball or a cell is on it: for good, only while pressed, or for some seconds, which its frame counts down |
 | `interactables/winch` | a wheel to push round, whichever way. Gives as much light as it is wound; stays there and locks once full, or holds a while and runs back |
 
@@ -168,7 +168,7 @@ Jolt at 120 steps a second, drawn in between by Godot's physics interpolation. G
 
 ## Graphics
 
-Forward+, with four levels of quality in the options (`world/quality.gd`): resolution scale, antialiasing, shadows, ambient occlusion, reflections, cloud detail and how much weather there is. A graphics card of its own starts on High, anything else on Medium, a phone on Low. Options > Performance stats shows what a frame costs.
+Forward+, with four levels of quality in the options (`world/quality.gd`): resolution scale, antialiasing, shadows, ambient occlusion, reflections, cloud and mist detail and how much weather there is. A graphics card of its own starts on High, anything else on Medium, a phone on Low. Options > Performance stats shows what a frame costs.
 
 ## Checks
 

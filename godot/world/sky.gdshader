@@ -19,6 +19,8 @@ uniform vec3 cloud_shade : source_color;
 uniform float cloud_y = 40.0;
 uniform float cloud_deep = 38.0;
 uniform float sun_disc = 6.0;
+// Clouds standing along the horizon, how many of them.
+uniform float banks : hint_range(0.0, 1.0) = 0.0;
 uniform int steps : hint_range(8, 64) = 32;
 
 // The sky without its clouds: the horizon takes the sun's colour on the sun's side.
@@ -75,6 +77,65 @@ vec4 march(vec3 d, vec3 eye, float time, float jitter, vec3 sun) {
 	return vec4(seen.rgb * far, mix(1.0, seen.a, far));
 }
 
+float chance(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+// One row of clouds along the horizon, heaped up of round puffs, big ones low and small ones on top. `a` is how far round
+// the compass, in turns, `y` how far up, both as the eye sees them. Gives how squarely the light falls, and in `y` how solid.
+vec2 heaps(float a, float y, float row, float tall, vec3 to_light) {
+	vec2 found = vec2(0.0);
+	float nearest = -1.0;
+	for (int size = 0; size < 3; size++) {
+		float around = float(int[3](34, 67, 131)[size]);
+		float cell = TAU / around;
+		float x = a * around;
+		for (int k = -1; k <= 1; k++) {
+			float id = floor(x) + float(k);
+			float own = mod(id, around);
+			vec2 key = vec2(own + float(size) * 200.0, row * 91.0);
+			float r = cell * mix(0.55, 0.95, chance(key));
+			float mid = id + 0.5 + 0.5 * (chance(key + 7.3) - 0.5);
+			// Whole stretches have none.
+			float mass = smoothstep(0.66 - 0.3 * banks, 0.86 - 0.2 * banks, textureLod(cover, vec2(own / around * 2.0, row), 0.0).r);
+			float foot = mass * tall * mix(0.35, 1.0, chance(key + 3.1)) - r * 0.75;
+			vec2 off = vec2((x - mid) * cell, y - foot);
+			float out_by = length(off) / r;
+			if (out_by >= 1.0 || mass <= 0.0) {
+				continue;
+			}
+			float stands = sqrt(1.0 - out_by * out_by);
+			float solid = smoothstep(1.0, 0.82, out_by) * smoothstep(0.0, 0.15, mass);
+			float light = 0.5 + 0.5 * dot(vec3(off / r, stands), to_light);
+			// Puffs run into each other, so no one of them is outlined.
+			float front = smoothstep(-0.02, 0.03, stands * r - nearest);
+			found.x = found.y == 0.0 ? light : mix(found.x, light, front * solid);
+			found.y = max(found.y, solid);
+			nearest = max(nearest, stands * r);
+		}
+	}
+	return found;
+}
+
+// Two rows of them, the further one paler, each melting into the haze at its foot.
+vec3 far_clouds(vec3 back, vec3 d, float time, vec3 sun) {
+	float a = atan(d.x, -d.z) / TAU;
+	float from_sun = atan(d.x, -d.z) - atan(sun.x, -sun.z);
+	vec3 to_light = normalize(vec3(-sin(from_sun), 0.7, -0.35 * cos(from_sun)));
+	float side = 0.5 + 0.5 * cos(from_sun);
+	for (int k = 0; k < 2; k++) {
+		float near = float(k);
+		float at = a + time * (0.00006 + 0.00006 * near) + 0.37 * near;
+		vec2 frayed = vec2(textureLod(cover, vec2(at * 16.0, d.y * 2.5), 0.0).r, textureLod(cover, vec2(at * 16.0 + 0.4, d.y * 2.5), 0.0).r) - 0.5;
+		vec2 seen = heaps(at + frayed.x * 0.008, d.y + frayed.y * 0.045, 0.13 + 0.41 * near, mix(0.15, 0.085, near), to_light);
+		float light = clamp(seen.x + frayed.x * 0.5, 0.0, 1.0);
+		vec3 c = mix(cloud_shade, mix(cloud_lit, sunward, 0.4 * side), smoothstep(0.2, 0.85, light));
+		c = mix(haze, c, smoothstep(-0.01, 0.1, d.y) * mix(0.55, 0.8, near));
+		back = mix(back, c, seen.y * smoothstep(0.0, 0.04, d.y));
+	}
+	return back;
+}
+
 void sky() {
 	if (AT_CUBEMAP_PASS) {
 		// The clouds as an even wash: what the level is lit by never flickers, and a white deck is not tinted blue.
@@ -93,6 +154,9 @@ void sky() {
 	} else {
 		vec3 back = gradient(EYEDIR, LIGHT0_DIRECTION);
 		float near_sun = max(dot(EYEDIR, LIGHT0_DIRECTION), 0.0);
+		if (banks > 0.0 && EYEDIR.y > 0.0 && EYEDIR.y < 0.32) {
+			back = far_clouds(back, EYEDIR, TIME, LIGHT0_DIRECTION);
+		}
 		back += LIGHT0_COLOR * (halo(near_sun) + sun_disc * smoothstep(0.9990, 0.9995, near_sun));
 		COLOR = back * HALF_RES_COLOR.a + HALF_RES_COLOR.rgb;
 	}

@@ -1,7 +1,8 @@
 @tool
 class_name Start
 extends AnimatableBody3D
-# The pad the ball starts on: a steel ring with a line of light in it round a shallow iron bowl. Turn it to choose which
+# Where a level starts: a small star on the floor, or for the older levels a pad the ball rests in, a steel ring with a line
+# of light in it round a shallow iron bowl. Turn it to choose which
 # way the player first looks (-z).
 
 const RADIUS := 1.03
@@ -10,10 +11,12 @@ const _BOWL := 0.75
 const _DIP := 0.16
 const _EDGE := 0.12
 const _EDGE_STEPS := 6
+# How far the points of the star on the floor reach.
+const _STAR := 0.45
 # The ball's middle, at rest in the bowl.
 const REST := HEIGHT - _DIP + Ball.RADIUS
 
-## Only a ring in the deck, with nothing to roll over, instead of a bowl.
+## Only a small star on the floor, with nothing to roll over, instead of a bowl.
 @export var flush := false:
 	set(v):
 		flush = v
@@ -27,7 +30,7 @@ func _ready() -> void:
 func _build() -> void:
 	Made.clear(self)
 	if flush:
-		Made.mesh(self, Model.shared("start ring", _draw_ring))
+		Made.mesh(self, Model.shared("start star", _draw_star))
 		return
 	Made.mesh(self, Model.shared("start", _draw))
 	Made.shape(self, Made.surface(Geo.revolve(_outline(), 48)))
@@ -47,10 +50,11 @@ static func _outline() -> PackedVector2Array:
 	return out
 
 
-static func _draw_ring(m: Model) -> void:
-	var flat := func(layer: int) -> Transform3D: return Transform3D(Surf.FLAT, Vector3(0, Paint.OFF + layer * Paint.LAYER, 0))
-	m.add(Surf.ring(RADIUS, 0.72, 64), Paint.BLACK, flat.call(0))
-	m.add(Surf.ring(0.92, 0.86, 64), Paint.LIGHT, flat.call(1))
+static func _draw_star(m: Model) -> void:
+	var shape := PackedVector2Array()
+	for k in 8:
+		shape.push_back(Vector2.from_angle(PI / 2 - k * TAU / 8) * (0.09 if k % 2 else _STAR))
+	m.add(Surf.patch(shape), Paint.LIGHT, Transform3D(Surf.FLAT, Vector3(0, Paint.OFF, 0)))
 
 
 static func _draw(m: Model) -> void:

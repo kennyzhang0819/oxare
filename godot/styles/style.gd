@@ -90,6 +90,17 @@ extends Resource
 ## Glow of everything bright, even below full white.
 @export_range(0, 1, 0.01) var bloom := 0.04
 
+## Clouds standing far off along the horizon.
+@export_range(0, 1, 0.01) var banks := 0.0
+## Low cloud lying on the plane, thin near by and closing up far off. It only shows with a Plane.
+@export_range(0, 1, 0.01) var mist := 0.0
+## How high it lies near by.
+@export_range(0.1, 3, 0.05, "suffix:u") var mist_height := 0.6
+@export var mist_lit := Color(1, 0.95, 0.98)
+@export var mist_shade := Color(0.72, 0.74, 0.93)
+## Specks of light adrift in the air.
+@export_range(0, 1, 0.05) var motes := 0.0
+
 @export_group("Sea")
 @export var sea_deep := Color(0.075, 0.085, 0.105)
 @export var sea_shallow := Color(0.125, 0.14, 0.165)

@@ -2,7 +2,7 @@
 
 A look is one file, a resource of the type `Style` (`styles/style.gd`) with every colour, light and weather setting in it, each with a tooltip in the inspector. Turning one while a level is open in the editor shows at once. `Level.look()` says which one a level is seen in.
 
-- **Dusk** (`styles/dusk.tres`) is the game's: rooms on an endless plane of still water that mirrors a light blue sky going pink, pale stone, and far off in the haze arches, columns and one great ring (`world/far.gd`). Calm, a little sad.
+- **Dusk** (`styles/dusk.tres`) is the game's: rooms on an endless plane of still water that mirrors a light blue sky going pink, pale stone, and far off in the haze arches, columns and one great ring (`world/far.gd`). Clouds heap up along the horizon (*Banks*), low cloud lies on the water (*Mist*), thin round the feet and closing up far off, and specks of light drift in the air (*Motes*). Calm, a little sad.
 - **Rain** (`styles/rain.tres`) is what the ball's levels hang in: grey, rain over plain metal.
 
 ## The hero
@@ -11,7 +11,7 @@ A look is one file, a resource of the type `Style` (`styles/style.gd`) with ever
 
 ## Colours mean something
 
-In a room everything is stone, water and sky but for this: what belongs to one circuit has one of the four colours, rose, gold, aqua or violet (*Hue*, `Paint.Hue`), dull until it has light and bright when it does. Stars are gold. Nothing is coloured only to look nice.
+In a room everything is stone, water and sky but for this: what belongs to one circuit has one of the four colours, rose, gold, aqua or violet (*Hue*, `Paint.Hue`), dull until it has light and bright when it does. Stars are gold, and glint: facets that flash as they turn, a glare with fine rays (`flare.gdshader`) and small glints round them. They leave no mark on the floor. Where a level starts is a small white star lying on it. Nothing is coloured only to look nice.
 
 ## Dark is in your way, lit is yours
 
@@ -25,7 +25,7 @@ This holds for the pieces of both looks, rooms and the ball's levels.
 
 What is not lit yet, but could be, breathes faintly. Platforms are neither: plain metal, with no light in them.
 
-What the ball touches answers in the same moment. A star is gone, its mark is lit and its sparks fly on the one step; only what follows takes time.
+What the ball touches answers in the same moment. A star is gone and its sparks fly on the one step; only what follows takes time.
 
 All of them are built from one stock, so that they look like one set: thin bars an even step apart, open enough to see through. No colour, and nothing painted on: no stripes, arrows or marked corners.
 
@@ -49,4 +49,4 @@ The ball is polished metal, the brightest thing in view, with a black band and a
 
 ## How it works
 
-`Style.paint()` sets one palette for every shader at once (`style_*` under `[shader_globals]` in `project.godot`, declared in `art/shaders/style.gdshaderinc`), so no material holds a colour of its own. `Surroundings.wear()` (`world/world.gd`) does the sky, sea, light and rain. Godot does not convert global shader colours to linear light, so `paint()` does.
+`Style.paint()` sets one palette for every shader at once (`style_*` under `[shader_globals]` in `project.godot`, declared in `art/shaders/style.gdshaderinc`), so no material holds a colour of its own. `Surroundings.wear()` (`world/world.gd`) does the sky, sea, light, low cloud and rain. The low cloud (`world/mist.gdshader`) is one sheet over the whole view that marches each pixel's ray through the layer; *Mist* on a style says how much, and it only shows with a *Plane*. Godot does not convert global shader colours to linear light, so `paint()` does.

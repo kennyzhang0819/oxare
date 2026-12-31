@@ -1,7 +1,7 @@
 @tool
 class_name Surroundings
 extends Node3D
-# What every level hangs in: the sky and its light, the sun, the sea, the haze between and the rain. wear() dresses it, and
+# What every level hangs in: the sky and its light, the sun, the sea, the haze between, the low cloud and the rain. wear() dresses it, and
 # every piece, in the game's Style. In the editor each Level shows itself in one of these.
 
 # How deep the cloud deck is.
@@ -22,6 +22,8 @@ var _worn := 0
 @onready var _sun: DirectionalLight3D = $Sun
 @onready var _sea: MeshInstance3D = $Sea
 @onready var _plane: MeshInstance3D = $Plane
+@onready var _mist: MeshInstance3D = $Mist
+@onready var _motes: GPUParticles3D = $Motes
 @onready var _rain: GPUParticles3D = $Rain
 @onready var _roof: GPUParticlesCollisionHeightField3D = $Rain/Roof
 
@@ -34,9 +36,10 @@ func _ready() -> void:
 
 
 func _set_quality() -> void:
-	Quality.apply(Settings.quality, get_viewport(), _environment, _sun, _environment.sky.sky_material)
+	Quality.apply(Settings.quality, get_viewport(), _environment, _sun, _environment.sky.sky_material, _mist.mesh.surface_get_material(0))
 	_set_mirrors()
 	_set_rain()
+	_set_motes()
 
 
 # Wet decks mirror what stands on them.
@@ -58,6 +61,7 @@ func _process(_delta: float) -> void:
 	for wide: Node3D in [_sea, _plane]:
 		wide.global_position = Vector3(eye.origin.x, wide.global_position.y, eye.origin.z)
 	var ahead := -eye.basis.z * 6
+	_motes.global_position = eye.origin + ahead
 	_rain.global_position = eye.origin + Vector3(ahead.x, _RAIN_UP, ahead.z)
 
 
@@ -90,6 +94,7 @@ func wear() -> void:
 	sky.set_shader_parameter(&"cloud_amount", s.clouds)
 	sky.set_shader_parameter(&"cloud_y", s.cloud_height)
 	sky.set_shader_parameter(&"cloud_deep", _CLOUD_DEPTH)
+	sky.set_shader_parameter(&"banks", s.banks)
 	sky.set_shader_parameter(&"tint", s.ambient_tint)
 
 	_sea.visible = not s.plane
@@ -102,7 +107,13 @@ func wear() -> void:
 	sea.set_shader_parameter(&"deep", s.sea_deep)
 	sea.set_shader_parameter(&"shallow", s.sea_shallow)
 	sea.set_shader_parameter(&"roughness", s.sea_roughness)
-	for wide: ShaderMaterial in [sea, plane]:
+	_mist.visible = s.plane and s.mist > 0
+	var mist: ShaderMaterial = _mist.mesh.surface_get_material(0)
+	mist.set_shader_parameter(&"amount", s.mist)
+	mist.set_shader_parameter(&"high", s.mist_height)
+	mist.set_shader_parameter(&"lit", s.mist_lit)
+	mist.set_shader_parameter(&"shade", s.mist_shade)
+	for wide: ShaderMaterial in [sea, plane, mist]:
 		wide.set_shader_parameter(&"cloud_amount", s.clouds)
 		wide.set_shader_parameter(&"haze", s.haze)
 		wide.set_shader_parameter(&"haze_density", s.haze_density)
@@ -111,6 +122,14 @@ func wear() -> void:
 		wide.set_shader_parameter(&"sun_halo", s.sun_halo)
 
 	_set_rain()
+	_set_motes()
+
+
+func _set_motes() -> void:
+	_motes.visible = style.motes > 0 and not Engine.is_editor_hint()
+	_motes.emitting = _motes.visible
+	if _motes.visible:
+		_motes.amount_ratio = style.motes * Quality.particles(Settings.quality)
 
 
 func _set_rain() -> void:

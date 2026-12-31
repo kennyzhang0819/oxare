@@ -13,7 +13,7 @@ static func guess() -> int:
 	return HIGH if RenderingServer.get_video_adapter_type() == RenderingDevice.DEVICE_TYPE_DISCRETE_GPU else MEDIUM
 
 
-static func apply(level: int, view: Viewport, environment: Environment, sun: DirectionalLight3D, sky: ShaderMaterial) -> void:
+static func apply(level: int, view: Viewport, environment: Environment, sun: DirectionalLight3D, sky: ShaderMaterial, mist: ShaderMaterial) -> void:
 	# Drawn smaller and scaled up by FSR below High.
 	view.scaling_3d_scale = [0.67, 0.85, 1.0, 1.0][level]
 	view.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if level < HIGH else Viewport.SCALING_3D_MODE_BILINEAR
@@ -29,6 +29,7 @@ static func apply(level: int, view: Viewport, environment: Environment, sun: Dir
 	RenderingServer.directional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM, RenderingServer.SHADOW_QUALITY_SOFT_HIGH][level])
 
 	sky.set_shader_parameter(&"steps", [14, 24, 32, 48][level])
+	mist.set_shader_parameter(&"steps", [9, 14, 20, 28][level])
 
 
 # Share of a weather's particles that are drawn.

@@ -1,16 +1,14 @@
 @tool
 class_name Star
 extends Node3D
-# A star of light over its mark in the deck. The ball touches it and has it, there and then: the mark lights up, and the
-# ball comes back to it when it falls. A level's Goal opens once every star in it is collected, and a Wire can carry a
-# star's light on. Its origin is the middle of the mark, on the surface.
+# A star of light, glinting as it turns. The ball touches it and has it, there and then, and comes back to it when it
+# falls. A level's Goal opens once every star in it is collected, and a Wire can carry a star's light on. Its origin is on
+# the surface it hangs over.
 
 signal collected
 # What a Wire carries on.
 signal power_changed(level: float)
 
-# Of the ring round its mark.
-const RADIUS := 0.85
 const _HIGH := 0.95
 # How long its spikes are, upright and level, and how thick at the middle.
 const _TALL := 0.52
@@ -19,8 +17,10 @@ const _THICK := 0.105
 # Turns a second, and how far it bobs.
 const _TURN := 0.22
 const _BOB := 0.06
+# Across the glare round it.
+const _GLARE := 1.9
 
-## Its colour, and its mark's.
+## Its colour.
 @export var hue := Paint.Hue.LIGHT:
 	set(v):
 		hue = v
@@ -30,18 +30,20 @@ const _BOB := 0.06
 var power := 0.0
 
 var _star: MeshInstance3D
-var _mark: MeshInstance3D
+var _flare: MeshInstance3D
 var _wave: MeshInstance3D
 var _time := 0.0
 
 @onready var _zone: Area3D = $Zone
 @onready var _light: OmniLight3D = $Light
 @onready var _burst: GPUParticles3D = $Burst
+@onready var _glints: GPUParticles3D = $Glints
 
 
 func _ready() -> void:
-	_mark = Made.mesh(self, Model.shared("star mark", _draw_mark))
 	_star = Made.mesh(self, Model.shared("star", _draw_star), Transform3D(Basis.IDENTITY, Vector3(0, _HIGH, 0)), false)
+	_flare = Made.mesh(self, Model.shared("star flare", func(m: Model) -> void:
+		m.add(Surf.disc(_GLARE / 2, 12), Paint.FLARE)), Transform3D(Basis.IDENTITY, Vector3(0, _HIGH, 0)), false)
 	_wave = Made.mesh(self, Model.shared("star wave", func(m: Model) -> void:
 		m.add(Surf.ring(1, 0.9, 64), Paint.WAVE, Transform3D(Surf.FLAT, Vector3(0, 0.03, 0)))), Transform3D.IDENTITY, false)
 	_wave.visible = false
@@ -55,7 +57,7 @@ func _ready() -> void:
 
 
 func _tint() -> void:
-	for part: MeshInstance3D in [_star, _mark]:
+	for part: GeometryInstance3D in [_star, _flare, _glints]:
 		part.set_instance_shader_parameter(&"hue", hue)
 
 
@@ -63,6 +65,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	_star.rotation.y = _time * _TURN * TAU
 	_star.position.y = _HIGH + _BOB * sin(_time * 2.4)
+	_flare.position.y = _star.position.y
 
 
 # All of it in the same moment; what follows only dies away.
@@ -71,30 +74,18 @@ func collect() -> void:
 		return
 	power = 1
 	_star.visible = false
+	_flare.visible = false
+	_glints.emitting = false
 	set_process(false)
-	_mark.set_instance_shader_parameter(&"reach", RADIUS + 1)
 	_burst.restart()
 	_wave.visible = true
 	collected.emit()
 	power_changed.emit(power)
 	var t := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	t.tween_property(_light, ^"light_energy", 0.35, 0.7).from(5.0)
+	t.tween_property(_light, ^"light_energy", 0.0, 0.9).from(5.0)
 	t.tween_property(_wave, ^"scale", Vector3(2.6, 1, 2.6), 0.5).from(Vector3(0.5, 1, 0.5))
 	t.tween_method(func(v: float) -> void: _wave.set_instance_shader_parameter(&"strength", v), 1.0, 0.0, 0.5)
 	t.chain().tween_property(_wave, ^"visible", false, 0)
-
-
-# Its own shape, cut from a plate and lying in a ring.
-static func _draw_mark(m: Model) -> void:
-	var lies := Transform3D(Surf.FLAT, Vector3(0, Paint.OFF, 0))
-	var ring := Surf.ring(RADIUS + 0.03, RADIUS - 0.03, 96)
-	var shape := PackedVector2Array()
-	for k in 8:
-		shape.push_back(Vector2.from_angle(PI / 2 - k * TAU / 8) * (0.13 if k % 2 else RADIUS - 0.16))
-	var cut := Surf.patch(shape)
-	for s: Surf in [ring, cut]:
-		s.uv.fill(Vector2.ZERO)
-		m.add(s, Paint.POWER, lies)
 
 
 # Three pairs of spikes, one along each axis.
