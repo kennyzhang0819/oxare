@@ -40,10 +40,9 @@ const ROUTES := {
 		{"to": Vector2(-1.2, 17)}, {"to": Vector2(-0.6, 20.6)}, {"to": Vector2(2.5, 20.8), "speed": 3.0, "near": 0.25}, {"push": Vector2(0, -1), "to": Vector2(2.5, 16.7), "near": 0.35}, {"push": Vector2(0, 1), "to": Vector2(2.5, 41), "near": 2.0},
 		{"to": Vector2(2.5, 43)}, {"to": Vector2(-2.5, 43.6), "speed": 3.0, "near": 0.25}, {"push": Vector2(0, 1), "to": Vector2(-2.5, 47), "near": 0.35}, {"push": Vector2(0, -1), "to": Vector2(-2.5, 22), "near": 3.0},
 		{"to": Vector2(-1.2, 17)}, {"to": Vector2(0, 14.6)}, {"to": Vector2(0, 7)}, {"to": Vector2(2.6, 1)}, {"to": Vector2(7.4, 0), "near": 0.5},
-		{"to": Vector2(11.4, 0), "near": 0.3, "when": "get_node(\"Press1/Block\").position.y < 0.1"}, {"to": Vector2(14.2, 0), "near": 0.3, "when": "get_node(\"Press2/Block\").position.y < 0.1"}, {"to": Vector2(17.1, 0), "near": 0.3, "when": "get_node(\"Press3/Block\").position.y < 0.1"},
-		{"to": Vector2(19.4, 0), "near": 0.3, "when": "get_node(\"Lift/Block\").position.y < 0.1"}, {"to": Vector2(22.6, 0), "when": "get_node(\"Lift/Block\").position.y > 2.45"}, {"to": Vector2(26, 0)}, {"to": Vector2(22, 0)}, {"to": Vector2(17.2, 0), "near": 0.4},
-		{"to": Vector2(14.2, 0), "near": 0.3, "when": "get_node(\"Press3/Block\").position.y < 0.1"}, {"to": Vector2(11.4, 0), "near": 0.3, "when": "get_node(\"Press2/Block\").position.y < 0.1"}, {"to": Vector2(8, 0), "near": 0.5, "when": "get_node(\"Press1/Block\").position.y < 0.1"},
-		{"to": Vector2(3, -3.4)}, {"to": Vector2(0, -4.6), "speed": 3.0, "near": 0.3}, {"to": Vector2(0, -19), "speed": 0.5}, {"to": Vector2(0, -22.2)}],
+		{"to": Vector2(12.6, 0), "near": 0.3, "when": "get_node(\"Press1/Block\").position.y < 0.1"}, {"to": Vector2(16.6, 0), "near": 0.3, "when": "get_node(\"Press2/Block\").position.y < 0.1"}, {"to": Vector2(20.4, 0), "near": 0.3, "when": "get_node(\"Press3/Block\").position.y < 0.1"},
+		{"to": Vector2(22.8, 0), "near": 0.3, "when": "get_node(\"Lift/Block\").position.y < 0.1"}, {"to": Vector2(26, 0), "when": "get_node(\"Lift/Block\").position.y > 2.45"}, {"to": Vector2(29, 0)}, {"to": Vector2(26, -4.4)}, {"to": Vector2(9, -4.5)}, {"to": Vector2(4, -4.5), "speed": 3.0},
+		{"to": Vector2(0, -4.6), "speed": 3.0, "near": 0.3}, {"to": Vector2(0, -19), "speed": 0.5}, {"to": Vector2(0, -22.2)}],
 }
 
 

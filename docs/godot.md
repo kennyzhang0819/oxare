@@ -61,6 +61,8 @@ The first set, `levels/first_light/`, is built on this and the web version has n
 
 Gaps for a cord: off a ramp 3 long and 1.6 high the ball flies 10 units by itself. With a cord (*Snap* 11) 5 or 6 before the ramp it flies 12 after a short pull and 20 after a long one, so a gap of 11 needs the cord but not much of it. Give the way back a lane of its own, as the back of a ramp is a wall, and put a barrier at the end of each landing.
 
+What is behind the ball can hide it: the view is from 4.6 behind and 2.5 above. Leave 2.5 units of deck behind a press 1 high before the next thing the ball has to wait for.
+
 | Level | Brings |
 | --- | --- |
 | 1-1 Spark | lamps, and a bridge that needs all three |
