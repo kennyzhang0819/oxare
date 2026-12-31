@@ -36,5 +36,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
+func keys() -> Dictionary[String, String]:
+	var out: Dictionary[String, String] = {"WASD": "run", "Mouse": "look", "Space": "jump", "E": "pick up, put down", "Q": "leave an echo, go back to it", "R": "back to the start"}
+	if not echoes:
+		out.erase("Q")
+	return out
+
+
 func _look(by: Vector2) -> void:
 	camera.turn(by.x, -by.y)

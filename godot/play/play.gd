@@ -36,6 +36,7 @@ func _ready() -> void:
 	if level is Room:
 		_hud.go_on_foot()
 		_player.echoes = level.echoes
+	_pause.list_keys(_player.keys())
 	_player.called_away.connect(_set_paused.bind(true))
 	_hud.menu_pressed.connect(_set_paused.bind(true))
 	_pause.resumed.connect(_set_paused.bind(false))

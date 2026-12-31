@@ -7,17 +7,17 @@ const WALKS := {
 		{"to": Vector2(-1.8, 2.6)}, {"to": Vector2(3.6, 0.2)}, {"to": Vector2(4, -2.6), "jump": true}, {"to": Vector2(4, -5.6), "jump": true}, {"to": Vector2(2.9, -5.6)}, {"to": Vector2(-1.7, -5.6), "jump": true},
 		{"to": Vector2(-1.7, -9)}, {"to": Vector2(0, -10.5)}, {"to": Vector2(0, -12.8)}],
 	"dusk/02_weight": [
-		{"to": Vector2(3.6, 5.8)}, {"do": "use"}, {"to": Vector2(-2.6, 3.7)}, {"to": Vector2(-2.95, 3.6), "near": 0.12}, {"do": "use"}, {"to": Vector2(-1, 1.6)}, {"to": Vector2(0, 1.2), "when": "get_node(\"CourtGate\").is_open()"}, {"to": Vector2(0, -4.2)},
-		{"to": Vector2(0, 1.4)}, {"to": Vector2(-2.6, 3.6)}, {"do": "use"}, {"to": Vector2(6.2, 1.8)}, {"to": Vector2(8, 1), "near": 0.2}, {"to": Vector2(8, 0.6), "near": 0.15}, {"do": "use"}, {"to": Vector2(8, 1.4)},
-		{"to": Vector2(8, -0.4), "jump": true}, {"to": Vector2(8, -2.4), "jump": true}, {"to": Vector2(6, 0.6)}, {"to": Vector2(-3, 1.6)}, {"to": Vector2(-7.4, -4.4)}, {"to": Vector2(-9, -6.4)}],
+		{"to": Vector2(3.6, 5.8)}, {"do": "use"}, {"to": Vector2(-5.2, 3.7)}, {"to": Vector2(-5.55, 3.6), "near": 0.12}, {"do": "use"}, {"to": Vector2(-3.6, 1.6)}, {"to": Vector2(-2.6, 1.2), "when": "get_node(\"CourtGate\").is_open()"}, {"to": Vector2(-2.6, -4.2)},
+		{"to": Vector2(-2.6, 1.4)}, {"to": Vector2(-5.2, 3.6)}, {"do": "use"}, {"to": Vector2(7.2, 1.8)}, {"to": Vector2(9, 1), "near": 0.2}, {"to": Vector2(9, 0.6), "near": 0.15}, {"do": "use"}, {"to": Vector2(9, 1.4)},
+		{"to": Vector2(9, -0.4), "jump": true}, {"to": Vector2(9, -2.4), "jump": true}, {"to": Vector2(6.8, -4.4)}, {"to": Vector2(4.4, -9)}, {"to": Vector2(4.4, -12.6)}],
 	"dusk/03_echo": [
 		{"to": Vector2(-8.6, 4)}, {"do": "echo"}, {"to": Vector2(-5.4, 1.6)}, {"to": Vector2(-5.4, -4), "when": "get_node(\"LeftGate\").is_open()"}, {"do": "echo"}, {"to": Vector2(0, 5)}, {"to": Vector2(8.6, 4)}, {"do": "echo"},
-		{"to": Vector2(5.6, 1.6)}, {"to": Vector2(5.6, -3.3), "when": "get_node(\"RightGate\").is_open()"}, {"do": "use"}, {"do": "echo"}, {"to": Vector2(0.2, 2)}, {"to": Vector2(0.2, -7.2), "near": 0.15}, {"do": "use"}, {"to": Vector2(0.2, -6.4)},
-		{"to": Vector2(0.2, -8.2), "jump": true}, {"to": Vector2(0.2, -11), "jump": true}, {"to": Vector2(0.2, -14.6)}, {"to": Vector2(0, -18)}],
+		{"to": Vector2(5.6, 1.6)}, {"to": Vector2(5.6, -3.3), "when": "get_node(\"RightGate\").is_open()"}, {"do": "use"}, {"do": "echo"}, {"to": Vector2(10.4, 1)}, {"to": Vector2(10, -8)}, {"to": Vector2(7.2, -10.8), "near": 0.15}, {"do": "use"}, {"to": Vector2(7.2, -10)},
+		{"to": Vector2(7.2, -11.8), "jump": true}, {"to": Vector2(7.2, -14.6), "jump": true}, {"to": Vector2(4.4, -13)}, {"to": Vector2(0.4, -10.4)}, {"to": Vector2(0.2, -13.6)}],
 	"dusk/04_the_way_back": [
-		{"to": Vector2(3, 5)}, {"do": "echo"}, {"to": Vector2(-4.6, 6.2)}, {"to": Vector2(-4.6, 3.4), "jump": true}, {"to": Vector2(-4.6, 0.9), "jump": true}, {"to": Vector2(-4.6, -2.6), "jump": true}, {"to": Vector2(-3.2, -5.4)}, {"to": Vector2(-4.8, -4.6)},
-		{"do": "use"}, {"do": "echo"}, {"to": Vector2(7, 3.6)}, {"to": Vector2(8.1, 3.6), "near": 0.12}, {"do": "use"}, {"to": Vector2(5.8, 1.6)}, {"to": Vector2(5.8, -4.6), "when": "get_node(\"CourtGate\").is_open()"},
-		{"to": Vector2(5.8, 1.4)}, {"to": Vector2(0.8, 1.4)}, {"to": Vector2(0.8, -10)}, {"to": Vector2(0.6, -14)}],
+		{"to": Vector2(0, 5)}, {"do": "echo"}, {"to": Vector2(-6.6, 6.2)}, {"to": Vector2(-6.6, 3.4), "jump": true}, {"to": Vector2(-6.6, 0.9), "jump": true}, {"to": Vector2(-6.6, -2.6), "jump": true}, {"to": Vector2(-5.2, -5.4)}, {"to": Vector2(-6.8, -4.6)},
+		{"do": "use"}, {"do": "echo"}, {"to": Vector2(1.6, 4)}, {"to": Vector2(1.9, 4), "near": 0.12}, {"do": "use"}, {"to": Vector2(3.2, 6)}, {"to": Vector2(10, 4)}, {"do": "echo"}, {"to": Vector2(6.6, 1.6)},
+		{"to": Vector2(6.6, -4.6), "when": "get_node(\"CourtGate\").is_open()"}, {"to": Vector2(6.6, 1.2)}, {"to": Vector2(1.6, 0.6)}, {"to": Vector2(0, -9)}, {"to": Vector2(0, -12.6)}],
 	"dusk/05_through": [
 		{"to": Vector2(-5.4, 8)}, {"do": "use"}, {"to": Vector2(-12.4, 4.4)}, {"do": "echo"}, {"to": Vector2(-9.4, 1.6)}, {"to": Vector2(-9.4, -3.3), "near": 0.12, "when": "get_node(\"FirstGate\").is_open()"}, {"do": "use"}, {"do": "echo"},
 		{"to": Vector2(-6, 3)}, {"to": Vector2(0, 1.6)}, {"to": Vector2(0, -4.6), "when": "get_node(\"SecondGate\").is_open()"}, {"do": "echo"}, {"to": Vector2(0, 1.4)}, {"to": Vector2(9.4, 1.6)}, {"to": Vector2(9.4, -4.4), "when": "get_node(\"ThirdGate\").is_open()"},

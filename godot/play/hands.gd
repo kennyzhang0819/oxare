@@ -42,6 +42,10 @@ func _swung(by: Vector2) -> void:
 	_look(-by / DisplayServer.screen_get_scale() * Settings.mouse_speed)
 
 
+# The keys to tell the player of, each with what it does.
+@abstract func keys() -> Dictionary[String, String]
+
+
 # Turns the view: `by` in radians, to the left and up.
 @abstract func _look(by: Vector2) -> void
 

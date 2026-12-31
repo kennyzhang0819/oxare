@@ -46,7 +46,11 @@ func _initialize() -> void:
 			parts = a.get_slice("/", 1).to_int()
 	var all: Array[Array] = []
 	for path: String in SUITES:
-		var suite: RefCounted = load(path).new(self)
+		var script: GDScript = load(path)
+		if script == null or not script.can_instantiate():
+			result("script error", false, path + " does not compile")
+			continue
+		var suite: RefCounted = script.new(self)
 		_suites.append(suite)
 		all.append_array(suite.all())
 	for i in all.size():

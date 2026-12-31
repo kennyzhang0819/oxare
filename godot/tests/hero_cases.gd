@@ -39,7 +39,7 @@ func _init(runner: SceneTree) -> void:
 
 
 func all() -> Array[Array]:
-	var out: Array[Array] = [["hero jumps", jumps], ["hero climbs", climbs], ["hero carries", carries], ["hero cannot put down in a wall", no_room], ["hero shoves", shoves], ["echo weighs", weighs], ["echo brings back", brings_back], ["hero starts over", starts_over]]
+	var out: Array[Array] = [["hero jumps", jumps], ["hero climbs", climbs], ["hero carries", carries], ["hero cannot put down in a wall", no_room], ["hero reaches", reaches], ["hero leaps", leaps], ["hero shoves", shoves], ["echo weighs", weighs], ["echo brings back", brings_back], ["echo gives no second jump", no_second], ["hero starts over", starts_over]]
 	for id: String in Walks.WALKS:
 		out.append(["walk " + id, walks.bind(id)])
 	return out
@@ -133,6 +133,56 @@ func no_room() -> void:
 	run.result("hero cannot put down in a wall", kept, "kept it %s" % kept)
 
 
+# For a lantern, or to put one down: across open floor, but not through a wall or a shut gate.
+func reaches() -> void:
+	var told := PackedStringArray()
+	var ok := true
+	for what: String in ["nothing", "wall", "gate"]:
+		var parts: Array = [piece("room/lantern", {}, Vector3(0, 0, -1.55)), piece("room/lantern", {}, Vector3(1.4, 0, 1.2))]
+		if what == "wall":
+			parts.append(piece("room/wall", {"size": Vector3(8, 2.8, 0.5)}, Vector3(0, 0, -0.75)))
+		elif what == "gate":
+			parts.append(piece("machines/shutter", {"size": Vector2(8, 2.8)}, Vector3(0, 0, -0.75)))
+		var s := stage(parts)
+		await s.go(20)
+		if what != "nothing":
+			await s.go(30, Vector3.FORWARD)
+		var take: bool = s.hero.within_reach() == parts[0]
+		# The other one, held close up to it.
+		parts[0].free()
+		s.hero.place(Transform3D(Basis.IDENTITY, Vector3(0, 0, 1.2)))
+		s.hero.use()
+		var had: bool = s.hero.held == parts[1]
+		await s.go(60, Vector3.FORWARD)
+		s.hero.use()
+		await s.go(5)
+		var put: bool = s.hero.held == null and parts[1].global_position.z < -0.75
+		ok = ok and had and take == (what == "nothing") and put == (what == "nothing")
+		told.append("%s between: %s, %s" % [what, "taken" if take else "not taken", "put there" if put else "not put there"])
+		s.free_all()
+	run.result("hero reaches", ok, "; ".join(told))
+
+
+# From wall to wall: what has to keep it out stands further off than this.
+func leaps() -> void:
+	var over := PackedStringArray()
+	for gap: float in [4.0, 6.0]:
+		var got := false
+		for late: float in [0.0, 0.3, 0.6, 0.8]:
+			var s := stage([piece("room/wall", {"size": Vector3(4, 2.8, 6)}, Vector3(0, 0, 3)), piece("room/wall", {"size": Vector3(4, 2.8, 4)}, Vector3(0, 0, -gap - 2))], Vector3(0, 2.82, 3))
+			await s.go(10)
+			var leapt := false
+			for i in 200:
+				if not leapt and s.hero.global_position.z < -late:
+					s.hero.jump()
+					leapt = true
+				await s.go(1, Vector3.FORWARD if s.hero.global_position.z > -gap - 1.2 else Vector3.ZERO)
+			got = got or s.hero.is_on_floor() and s.hero.global_position.y > 2.7
+			s.free_all()
+		over.append("%.0f %s" % [gap, "yes" if got else "no"])
+	run.result("hero leaps", over == PackedStringArray(["4 yes", "6 no"]), ", ".join(over))
+
+
 func shoves() -> void:
 	var one: Lantern = piece("room/lantern", {}, Vector3(0, 0, -1.2))
 	var s := stage([one])
@@ -179,6 +229,25 @@ func brings_back() -> void:
 	var at := s.hero.global_position
 	s.free_all()
 	run.result("echo brings back", with and at.length() < 0.1, "at %s with the lantern %s" % [at.snappedf(0.01), with])
+
+
+# Left at the top of a jump it is a way back up there, not a step to jump from.
+func no_second() -> void:
+	var s := stage([])
+	await s.go(20)
+	s.hero.jump()
+	await s.go(40)
+	s.hero.echo()
+	var up := s.hero.left.global_position.y
+	await s.go(120)
+	s.hero.echo()
+	s.hero.jump()
+	var top := 0.0
+	for i in 100:
+		await s.go(1)
+		top = maxf(top, s.hero.global_position.y)
+	s.free_all()
+	run.result("echo gives no second jump", up > 1.2 and top < up + 0.05, "left %.2f up, never over %.2f after" % [up, top])
 
 
 # Shut in, it is back at the start, and the lanterns where they began.

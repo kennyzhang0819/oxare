@@ -30,8 +30,8 @@ hint = "Q to leave an echo of yourself, and to go back to it"
 echoes = true
 
 [node name="Picture" type="Camera3D" parent="."]
-transform = Transform3D(0.767454, -0.344217, 0.54086, 0, 0.843638, 0.536912, -0.641105, -0.412055, 0.647453, 14, 13, 14)
-fov = 46.0
+transform = Transform3D(0.762377, -0.36964, 0.531176, 0, 0.820814, 0.571196, -0.647134, -0.435467, 0.625769, 15.5, 14.5, 14)
+fov = 47.0
 
 [node name="Start" parent="." instance=ExtResource("p1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
@@ -51,7 +51,7 @@ size = Vector3(2.3, 2.8, 0.5)
 
 [node name="LeftGate" parent="." instance=ExtResource("p3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -0.25)
-size = Vector2(2.4, 2.6)
+size = Vector2(2.4, 2.8)
 hue = 1
 
 [node name="LeftE" parent="." instance=ExtResource("p2")]
@@ -92,7 +92,7 @@ size = Vector3(2, 2.8, 0.5)
 
 [node name="RightGate" parent="." instance=ExtResource("p3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -0.25)
-size = Vector2(2.4, 2.6)
+size = Vector2(2.4, 2.8)
 hue = 2
 
 [node name="RightE" parent="." instance=ExtResource("p2")]
@@ -120,12 +120,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -4.6)
 hue = 2
 
 [node name="Block" parent="." instance=ExtResource("p2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -14.6)
 size = Vector3(3, 2.4, 3)
 
 [node name="Star2" parent="." instance=ExtResource("p6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.4, -11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 2.4, -14.6)
 hue = 2
 
 [node name="Halo" parent="." instance=ExtResource("p8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -13)

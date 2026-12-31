@@ -76,6 +76,26 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Leave level"
 
+[node name="KeyList" type="HBoxContainer" parent="Centre/Card/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Keys" type="Label" parent="Centre/Card/Main/KeyList"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "WASD
+Space"
+horizontal_alignment = 2
+
+[node name="What" type="Label" parent="Centre/Card/Main/KeyList"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "run
+jump"
+
 [node name="OptionsPage" type="VBoxContainer" parent="Centre/Card"]
 unique_name_in_owner = true
 visible = false
