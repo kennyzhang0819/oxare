@@ -62,8 +62,9 @@ func _pose() -> void:
 		var far := over if level == _slats.size() else 0.0
 		_deck.shape.size = Vector3(size.x, _THICK, long + over + far)
 		_deck.position = Vector3(0, -_THICK / 2, (size.y - long + over - far) / 2)
-	_lines.set_instance_shader_parameter(&"reach", long + (0.3 if level else 0.0))
 	_lines.visible = level > 0
+	# Only along what is level, from the near end.
+	_lines.transform = Transform3D(Basis.from_scale(Vector3(1, 1, maxf(long / size.y, 0.01))), Vector3(0, 0, (size.y - long) / 2))
 
 
 func _place(k: int, up: float) -> Transform3D:
@@ -94,7 +95,4 @@ func _draw(m: Model, wide: float) -> void:
 
 func _draw_lines(m: Model) -> void:
 	for x: float in [-1.0, 1.0]:
-		var line := Surf.rect(0.035, size.y)
-		for i in line.pos.size():
-			line.uv[i] = Vector2(line.pos[i].y + size.y / 2, 0)
-		m.add(line, Paint.POWER, Transform3D(Surf.FLAT, Vector3(x * (size.x / 2 - 0.05), Paint.OFF, 0)))
+		m.add(Surf.rect(0.035, size.y), Paint.LIGHT, Transform3D(Surf.FLAT, Vector3(x * (size.x / 2 - 0.05), Paint.OFF, 0)))
