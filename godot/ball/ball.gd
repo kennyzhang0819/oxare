@@ -148,6 +148,12 @@ func hurry(way: Vector3, up: Vector3, base: Vector3, most: float, by: float) -> 
 	angular_velocity += up.cross(way) * more / RADIUS
 
 
+# Held at a place by something that moves: it goes there and nowhere else, step by step.
+func hold(at: Vector3, moving: Vector3) -> void:
+	linear_velocity = (moving + (at - global_position) * 14).limit_length(20)
+	angular_velocity *= 0.96
+
+
 # The upward speed that carries it `rise` up before it stops climbing, stepped and damped the way the engine does.
 static func _launch_speed(rise: float) -> float:
 	var step := 1.0 / Engine.physics_ticks_per_second

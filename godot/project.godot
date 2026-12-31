@@ -454,6 +454,10 @@ style_edge={
 "type": "vec2",
 "value": Vector2(0.022, 0.5)
 }
+style_awake={
+"type": "float",
+"value": 1.0
+}
 style_glow={
 "type": "float",
 "value": 2.6

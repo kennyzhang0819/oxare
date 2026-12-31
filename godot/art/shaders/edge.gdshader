@@ -6,11 +6,11 @@ shader_type spatial;
 #include "style.gdshaderinc"
 
 void fragment() {
-	float under = step(1.0, UV.y) * (UV.y - 1.0);
+	float under = clamp(UV.y - 1.0, 0.0, 1.0);
 	float d = abs(UV.y - 0.5);
 	float line = band(d, -1.0, style_edge.x, fwidth(UV.y)) * (1.0 - step(1.0, UV.y));
 	float spill = UV.y > 1.0 ? under * under * under * 0.35 : 0.35 * exp(-d * 9.0);
-	ALBEDO = style_recess.rgb + style_light.rgb * line;
-	EMISSION = style_light.rgb * (line * style_glow + spill * style_edge.y);
+	ALBEDO = style_recess.rgb + style_light.rgb * line * style_awake;
+	EMISSION = style_light.rgb * (line * style_glow + spill * style_edge.y) * style_awake;
 	ROUGHNESS = 0.6;
 }

@@ -63,7 +63,7 @@ func screens() -> void:
 	await _press(menu.get_node(^"%OptionsBack"))
 	await _press(menu.get_node(^"%ToLevels"))
 	var cards := menu.get_node(^"%Levels/%Cards").get_children()
-	_check(cards.size() == Game.CATALOG.worlds[0].shown().size(), "%d cards" % cards.size())
+	_check(cards.size() == Game.CATALOG.shown()[0].shown().size(), "%d cards" % cards.size())
 
 	await _press(cards[0])
 	var play: Play = run.current_scene
@@ -90,13 +90,18 @@ func screens() -> void:
 	_check(play.falls == 1 and play._ball.global_position.distance_to(from) < 0.1, "it does not go back to the start")
 
 	var goal: Goal = play.level.find_children("*", "Goal", true, false)[0]
+	_check(not goal.is_open(), "the goal is open before its lamps are lit")
+	for lamp: Lamp in play.level.find_children("*", "Lamp", true, false):
+		lamp.light()
+	await _steps(4)
+	_check(goal.is_open() and play._hud._pips.lit == play.level.lamps, "its lamps do not open the goal")
 	PhysicsServer3D.body_set_state(play._ball.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, Transform3D(Basis.IDENTITY, goal.global_position + Vector3(0, 1.5, 0)))
 	await _steps(10)
 	_check(play._finish.visible, "the goal does not finish it")
 	_check(Settings.best_time(play.entry.id()) == play.time, "the time is not remembered")
 	await _press(play._finish.get_node(^"%Next"))
 	play = run.current_scene
-	_check(play.entry == Game.CATALOG.worlds[0].shown()[1], "next is not the next level")
+	_check(play.entry == Game.CATALOG.shown()[0].shown()[1], "next is not the next level")
 
 	await _act(&"pause")
 	await _press(play._pause.get_node(^"%Levels"))

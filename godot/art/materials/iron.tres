@@ -8,3 +8,4 @@ shader = ExtResource("1_b63gh")
 shader_parameter/tone = 1.0
 shader_parameter/roughness = 0.5
 shader_parameter/metallic = 0.4
+shader_parameter/sheen = 1.6

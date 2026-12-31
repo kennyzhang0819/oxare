@@ -16,9 +16,10 @@ static var _open := 0
 func _ready() -> void:
 	%Back.pressed.connect(left.emit)
 	var group := ButtonGroup.new()
-	for i in Game.CATALOG.worlds.size():
+	var worlds := Game.CATALOG.shown()
+	for i in worlds.size():
 		var tab := Button.new()
-		tab.text = Game.CATALOG.worlds[i].title.to_upper()
+		tab.text = worlds[i].title.to_upper()
 		tab.theme_type_variation = &"Tab"
 		tab.toggle_mode = true
 		tab.button_group = group
@@ -39,7 +40,7 @@ func _show_world(i: int) -> void:
 	for card in _cards.get_children():
 		_cards.remove_child(card)
 		card.queue_free()
-	var world := Game.CATALOG.worlds[i]
+	var world := Game.CATALOG.shown()[i]
 	var levels := world.shown()
 	for n in levels.size():
 		var card: LevelCard = _CARD.instantiate()

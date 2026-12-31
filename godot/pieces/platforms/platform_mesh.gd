@@ -274,9 +274,13 @@ func _push(p: Vector2, y: float, wall: bool, around: float, outward: Vector2) ->
 	_out.push_back(outward)
 
 
-# One triangle, wound so it faces the way `hint` points.
+# One triangle, wound so it faces the way `hint` points. One as thin as a hair is left out: it is never seen, but the
+# renderer can divide by nothing on it, and that pixel flares up.
 func _tri(a: int, b: int, c: int, hint: Vector3) -> void:
-	var away := (pos[b] - pos[a]).cross(pos[c] - pos[a]).dot(hint) > 0
+	var twice := (pos[b] - pos[a]).cross(pos[c] - pos[a])
+	if twice.length() < 1e-3 * maxf(pos[a].distance_to(pos[b]), maxf(pos[b].distance_to(pos[c]), pos[c].distance_to(pos[a]))):
+		return
+	var away := twice.dot(hint) > 0
 	tris[_kind].append_array([a, c, b] if away else [a, b, c])
 
 

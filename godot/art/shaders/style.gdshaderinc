@@ -16,6 +16,8 @@ global uniform vec4 style_seam;
 // Half the height of the line of light in a platform's edge, and how far it spills.
 global uniform vec2 style_edge;
 global uniform float style_glow;
+// How far a level is lit: its platforms' edges glow with it.
+global uniform float style_awake;
 global uniform float style_wet;
 
 // The metals from dark to light: 0 black, 1 iron, 2 grey, 3 white.

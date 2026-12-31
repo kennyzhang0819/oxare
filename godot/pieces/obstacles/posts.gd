@@ -51,6 +51,5 @@ func _draw(m: Model) -> void:
 		m.add(Surf.drum(RADIUS + 0.03, 0, foot, 0.025, 24), Paint.BLACK)
 		for k in 6:
 			var side := Vector3(sin(k * TAU / 6), 0, cos(k * TAU / 6)) * (RADIUS - 0.03)
-			m.add(Machined.rod_between(side + Vector3(0, foot, 0), side + Vector3(0, HEIGHT - 0.05, 0), 0.022, 6), Paint.WHITE)
-		m.add(Surf.drum(RADIUS, HEIGHT - 0.06, HEIGHT, 0.02, 24), Paint.WHITE)
-		m.add(Surf.ring(RADIUS + 0.005, RADIUS - 0.02, 24), Paint.LIGHT, Transform3D(Surf.FLAT, Vector3(0, foot + Paint.OFF, 0)))
+			m.add(Machined.rod_between(side + Vector3(0, foot, 0), side + Vector3(0, HEIGHT - 0.05, 0), 0.022, 6), Paint.IRON)
+		m.add(Surf.drum(RADIUS, HEIGHT - 0.06, HEIGHT, 0.02, 24), Paint.BLACK)

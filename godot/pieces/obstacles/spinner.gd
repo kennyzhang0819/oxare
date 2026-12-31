@@ -33,9 +33,8 @@ func _build() -> void:
 	Made.clear(_bar)
 	Made.mesh(self, Model.shared("spinner hub", func(m: Model) -> void:
 		m.add(Surf.drum(_HUB, 0, _CLEAR + 0.02, 0.01), Paint.BLACK)
-		m.add(Surf.cylinder(0.13, HEIGHT, 24), Paint.WHITE, Transform3D(Basis.IDENTITY, Vector3(0, HEIGHT / 2, 0)))
-		m.add(Surf.drum(_HUB, HEIGHT + 0.02, HEIGHT + 0.12, 0.03), Paint.BLACK)
-		m.add(Surf.ring(_HUB * 0.7, _HUB * 0.7 - 0.035, 48), Paint.LIGHT, Transform3D(Surf.FLAT, Vector3(0, HEIGHT + 0.12 + Paint.OFF, 0)))))
+		m.add(Surf.cylinder(0.13, HEIGHT, 24), Paint.IRON, Transform3D(Basis.IDENTITY, Vector3(0, HEIGHT / 2, 0)))
+		m.add(Surf.drum(_HUB, HEIGHT + 0.02, HEIGHT + 0.12, 0.03), Paint.BLACK)))
 	Made.shape(self, Made.cylinder(_HUB, HEIGHT + 0.12), Transform3D(Basis.IDENTITY, Vector3(0, HEIGHT / 2 + 0.06, 0)))
 	var arm := Vector3(length, HEIGHT - _CLEAR, _THICK)
 	_bar.position.y = _CLEAR

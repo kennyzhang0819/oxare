@@ -1,6 +1,6 @@
 class_name Machined
-# The stock every piece is built from, so that they all look like one set: thin white bars an even step apart, held by
-# black ones, with a line of light.
+# The stock every piece is built from, so that they all look like one set: thin bars an even step apart. What is only in
+# the way is all dark, and has no light in it. What the ball can use is white and lit.
 
 # How thick a flat bar is, the radius of a round one, and how far it is from one to the next.
 const BAR := 0.06
@@ -17,21 +17,20 @@ static func steps(length: float, step := STEP) -> int:
 	return maxi(1, roundi(length / step))
 
 
-# A row of upright blades standing at the origin, along x: a black foot with light in it, the blades, and a thin rail.
+# In the way: a row of upright blades standing at the origin, along x, between a black foot and a thin rail.
 static func barrier(m: Model, size: Vector3, foot := FOOT) -> void:
 	var rail := 0.06
 	m.put(Surf.rounded_box(Vector3(size.x, foot, size.z), 0.025, 1), Paint.BLACK, Vector3(0, foot / 2, 0))
-	m.put(Surf.rounded_box(Vector3(size.x, rail, size.z * 0.5), 0.02, 1), Paint.WHITE, Vector3(0, size.y - rail / 2, 0))
-	m.put(Surf.box(Vector3(size.x - 0.2, 0.02, minf(0.05, size.z * 0.3))), Paint.LIGHT, Vector3(0, foot + 0.006, 0))
+	m.put(Surf.rounded_box(Vector3(size.x, rail, size.z * 0.5), 0.02, 1), Paint.IRON, Vector3(0, size.y - rail / 2, 0))
 	var h := size.y - foot - rail
 	var blade := Surf.rounded_box(Vector3(BAR * 0.8, h, size.z * 0.94), 0.02, 1)
 	var span := size.x - minf(0.36, size.z)
 	var n := steps(span)
 	for k in n + 1:
-		m.add(blade, Paint.WHITE, Transform3D(Basis(Vector3.UP, _TURN), Vector3(lerpf(-span / 2, span / 2, float(k) / n), foot + h / 2, 0)))
+		m.add(blade, Paint.IRON, Transform3D(Basis(Vector3.UP, _TURN), Vector3(lerpf(-span / 2, span / 2, float(k) / n), foot + h / 2, 0)))
 
 
-# Upright blades from `low` to `high` all round an oblong about the y axis, just inside it.
+# In the way: upright blades from `low` to `high` all round an oblong about the y axis, just inside it.
 static func blades_round(m: Model, size: Vector2, low: float, high: float, deep: float) -> void:
 	var blade := Surf.rounded_box(Vector3(BAR * 0.8, high - low, deep), 0.02, 1)
 	var span := size - Vector2(deep, deep)
@@ -41,7 +40,7 @@ static func blades_round(m: Model, size: Vector2, low: float, high: float, deep:
 		var n := steps(along)
 		# The last on a side is the first on the next.
 		for k in n:
-			m.add(blade, Paint.WHITE, Transform3D(b * Basis(Vector3.UP, _TURN if k else PI / 4), b * Vector3(lerpf(-along / 2, along / 2, float(k) / n), 0, span[1 - side % 2] / 2) + Vector3(0, (low + high) / 2, 0)))
+			m.add(blade, Paint.IRON, Transform3D(b * Basis(Vector3.UP, _TURN if k else PI / 4), b * Vector3(lerpf(-along / 2, along / 2, float(k) / n), 0, span[1 - side % 2] / 2) + Vector3(0, (low + high) / 2, 0)))
 
 
 # A square hoop of flat bars, lying level at height `y`.
@@ -116,6 +115,19 @@ static func bent(pts: PackedVector3Array, r: float, sides := 8) -> Surf:
 	return Surf.smooth(Geo.sweep_tube(_line(pts), r, false, sides))
 
 
+# The same, with how far along it each part is in UV.x, counted on from `from`: for light to run along (Paint.POWER).
+static func measured(pts: PackedVector3Array, r: float, from := 0.0, sides := 8) -> Surf:
+	return lengthwise(_line(pts), r, from, sides)
+
+
+static func lengthwise(rings: Array[Geo.Ring], r: float, from := 0.0, sides := 8) -> Surf:
+	var out := Surf.smooth(Geo.sweep_tube(rings, r, false, sides))
+	var at := PathPiece.lengths(rings)
+	for i in out.uv.size():
+		out.uv[i] = Vector2(from + at[floori(float(i) / sides)], 0)
+	return out
+
+
 static func _line(pts: PackedVector3Array) -> Array[Geo.Ring]:
 	var out: Array[Geo.Ring] = []
 	var last := pts.size() - 1
@@ -147,21 +159,17 @@ static func grille(m: Model, radius: float, hub: float, deep := 0.16) -> void:
 	m.add(Surf.ring(hub * 0.72, hub * 0.72 - 0.035, 48), Paint.LIGHT, Transform3D(Surf.FLAT, Vector3(0, Paint.OFF, 0)))
 
 
-# Plates stacked along one axis, filling a box about the origin, with dark between them and light round the middle.
+# In the way: plates stacked along one axis, filling a box about the origin, with dark between them.
 static func plates(m: Model, size: Vector3, axis: int) -> void:
 	var gap := 0.08
-	# An even number, for a gap in the middle.
-	var n := 2 * steps(size[axis], 2 * STEP)
+	var n := maxi(2, steps(size[axis]))
 	var one := size
 	one[axis] = (size[axis] + gap) / n - gap
 	for k in n:
 		var at := Vector3.ZERO
 		at[axis] = (one[axis] - size[axis]) / 2 + k * (one[axis] + gap)
-		m.put(Surf.rounded_box(one, 0.025, 1), Paint.WHITE, at)
+		m.put(Surf.rounded_box(one, 0.025, 1), Paint.IRON, at)
 	m.put(Surf.box(size - Vector3.ONE * 0.24), Paint.BLACK, Vector3.ZERO)
-	var line := size - Vector3.ONE * 0.2
-	line[axis] = gap * 0.4
-	m.put(Surf.box(line), Paint.LIGHT, Vector3.ZERO)
 
 
 # A board standing up in x and y, `turn`ed as it lies: thin slats between two black rails.
@@ -178,7 +186,7 @@ static func slats(m: Model, size: Vector3, turn := Basis.IDENTITY) -> void:
 
 
 # A square cage along a line of points in a plane, `size` across and deep: what holds things up. `side` is square to the
-# plane. As on a Tube its bars are dark and its hoops white, or against the sky it would fade; a black plate at each end.
+# plane. Dark bars through dark hoops, and a black plate at each end.
 static func strut(m: Model, pts: PackedVector3Array, size: Vector2, side: Vector3) -> void:
 	var line := _line(pts)
 	var thick := ROD * 1.3
@@ -204,19 +212,22 @@ static func strut(m: Model, pts: PackedVector3Array, size: Vector2, side: Vector
 		if i in [0, hoops.size() - 1]:
 			m.put(Surf.rounded_box(Vector3(size.x + 0.04, 0.09, size.y + 0.04), 0.02, 1), Paint.BLACK, Vector3.ZERO)
 		else:
-			square(m, size + Vector2(0.03, 0.03), 0, 0.055, Paint.WHITE)
+			square(m, size + Vector2(0.03, 0.03), 0, 0.055, Paint.BLACK)
 	m.frame = was
 
 
-# A spoked wheel lying at height `y`: thin spokes from a hoop in to a black hub, with a ring of light on both its faces.
-static func wheel(m: Model, radius: float, y: float, hub: float) -> void:
-	m.put(hoop(radius - 0.045, 0.045), Paint.WHITE, Vector3(0, y, 0))
+# A spoked wheel lying at height `y`: thin spokes from a hoop in to a black hub. White with a ring of light on both its
+# faces, or dark without.
+static func wheel(m: Model, radius: float, y: float, hub: float, lit := true) -> void:
+	var paint: Material = Paint.WHITE if lit else Paint.IRON
+	m.put(hoop(radius - 0.045, 0.045), paint, Vector3(0, y, 0))
 	var n := steps(TAU * radius, 1.4 * STEP)
 	for k in n:
 		var out := Vector3(sin(k * TAU / n), 0, cos(k * TAU / n))
-		m.add(rod_between(out * hub * 0.9, out * (radius - 0.05), ROD, 8), Paint.WHITE, Transform3D(Basis.IDENTITY, Vector3(0, y, 0)))
+		m.add(rod_between(out * hub * 0.9, out * (radius - 0.05), ROD, 8), paint, Transform3D(Basis.IDENTITY, Vector3(0, y, 0)))
 	m.add(Surf.drum(hub, y - 0.045, y + 0.045, 0.02), Paint.BLACK)
-	m.put(Surf.band(hub * 0.72, hub * 0.72 - 0.04, 0.1, 48), Paint.LIGHT, Vector3(0, y, 0))
+	if lit:
+		m.put(Surf.band(hub * 0.72, hub * 0.72 - 0.04, 0.1, 48), Paint.LIGHT, Vector3(0, y, 0))
 
 
 # A thin blade: an outline in x and y cut from a plate `t` thick, its middle at the origin.

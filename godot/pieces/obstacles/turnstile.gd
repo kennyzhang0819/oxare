@@ -45,7 +45,7 @@ func _build() -> void:
 	wheel.top_level = false
 	wheel.transform = Transform3D.IDENTITY
 	Made.mesh(self, Model.shared("turnstile post %s" % height, func(m: Model) -> void:
-		m.add(Surf.drum(_POST * 0.5, 0, height + 0.12, 0.03), Paint.WHITE)
+		m.add(Surf.drum(_POST * 0.5, 0, height + 0.12, 0.03), Paint.IRON)
 		m.add(Surf.drum(_POST + 0.02, height + 0.12, height + 0.2, 0.025), Paint.BLACK)))
 	Made.shape(self, Made.cylinder(_POST, height + 0.2), Transform3D(Basis.IDENTITY, Vector3(0, height / 2 + 0.1, 0)))
 	Made.mesh(wheel, Model.shared("turnstile %s %s %s" % [reach, height, panels], _draw))

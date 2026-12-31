@@ -1,14 +1,13 @@
 @tool
 class_name Piston
 extends Node3D
-# A plate let into a platform that comes up out of it like a Blockade, waits, and sinks back flush. A line of light runs
-# round where. It lifts what is on it and blocks what is not. Its origin is on the surface.
+# A plate let into a platform that comes up out of it like a Blockade, waits, and sinks back flush.
+# It lifts what is on it and blocks what is not. Its origin is on the surface.
 
 # Its mean speed up, in units a second; it goes down at half of it.
 const _SPEED := 2.5
 # Sunk, its solid top is a hair under the surface, so the ball never feels it, and what is drawn a hair over.
 const _SUNK := 0.02
-const _LINE := 0.035
 
 ## Width (x) and length (z) of the block.
 @export var size := Vector2(2, 2):
@@ -62,16 +61,14 @@ func _build() -> void:
 # The plate, and under it blades all round a dark ram.
 func _draw_block(m: Model, tall: float) -> void:
 	var cap := 0.1
-	m.put(Surf.rounded_box(Vector3(size.x, cap, size.y), 0.03, 2), Paint.WHITE, Vector3(0, tall - cap / 2, 0))
-	m.put(Surf.box(Vector3(size.x - 0.08, 0.03, size.y - 0.08)), Paint.LIGHT, Vector3(0, tall - cap - 0.015, 0))
-	Machined.blades_round(m, size, 0, tall - cap - 0.03, 0.16)
+	m.put(Surf.rounded_box(Vector3(size.x, cap, size.y), 0.03, 2), Paint.IRON, Vector3(0, tall - cap / 2, 0))
+	Machined.blades_round(m, size, 0, tall - cap, 0.16)
 	m.put(Surf.box(Vector3(size.x - 0.4, tall - cap, size.y - 0.4)), Paint.BLACK, Vector3(0, (tall - cap) / 2, 0))
 
 
 # The line round it on the deck, and its housing under the platform if it needs one.
 func _draw_seat(m: Model) -> void:
-	m.add(Surf.frame(size.x + 0.1, size.y + 0.1, 0.06), Paint.BLACK, Transform3D(Surf.FLAT, Vector3(0, Paint.LAYER, 0)))
-	m.add(Surf.frame(size.x + 0.1 + 2 * _LINE, size.y + 0.1 + 2 * _LINE, _LINE), Paint.LIGHT, Transform3D(Surf.FLAT, Vector3(0, Paint.OFF, 0)))
+	m.add(Surf.frame(size.x + 0.16, size.y + 0.16, 0.09), Paint.BLACK, Transform3D(Surf.FLAT, Vector3(0, Paint.LAYER, 0)))
 	var deep := rise + 0.45 - Platform.THICKNESS
 	if deep > 0:
 		m.put(Surf.rounded_box(Vector3(size.x + 0.2, deep + 0.1, size.y + 0.2), 0.05, 2), Paint.IRON, Vector3(0, -Platform.THICKNESS - deep / 2 + 0.05, 0))

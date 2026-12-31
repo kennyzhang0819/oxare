@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://play/hud.gd" id="1"]
 [ext_resource type="PackedScene" path="res://play/stats.tscn" id="2"]
+[ext_resource type="Script" path="res://play/pips.gd" id="3"]
 
 [node name="Hud" type="Control"]
 layout_mode = 3
@@ -34,6 +35,29 @@ visible = false
 layout_mode = 2
 theme_type_variation = &"Clock"
 theme_override_font_sizes/font_size = 14
+
+[node name="Pips" type="Control" parent="Run"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="Hint" type="Label" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"Hint"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Corner" type="VBoxContainer" parent="."]
 layout_mode = 1

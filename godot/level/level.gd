@@ -2,12 +2,25 @@
 class_name Level
 extends Node3D
 # A level: a scene of this node with pieces under it, built in the editor. It welds its platforms into one floor, says
-# where the ball starts, and tells when it is finished. Run by itself (F6) it is played at once.
+# where the ball starts, keeps its goal shut until its lamps are lit, and tells when it is finished. Run by itself (F6) it
+# is played at once.
 
 signal finished
+# One of its lamps is lit.
+signal lamps_changed
 
 # How far under the lowest thing in it a fallen ball turns up again.
 const _FALL := 7.0
+# How brightly its platforms' edges glow with none of its lamps lit, of 1 with all.
+const _ASLEEP := 0.3
+
+## A few words shown as it opens, if it brings something new.
+@export var hint := ""
+
+var lamps := 0
+var lit := 0
+
+var _awake := 1.0
 
 @onready var _start: Start = _find("Start")
 
@@ -28,6 +41,27 @@ func _ready() -> void:
 	var goal: Goal = _find("Goal")
 	if goal:
 		goal.reached.connect(finished.emit)
+	var all := find_children("*", "Lamp", true, false)
+	lamps = all.size()
+	if goal and lamps:
+		goal.shut()
+	_wake(_ASLEEP if lamps else 1.0)
+	for lamp: Lamp in all:
+		lamp.touched.connect(_on_lamp_lit.bind(goal))
+
+
+func _on_lamp_lit(goal: Goal) -> void:
+	lit += 1
+	lamps_changed.emit()
+	create_tween().tween_method(_wake, _awake, lerpf(_ASLEEP, 1, float(lit) / lamps), 1.2)
+	if lit == lamps and goal:
+		goal.open()
+
+
+# How brightly the platforms' edges glow.
+func _wake(share: float) -> void:
+	_awake = share
+	RenderingServer.global_shader_parameter_set(&"style_awake", share)
 
 
 # Where a ball starts, and the way the player looks from there.
@@ -82,7 +116,7 @@ func bounds() -> AABB:
 		var box := v.global_transform * v.get_aabb()
 		var up := v.get_parent()
 		while up and up != self:
-			if up is Mover:
+			if up is Mover or up is Rig:
 				var way: AABB = up.reach()
 				box = box.merge(AABB(box.position + way.position, box.size)).merge(AABB(box.position + way.end, box.size))
 			up = up.get_parent()

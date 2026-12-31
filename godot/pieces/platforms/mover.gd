@@ -20,7 +20,7 @@ var _at := 0.0
 static func carries(n: Node) -> bool:
 	var up := n.get_parent()
 	while up:
-		if up is Mover or up is Turntable:
+		if up is Mover or up is Rig or up is Turntable:
 			return true
 		up = up.get_parent()
 	return false

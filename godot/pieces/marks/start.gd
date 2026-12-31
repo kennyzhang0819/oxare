@@ -13,8 +13,22 @@ const _EDGE_STEPS := 6
 # The ball's middle, at rest in the bowl.
 const REST := HEIGHT - _DIP + Ball.RADIUS
 
+## Only a ring in the deck, with nothing to roll over, instead of a bowl.
+@export var flush := false:
+	set(v):
+		flush = v
+		Made.again(self)
+
 
 func _ready() -> void:
+	_build()
+
+
+func _build() -> void:
+	Made.clear(self)
+	if flush:
+		Made.mesh(self, Model.shared("start ring", _draw_ring))
+		return
 	Made.mesh(self, Model.shared("start", _draw))
 	Made.shape(self, Made.surface(Geo.revolve(_outline(), 48)))
 
@@ -33,6 +47,12 @@ static func _outline() -> PackedVector2Array:
 	return out
 
 
+static func _draw_ring(m: Model) -> void:
+	var flat := func(layer: int) -> Transform3D: return Transform3D(Surf.FLAT, Vector3(0, Paint.OFF + layer * Paint.LAYER, 0))
+	m.add(Surf.ring(RADIUS, 0.72, 64), Paint.BLACK, flat.call(0))
+	m.add(Surf.ring(0.92, 0.86, 64), Paint.LIGHT, flat.call(1))
+
+
 static func _draw(m: Model) -> void:
 	var line := _outline()
 	var rim := _EDGE_STEPS + 1
@@ -49,4 +69,4 @@ static func _draw(m: Model) -> void:
 
 # Where the ball is set down: just over its resting place, facing the way the pad does.
 func ball_place() -> Transform3D:
-	return global_transform.orthonormalized() * Transform3D(Basis.IDENTITY, Vector3(0, REST + 0.3, 0))
+	return global_transform.orthonormalized() * Transform3D(Basis.IDENTITY, Vector3(0, (Ball.RADIUS if flush else REST) + 0.3, 0))

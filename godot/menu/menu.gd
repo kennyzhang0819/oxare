@@ -15,7 +15,7 @@ var _eye: Transform3D
 func _ready() -> void:
 	var up_to := _up_to()
 	_show_backdrop(up_to)
-	%Continue.text = "CONTINUE" if is_finite(Settings.best_time(Game.CATALOG.worlds[0].shown()[0].id())) else "PLAY"
+	%Continue.text = "CONTINUE" if is_finite(Settings.best_time(Game.CATALOG.shown()[0].shown()[0].id())) else "PLAY"
 	%Continue.pressed.connect(func() -> void: Game.play(up_to.scene))
 	%ToLevels.pressed.connect(_open.bind(%Levels))
 	%ToOptions.pressed.connect(_open.bind(%Options))
@@ -28,11 +28,11 @@ func _ready() -> void:
 
 # The first level never finished, or the very first once all are.
 func _up_to() -> LevelEntry:
-	for world in Game.CATALOG.worlds:
+	for world in Game.CATALOG.shown():
 		for entry in world.shown():
 			if not is_finite(Settings.best_time(entry.id())):
 				return entry
-	return Game.CATALOG.worlds[0].shown()[0]
+	return Game.CATALOG.shown()[0].shown()[0]
 
 
 func _show_backdrop(entry: LevelEntry) -> void:

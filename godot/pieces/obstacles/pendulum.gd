@@ -88,13 +88,13 @@ func _draw_arch(m: Model) -> void:
 
 func _draw_arm(m: Model) -> void:
 	var lying := Basis(Vector3.RIGHT, PI / 2)
-	m.add(Machined.rod_between(Vector3.ZERO, Vector3(0, -_drop(), 0), 0.05, 16), Paint.WHITE)
+	m.add(Machined.rod_between(Vector3.ZERO, Vector3(0, -_drop(), 0), 0.05, 16), Paint.IRON)
 	m.add(Surf.cylinder(0.14, _BAR + 0.16, 32), Paint.BLACK, Transform3D(lying))
 	m.frame = Transform3D(lying, Vector3(0, -_drop(), 0))
-	m.add(Machined.coil(DISC - 0.05, 0.045, -_THICK / 2 + 0.05, _THICK / 2 - 0.05, 3), Paint.WHITE)
+	m.add(Machined.coil(DISC - 0.05, 0.045, -_THICK / 2 + 0.05, _THICK / 2 - 0.05, 3), Paint.IRON)
 	m.add(Surf.cylinder(0.16, _THICK, 32), Paint.BLACK)
 	for s: float in [-1.0, 1.0]:
-		Machined.wheel(m, DISC, s * (_THICK / 2 - 0.045), 0.26)
+		Machined.wheel(m, DISC, s * (_THICK / 2 - 0.045), 0.26, false)
 
 
 # Off its rim the ball goes straight out from its middle, off its flat sides straight along the lane; never down.

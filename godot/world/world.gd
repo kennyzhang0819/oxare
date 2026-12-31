@@ -9,8 +9,7 @@ const _CLOUD_DEPTH := 38.0
 # How far over the eye the rain starts.
 const _RAIN_UP := 11.0
 
-## styles/rain.tres is the same in plain grey.
-@export var style: Style = preload("res://styles/twilight.tres")
+@export var style: Style = preload("res://styles/rain.tres")
 
 # The style as it was when last worn.
 var _worn := 0

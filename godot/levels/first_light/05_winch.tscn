@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://level/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/slab.tscn" id="p1"]
+[ext_resource type="PackedScene" path="res://pieces/marks/start.tscn" id="p2"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/winch.tscn" id="p3"]
+[ext_resource type="PackedScene" path="res://pieces/machines/rig.tscn" id="p4"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/wire.tscn" id="p5"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/lamp.tscn" id="p6"]
+[ext_resource type="PackedScene" path="res://pieces/marks/goal.tscn" id="p7"]
+
+[sub_resource type="Curve3D" id="c1"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, -4.4, 0, 0, 0, 0, 0, 0, 0, 0, -6.5),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="c2"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -3, 0, -25.3, 0, 0, 0, 0, 0, 0, -3, 0, -28.6, 0, 0, 0, 0, 0, 0, 3, 0, -28.6, 0, 0, 0, 0, 0, 0, 3, 0, -30),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="c3"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -2.8, 4, -42, 0, 0, 0, 0, 0, 0, -6, 4, -42),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="c4"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 2.8, 4, -42, 0, 0, 0, 0, 0, 0, 6, 4, -42),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="Winch" type="Node3D"]
+script = ExtResource("level")
+hint = "Push the wheel round"
+
+[node name="Picture" type="Camera3D" parent="."]
+transform = Transform3D(0.782823, -0.320993, 0.533059, 0, 0.856671, 0.515863, -0.622244, -0.40383, 0.670622, 15, 13.5, 7)
+fov = 48.0
+
+[node name="Dock" parent="." instance=ExtResource("p1")]
+size = Vector2(12, 13)
+
+[node name="Start" parent="." instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.6)
+flush = true
+
+[node name="Winch" parent="." instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.6)
+turns = 1
+
+[node name="Rig" parent="." instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.75)
+shift = Vector3(0, 0, 0)
+turn = 90
+seconds = 0.4
+
+[node name="Bridge" parent="Rig" instance=ExtResource("p1")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+size = Vector2(3, 10)
+
+[node name="Wire" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("p5")]
+curve = SubResource("c1")
+from = NodePath("../Winch")
+to = [NodePath("../Rig")]
+
+[node name="Yard" parent="." instance=ExtResource("p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -23.5)
+size = Vector2(13, 13)
+
+[node name="Lamp" parent="." instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -20)
+
+[node name="Winch2" parent="." instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -22.5)
+turns = 1
+runs_back = 6
+holds = 4
+
+[node name="Rig2" parent="." instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4, -33.1)
+shift = Vector3(0, -4, 0)
+seconds = 0.4
+
+[node name="Lift" parent="Rig2" instance=ExtResource("p1")]
+size = Vector2(5, 6)
+
+[node name="Wire2" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("p5")]
+curve = SubResource("c2")
+from = NodePath("../Winch2")
+to = [NodePath("../Rig2")]
+
+[node name="Top" parent="." instance=ExtResource("p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -43.25)
+size = Vector2(12, 14)
+
+[node name="Winch3" parent="." instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -42)
+turns = 1
+runs_back = 6
+holds = 7
+
+[node name="RigWest" parent="." instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.1, 4, -42)
+shift = Vector3(8, 0, 0)
+seconds = 0.4
+
+[node name="IsletWest" parent="RigWest" instance=ExtResource("p1")]
+size = Vector2(6, 6)
+
+[node name="LampWest" parent="RigWest" instance=ExtResource("p6")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.6, 0, 0)
+
+[node name="WireWest" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("p5")]
+curve = SubResource("c3")
+from = NodePath("../Winch3")
+to = [NodePath("../RigWest")]
+
+[node name="RigEast" parent="." instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 4, -42)
+shift = Vector3(8, 0, 0)
+seconds = 0.4
+
+[node name="IsletEast" parent="RigEast" instance=ExtResource("p1")]
+size = Vector2(6, 6)
+
+[node name="LampEast" parent="RigEast" instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
+
+[node name="WireEast" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("p5")]
+curve = SubResource("c4")
+from = NodePath("../Winch3")
+to = [NodePath("../RigEast")]
+
+[node name="Goal" parent="." instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -47.8)

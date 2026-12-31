@@ -6,6 +6,10 @@ extends Resource
 @export var worlds: Array[LevelWorld] = []
 
 
+func shown() -> Array[LevelWorld]:
+	return worlds.filter(func(w: LevelWorld) -> bool: return not w.hidden)
+
+
 func world_of(entry: LevelEntry) -> LevelWorld:
 	for w in worlds:
 		if entry in w.levels:

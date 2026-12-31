@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://level/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/slab.tscn" id="p1"]
+[ext_resource type="PackedScene" path="res://pieces/marks/start.tscn" id="p2"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/cord.tscn" id="p3"]
+[ext_resource type="PackedScene" path="res://pieces/launchers/kicker.tscn" id="p4"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/lamp.tscn" id="p5"]
+[ext_resource type="PackedScene" path="res://pieces/obstacles/barrier.tscn" id="p6"]
+[ext_resource type="PackedScene" path="res://pieces/machines/span.tscn" id="p7"]
+[ext_resource type="PackedScene" path="res://pieces/marks/goal.tscn" id="p8"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/wire.tscn" id="p9"]
+
+[sub_resource type="Curve3D" id="c1"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1.8, 0, -28, 0, 0, 0, 0, 0, 0, 4.4, 0, -28, 0, 0, 0, 0, 0, 0, 4.4, 0, -36),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[node name="Slingshot" type="Node3D"]
+script = ExtResource("level")
+hint = "Back into the cord, then let go"
+
+[node name="Picture" type="Camera3D" parent="."]
+transform = Transform3D(0.7282, -0.343094, 0.593305, 0, 0.865678, 0.500601, -0.685365, -0.364538, 0.630387, 15, 12, -12)
+fov = 50.0
+
+[node name="Deck" parent="." instance=ExtResource("p1")]
+size = Vector2(8, 16)
+
+[node name="Start" parent="." instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4)
+flush = true
+
+[node name="Cord" parent="." instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.2)
+width = 5
+snap = 10
+
+[node name="Kicker" parent="." instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.5)
+size = Vector3(3, 1.6, 3)
+
+[node name="Cross" parent="." instance=ExtResource("p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28)
+size = Vector2(12, 16)
+
+[node name="Lamp" parent="." instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28)
+
+[node name="Stop1" parent="." instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -35.6)
+
+[node name="Stop2" parent="." instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, -35.6)
+
+[node name="Stop3" parent="." instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -35.6)
+
+[node name="CordWest" parent="." instance=ExtResource("p3")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.4, 0, -31.6)
+width = 4
+snap = 10
+
+[node name="KickerWest" parent="." instance=ExtResource("p4")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.5, 0, -31.6)
+size = Vector3(3, 1.6, 3)
+
+[node name="IslandWest" parent="." instance=ExtResource("p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -31.6)
+size = Vector2(12, 8)
+
+[node name="LampWest" parent="." instance=ExtResource("p5")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23.4, 0, -31.6)
+
+[node name="BackWest" parent="." instance=ExtResource("p3")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -26, 0, -31.6)
+width = 5
+snap = 10
+
+[node name="KickerBackWest" parent="." instance=ExtResource("p4")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -19.5, 0, -31.6)
+size = Vector3(3, 1.6, 3)
+
+[node name="CordEast" parent="." instance=ExtResource("p3")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.4, 0, -24.4)
+width = 4
+snap = 10
+
+[node name="KickerEast" parent="." instance=ExtResource("p4")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.5, 0, -24.4)
+size = Vector3(3, 1.6, 3)
+
+[node name="IslandEast" parent="." instance=ExtResource("p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -24.4)
+size = Vector2(12, 8)
+
+[node name="LampEast" parent="." instance=ExtResource("p5")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 23.4, 0, -24.4)
+
+[node name="BackEast" parent="." instance=ExtResource("p3")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26, 0, -24.4)
+width = 5
+snap = 10
+
+[node name="KickerBackEast" parent="." instance=ExtResource("p4")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 19.5, 0, -24.4)
+size = Vector3(3, 1.6, 3)
+
+[node name="Span" parent="." instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -39)
+size = Vector2(3, 6)
+
+[node name="End" parent="." instance=ExtResource("p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -45.5)
+size = Vector2(8, 7)
+
+[node name="Goal" parent="." instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -46)
+
+[node name="Wire" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("p9")]
+curve = SubResource("c1")
+from = NodePath("../Lamp")
+to = [NodePath("../Span")]

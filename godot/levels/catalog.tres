@@ -113,6 +113,7 @@ hidden = true
 [sub_resource type="Resource" id="Resource_vcokp"]
 script = ExtResource("2_3v4in")
 title = "Classic"
+hidden = true
 tag = "C"
 levels = Array[ExtResource("3_sd0ii")]([SubResource("Resource_geb4y"), SubResource("Resource_5yo15"), SubResource("Resource_oldtb"), SubResource("Resource_fr6em"), SubResource("Resource_lan41"), SubResource("Resource_k351y"), SubResource("Resource_4did0"), SubResource("Resource_v2tab"), SubResource("Resource_fows2"), SubResource("Resource_pevof"), SubResource("Resource_cvvmo"), SubResource("Resource_yv41n"), SubResource("Resource_llccs"), SubResource("Resource_guvw7"), SubResource("Resource_y3mos"), SubResource("Resource_a4jkj"), SubResource("Resource_8pxgs"), SubResource("Resource_oqo7p"), SubResource("Resource_iq46f"), SubResource("Resource_5rc53"), SubResource("Resource_wc6jh")])
 
@@ -124,6 +125,7 @@ scene = "res://levels/neo/01_advanced_tubes.tscn"
 [sub_resource type="Resource" id="Resource_3qhon"]
 script = ExtResource("2_3v4in")
 title = "Neo"
+hidden = true
 tag = "N"
 levels = Array[ExtResource("3_sd0ii")]([SubResource("Resource_glmr2")])
 
@@ -138,6 +140,42 @@ title = "Workshop"
 tag = "W"
 levels = Array[ExtResource("3_sd0ii")]([SubResource("Resource_steel")])
 
+[sub_resource type="Resource" id="First_1"]
+script = ExtResource("3_sd0ii")
+title = "Spark"
+scene = "res://levels/first_light/01_spark.tscn"
+
+[sub_resource type="Resource" id="First_2"]
+script = ExtResource("3_sd0ii")
+title = "Contact"
+scene = "res://levels/first_light/02_contact.tscn"
+
+[sub_resource type="Resource" id="First_3"]
+script = ExtResource("3_sd0ii")
+title = "Dead weight"
+scene = "res://levels/first_light/03_dead_weight.tscn"
+
+[sub_resource type="Resource" id="First_4"]
+script = ExtResource("3_sd0ii")
+title = "Slingshot"
+scene = "res://levels/first_light/04_slingshot.tscn"
+
+[sub_resource type="Resource" id="First_5"]
+script = ExtResource("3_sd0ii")
+title = "Winch"
+scene = "res://levels/first_light/05_winch.tscn"
+
+[sub_resource type="Resource" id="First_6"]
+script = ExtResource("3_sd0ii")
+title = "The works"
+scene = "res://levels/first_light/06_the_works.tscn"
+
+[sub_resource type="Resource" id="First"]
+script = ExtResource("2_3v4in")
+title = "First light"
+tag = "1-"
+levels = Array[ExtResource("3_sd0ii")]([SubResource("First_1"), SubResource("First_2"), SubResource("First_3"), SubResource("First_4"), SubResource("First_5"), SubResource("First_6")])
+
 [resource]
 script = ExtResource("1_gufqt")
-worlds = Array[ExtResource("2_3v4in")]([SubResource("Resource_vcokp"), SubResource("Resource_3qhon"), SubResource("Resource_rnsaj")])
+worlds = Array[ExtResource("2_3v4in")]([SubResource("First"), SubResource("Resource_vcokp"), SubResource("Resource_3qhon"), SubResource("Resource_rnsaj")])

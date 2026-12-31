@@ -14,7 +14,8 @@ const _QUARTER := 0.5523
 		corner_radius = v
 		Made.again(self)
 
-@onready var body: AnimatableBody3D = $Body
+# What it is solid with, if it is.
+@onready var body: AnimatableBody3D = get_node_or_null(^"Body")
 
 
 func _init() -> void:
@@ -32,7 +33,8 @@ func _ready() -> void:
 
 func _build() -> void:
 	Made.clear(self)
-	Made.clear(body)
+	if body:
+		Made.clear(body)
 	if curve and curve.point_count > 1:
 		_make()
 
@@ -42,7 +44,7 @@ func _build() -> void:
 
 # `rings` with so much of their length taken off each end.
 static func trimmed(rings: Array[Geo.Ring], first: float, last: float) -> Array[Geo.Ring]:
-	var at := _along(rings)
+	var at := lengths(rings)
 	var out: Array[Geo.Ring] = []
 	if at[-1] <= first + last:
 		return out
@@ -56,7 +58,7 @@ static func trimmed(rings: Array[Geo.Ring], first: float, last: float) -> Array[
 
 # Rings evenly spaced along the way, about `pitch` apart, the first and last `inset` from its ends.
 static func spots(rings: Array[Geo.Ring], pitch: float, inset := 0.0) -> Array[Geo.Ring]:
-	var at := _along(rings)
+	var at := lengths(rings)
 	var long := at[-1] - 2 * inset
 	var out: Array[Geo.Ring] = []
 	if long <= 0:
@@ -79,7 +81,7 @@ static func beside(rings: Array[Geo.Ring], side: float, over: float) -> Array[Ge
 
 
 # How far along the way each ring is.
-static func _along(rings: Array[Geo.Ring]) -> PackedFloat64Array:
+static func lengths(rings: Array[Geo.Ring]) -> PackedFloat64Array:
 	var at := PackedFloat64Array([0.0])
 	for i in range(1, rings.size()):
 		at.push_back(at[i - 1] + rings[i].c.distance_to(rings[i - 1].c))
